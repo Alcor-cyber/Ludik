@@ -30,7 +30,7 @@
     { id: 'x2', nom: '×2', aide: 'Double vos points… et votre malus si vous vous trompez.' },
   ];
 
-  const ANNONCE = 5000, JOKER = 15000, REVELATION = 7000, CORRECTION = 8000, ALARME = 3500;
+  const ANNONCE = 5000, JOKER = 20000, REVELATION = 7000, CORRECTION = 8000, ALARME = 3500;
   let cible = null, derniereQ = -1, dernierSon = -1;
 
   /* Le décor de plateau : projecteurs (affichés seulement pendant le quiz) */
