@@ -1,7 +1,7 @@
 /* Ludik — Quiz en ligne : manches, rapidité, jokers.
    Une partie = 3 manches. Points selon le rang des bonnes réponses les plus rapides.
      Manche 1 · Classique : rang des plus rapides, pas de malus.
-     Manche 2 · Au plus rapide : seul le premier à répondre juste marque ; malus si erreur. La question s'arrête dès la première bonne réponse.
+     Manche 2 · Au plus rapide : seul le premier à répondre juste marque ; malus si erreur. Le chrono va jusqu'au bout.
      Manche 3 · Sprint final : rang des plus rapides, malus si erreur.
    Avant chaque question : 5 s d'annonce (thème), puis 15 s pour jouer un joker.
    Jokers, une fois chacun par partie : 50/50, Block, Vol, ×2. Un vol est révélé après la correction.
@@ -20,7 +20,7 @@
 
   const MANCHES = [
     { nom: 'Classique', regle: 'Les bonnes réponses rapportent selon leur rang : 1 000 points pour la plus rapide, puis 800, 650… Aucune pénalité.', malus: 0 },
-    { nom: 'Au plus rapide', regle: 'Seul le premier à répondre juste marque 1 000 points, et la question s\'arrête aussitôt. Une mauvaise réponse coûte 300 points.', malus: MALUS, seul: true },
+    { nom: 'Au plus rapide', regle: 'Seul le premier à répondre juste marque 1 000 points. Le chrono va quand même jusqu\'au bout. Une mauvaise réponse coûte 300 points.', malus: MALUS, seul: true },
     { nom: 'Sprint final', regle: 'Classement des plus rapides, comme en manche 1, mais chaque mauvaise réponse coûte 300 points.', malus: MALUS },
   ];
   const JOKERS = [
@@ -728,8 +728,6 @@
       }
       if (e.phase === 'q-question') {
         const r = S().reponses || {};
-        const bonne = S().prive?.qs[e.g]?.bonne;
-        if (MANCHES[e.manche - 1].seul && e.joueurs.some(id => r[id]?.k === bonne && !bloqueur(id, e))) return corriger(), true;
         const presents = e.joueurs.filter(present);
         if (presents.length && presents.every(id => r[id] || bloqueur(id, e))) corriger();
       }
