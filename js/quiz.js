@@ -751,11 +751,7 @@
         if (presents.length && presents.every(id => r[id])) setTimeout(() => avancer(e), 1500);
       }
       // q-jokers : le chrono va toujours jusqu'au bout, même si tout le monde a choisi
-      if (e.phase === 'q-question') {
-        const r = S().reponses || {};
-        const presents = e.joueurs.filter(present);
-        if (presents.length && presents.every(id => r[id] || bloqueur(id, e))) corriger();
-      }
+      // q-question : idem, on attend la fin du chrono même si tout le monde a répondu
       return true;
     },
 
