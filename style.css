@@ -285,19 +285,22 @@ body[data-q=q-vol] .projos .p1,body[data-q=q-vol] .projos .p2{background:linear-
 
 body.plateau .ecran{position:relative}
 body.plateau .tv-titre,body.plateau .annonce-titre,body.plateau .victoire{color:#ffd23f;text-shadow:0 4px 0 #040b38,0 0 26px rgba(255,210,63,.55)}
-body.plateau .tv-titre{animation:surgit .55s cubic-bezier(.2,1.5,.4,1) both}
+body.plateau .neuf .tv-titre{animation:surgit .55s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes surgit{from{transform:scale(.3) rotate(-6deg);opacity:0}}
 body.plateau .etiquette{color:#ffe58a;letter-spacing:.04em;text-transform:uppercase;font-size:13px}
 body.plateau .attente{color:#c9d6ff}
 
 /* Écran d'annonce */
 .annonce{width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:4vh}
-.annonce-titre{font:400 clamp(34px,10vw,58px)/1 "Bowlby One",Impact,sans-serif;animation:surgit .6s cubic-bezier(.2,1.5,.4,1) both}
-.annonce-num{display:flex;gap:8px;align-items:baseline;justify-content:center;font:400 1px/1 "Bowlby One",Impact,sans-serif;animation:surgit .6s .15s cubic-bezier(.2,1.5,.4,1) both}
+.annonce-titre{font:400 clamp(34px,10vw,58px)/1 "Bowlby One",Impact,sans-serif}
+.neuf .annonce-titre{animation:surgit .6s cubic-bezier(.2,1.5,.4,1) both}
+.annonce-num{display:flex;gap:8px;align-items:baseline;justify-content:center;font:400 1px/1 "Bowlby One",Impact,sans-serif}
+.neuf .annonce-num{animation:surgit .6s .15s cubic-bezier(.2,1.5,.4,1) both}
 .annonce-num span{font-size:clamp(90px,30vw,150px);color:#fff;text-shadow:0 6px 0 #040b38,0 0 40px rgba(110,160,255,.8)}
 .annonce-num small{font-size:clamp(28px,8vw,40px);color:#ffd23f}
 .annonce-theme{display:flex;flex-direction:column;gap:4px;align-items:center;background:#ffd23f;color:#0a1a6e;border:4px solid #fff;border-radius:18px;padding:12px 26px;
-  font:400 clamp(22px,6.5vw,32px)/1.1 "Bowlby One",Impact,sans-serif;box-shadow:0 6px 0 #040b38,0 0 34px rgba(255,210,63,.6);animation:glisseTheme .7s .35s cubic-bezier(.2,1.3,.4,1) both}
+  font:400 clamp(22px,6.5vw,32px)/1.1 "Bowlby One",Impact,sans-serif;box-shadow:0 6px 0 #040b38,0 0 34px rgba(255,210,63,.6)}
+.neuf .annonce-theme{animation:glisseTheme .7s .35s cubic-bezier(.2,1.3,.4,1) both}
 .annonce-theme small{font:800 12px/1 Rubik,sans-serif;text-transform:uppercase;letter-spacing:.12em}
 @keyframes glisseTheme{from{transform:translateX(-110vw) rotate(-8deg)}}
 
@@ -310,14 +313,15 @@ body.plateau .jauge i.urgent{background:#ff4d6d}
 
 /* Jokers */
 .jokers.grands{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.jokers.grands .joker{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;animation:surgit .45s cubic-bezier(.2,1.5,.4,1) both}
-.jokers.grands .joker:nth-child(2){animation-delay:.07s}.jokers.grands .joker:nth-child(3){animation-delay:.14s}.jokers.grands .joker:nth-child(4){animation-delay:.21s}
+.jokers.grands .joker{min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px}
+.neuf .jokers.grands .joker{animation:surgit .45s cubic-bezier(.2,1.5,.4,1) both}
+.neuf .jokers.grands .joker:nth-child(2){animation-delay:.07s}.neuf .jokers.grands .joker:nth-child(3){animation-delay:.14s}.neuf .jokers.grands .joker:nth-child(4){animation-delay:.21s}
 .jokers.grands .joker b{font:400 28px/1 "Bowlby One",Impact,sans-serif}
 .jokers.grands .joker small{font:600 13px/1.25 Rubik,sans-serif}
 body.plateau .joker{background:linear-gradient(160deg,#1f44d8,#0d2290);color:#fff;border-color:#ffd23f;box-shadow:0 5px 0 #040b38}
 body.plateau .joker b{color:#ffd23f}
 body.plateau .joker:not(:disabled):active{transform:translateY(3px);box-shadow:0 2px 0 #040b38}
-.joker-joue{display:flex;flex-direction:column;gap:6px;align-items:center;background:#ffd23f;color:#0a1a6e;border:4px solid #fff;border-radius:18px;padding:16px 28px;animation:surgit .5s cubic-bezier(.2,1.5,.4,1) both}
+.joker-joue{display:flex;flex-direction:column;gap:6px;align-items:center;background:#ffd23f;color:#0a1a6e;border:4px solid #fff;border-radius:18px;padding:16px 28px}
 .joker-joue b{font:400 34px/1 "Bowlby One",Impact,sans-serif}
 .joker-joue span{font-weight:700}
 .badge-joker{background:#ffd23f;color:#0a1a6e;font-weight:800;border-radius:999px;padding:6px 16px}
@@ -329,7 +333,7 @@ body.plateau .joker:not(:disabled):active{transform:translateY(3px);box-shadow:0
   -webkit-mask:linear-gradient(#000 0 0) top/100% 8px no-repeat,linear-gradient(#000 0 0) bottom/100% 8px no-repeat;
   mask:linear-gradient(#000 0 0) top/100% 8px no-repeat,linear-gradient(#000 0 0) bottom/100% 8px no-repeat;animation:clignote 1s steps(2) infinite}
 @keyframes clignote{50%{opacity:.35}}
-body[data-q=q-question] .pupitre{animation:surgit .5s cubic-bezier(.2,1.4,.4,1) both}
+body[data-q=q-question] .neuf .pupitre{animation:surgit .5s cubic-bezier(.2,1.4,.4,1) both}
 .pupitre .question{color:#fff}
 
 /* Réponses : jaune, bleu, blanc, ciel */
@@ -340,11 +344,12 @@ body.plateau .r2{background:#fff;color:#0a1a6e}
 body.plateau .r3{background:#38c4ff;color:#06134f}
 body.plateau .rep b{background:rgba(10,26,110,.18)}
 body.plateau .rep.choisi{outline-color:#ffd23f}
-body[data-q=q-question] .rep{animation:surgit .4s cubic-bezier(.2,1.5,.4,1) both}
-body[data-q=q-question] .rep.r1{animation-delay:.06s}body[data-q=q-question] .rep.r2{animation-delay:.12s}body[data-q=q-question] .rep.r3{animation-delay:.18s}
+body[data-q=q-question] .neuf .rep{animation:surgit .4s cubic-bezier(.2,1.5,.4,1) both}
+body[data-q=q-question] .neuf .rep.r1{animation-delay:.06s}body[data-q=q-question] .neuf .rep.r2{animation-delay:.12s}body[data-q=q-question] .neuf .rep.r3{animation-delay:.18s}
 body.plateau .rep.bonne{animation:gagnant 1s ease-in-out infinite;opacity:1}
 @keyframes gagnant{50%{box-shadow:0 5px 0 #040b38,0 0 0 6px rgba(255,210,63,.6),0 0 40px rgba(255,210,63,.8)}}
-body.plateau .gain.ok{color:#ffd23f;text-shadow:0 0 22px rgba(255,210,63,.7);animation:surgit .5s cubic-bezier(.2,1.5,.4,1) both}
+body.plateau .gain.ok{color:#ffd23f;text-shadow:0 0 22px rgba(255,210,63,.7)}
+body.plateau .neuf .gain.ok{animation:surgit .5s cubic-bezier(.2,1.5,.4,1) both}
 body.plateau .gain.ko{color:#ff4d6d}
 body.plateau .classement li{background:rgba(18,42,156,.85);border-color:#ffd23f}
 body.plateau .classement li.moi{background:#ffd23f;color:#0a1a6e}
@@ -357,8 +362,8 @@ body.plateau .alerte{background:#ff4d6d}
 .alerte.rodeur{animation:bat 1s infinite}
 .vol-titre{color:#ff4d6d!important;text-shadow:0 4px 0 #040b38,0 0 30px rgba(255,77,109,.8)!important}
 .vols{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:10px}
-.vols li{background:#ffd23f;color:#0a1a6e;border:4px solid #fff;border-radius:16px;padding:14px 16px;font-size:18px;box-shadow:0 6px 0 #040b38;
-  animation:glisseTheme .7s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(.5s + var(--k) * .6s)}
+.vols li{background:#ffd23f;color:#0a1a6e;border:4px solid #fff;border-radius:16px;padding:14px 16px;font-size:18px;box-shadow:0 6px 0 #040b38}
+.neuf .vols li{animation:glisseTheme .7s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(.5s + var(--k) * .6s)}
 .vols li strong{color:#d6002f}
 
 @media (prefers-reduced-motion:reduce){

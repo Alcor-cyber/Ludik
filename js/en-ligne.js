@@ -348,7 +348,7 @@
     const vu = scene.querySelector('.carte-mot.vu');
     scene.innerHTML = `<div class="ecran">${html}</div>`;
     const ecranCle = (salle.etat?.phase || '') + (salle.etat?.n ?? '');
-    if (ecranCle !== derniereCle) { derniereCle = ecranCle; scrollTo(0, 0); }
+    if (ecranCle !== derniereCle) { derniereCle = ecranCle; scrollTo(0, 0); scene.firstElementChild.classList.add('neuf'); }
     for (const id in valeurs) { const i = scene.querySelector('#' + id); if (i) i.value = valeurs[id]; }
     if (focus) scene.querySelector('#' + focus)?.focus();
     if (vu) scene.querySelector('.carte-mot')?.classList.add('vu');
