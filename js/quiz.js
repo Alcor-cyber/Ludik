@@ -14,7 +14,7 @@
   const RANG = [1000, 800, 650, 550, 450, 400, 350];
   const ptsRang = r => RANG[r] ?? 300;
   const MALUS = 300;
-  const reg = { par: 10, parties: 1, temps: 2, cat: 0, niv: 0, mini: true, mode: 'test', choixMini: 'intrus' };
+  const reg = { par: 10, parties: 1, temps: 2, cat: 0, niv: 0, mini: true, voix: 'hote', mode: 'test', choixMini: 'intrus' };
   const MODES_TEST = { normal: 'Quiz normal', test: 'Quiz test', mini: 'Mini-jeux', signal: '⚠️ Signalées' };
 
   /* Questions signalées par les joueurs, et questions retirées de la banque (partagées via Firebase) */
@@ -76,11 +76,11 @@
   }
 
   function etatManche(p, partie, manche) {
-    return { phase: 'q-manche', partie, manche, parties: p.parties, joueurs: p.joueurs };
+    return { phase: 'q-manche', partie, manche, parties: p.parties, joueurs: p.joueurs, voix: p.voix };
   }
   const base = (p, g) => ({
     g, i: g % p.par, par: p.par, partie: Math.floor(g / (3 * p.par)) + 1, manche: Math.floor(g / p.par) % 3 + 1,
-    parties: p.parties, c: p.qs[g].c, d: p.qs[g].d || 2, joueurs: p.joueurs,
+    parties: p.parties, c: p.qs[g].c, d: p.qs[g].d || 2, joueurs: p.joueurs, voix: p.voix || 'hote',
   });
   const etatAnnonce = (p, g) => ({ ...base(p, g), phase: 'q-annonce', fin: C().maintenant() + ANNONCE });
   const etatJokers = (p, g) => ({ ...base(p, g), phase: 'q-jokers', fin: C().maintenant() + JOKER });
@@ -148,6 +148,20 @@
   /* Générique d'ouverture : [durée en ms] de chaque plan */
   // Écarts larges entre manches et entre jokers : la voix du présentateur lira chaque texte
   const PAS_MANCHE = 3800, PAS_JOKER = 3800;
+  const VOIX_REG = { hote: 'Téléphone de l\'hôte', tous: 'Tous les téléphones', non: 'Muet' };
+  const NOMBRES = ['un', 'deux', 'trois'];
+  // Le présentateur : textes de l'intro, calés sur les plans
+  const parle = e => { const v = e.voix || 'hote'; return Ludik.voix?.actif && (v === 'tous' || (v === 'hote' && C().hote())); };
+  const direIntro = e => {
+    const ecoule = C().maintenant() - e.debutIntro, D = k => PLANS.slice(0, k).reduce((a, b) => a + b, 0);
+    const textes = [[300, 'Mesdames et messieurs, bonsoir ! Bienvenue dans le grand Quiz Ludik !'],
+      ...['Manche un : Classique. Les plus rapides marquent des points.', 'Manche deux : Au plus rapide. Un seul gagnant par question.', 'Manche trois : Sprint final. Rapide… et gare au malus !'].map((t, k) => [D(1) + 900 + k * PAS_MANCHE, t]),
+      [D(2) + 300, 'Des thèmes pour tous les goûts : histoire, sciences, cinéma, sport, et bien d\'autres encore !'],
+      ...['Le cinquante-cinquante retire deux mauvaises réponses.', 'Le Block empêche un adversaire de répondre.', 'Le Vol vous fait empocher les points d\'un adversaire.', 'Le fois-deux double vos points… et votre malus !'].map((t, k) => [D(3) + 900 + k * PAS_JOKER, t]),
+      [D(4) + 300, 'Et entre les manches, huit mini-jeux pour regagner des jokers !'],
+      [D(5) + 200, 'Que le meilleur gagne !']];
+    textes.forEach(([t, txt]) => { if (t - ecoule > -400) Ludik.voix.dire(txt, Math.max(0, t - ecoule)); });
+  };
   const PLANS = [5000, 900 + 3 * PAS_MANCHE + 1200, 7000, 900 + 4 * PAS_JOKER + 1200, 7500, 4000], INTRO = PLANS.reduce((a, b) => a + b, 0);
   const ENTRACTE = 60000, ANNONCE_MINI = 4200, BELLE = 6000, LOTS = 9000, GRATTE = 30000, MINI_RES = 11000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
   const MINIS = {
@@ -722,6 +736,7 @@
         + `<div class="reglage"><span>Thème</span><button type="button" class="bascule" data-a="qcat">${K.esc(cats[reg.cat % cats.length])}</button></div>`
         + `<div class="reglage"><span>Difficulté</span><button type="button" class="bascule" data-a="qniv">${NIVEAUX[reg.niv]}</button></div>`
         + `<div class="reglage"><span>Mini-jeux entre les manches</span><button type="button" class="bascule" data-a="qmini" aria-pressed="${reg.mini}">${reg.mini ? 'Oui' : 'Non'}</button></div>`
+        + `<div class="reglage"><span>Voix du présentateur</span><button type="button" class="bascule" data-a="qvoix">${VOIX_REG[reg.voix]}</button></div>`
         + `<p class="aide">3 manches par partie, soit ${total} questions, environ ${minutes} minutes${reg.parties > 1 ? ', pause comprise entre les parties' : ''}.</p>`;
     },
 
@@ -754,8 +769,8 @@
         const ordre = K.melanger([0, 1, 2, 3]);
         return { q: q.q, c: q.c, d: q.d, choix: ordre.map(i => q.r[i]), bonne: ordre.indexOf(0) };
       });
-      const prive = { qs, temps: TEMPS[reg.temps], joueurs: liste, par, parties: reg.parties, minis: reg.mini ? K.melanger(Object.keys(MINIS)) : null };
-      C().maj({ phase: 'q-intro', parties: prive.parties, joueurs: prive.joueurs, fin: C().maintenant() + INTRO + 300, debutIntro: C().maintenant() + 300 }, { scores: null, cumul: null, jokers: null, bonus: null, prive });
+      const prive = { qs, temps: TEMPS[reg.temps], joueurs: liste, par, parties: reg.parties, voix: reg.voix, minis: reg.mini ? K.melanger(Object.keys(MINIS)) : null };
+      C().maj({ phase: 'q-intro', parties: prive.parties, joueurs: prive.joueurs, fin: C().maintenant() + INTRO + 300, debutIntro: C().maintenant() + 300, voix: reg.voix }, { scores: null, cumul: null, jokers: null, bonus: null, prive });
     },
 
     /* L'hôte : tout le monde a répondu, ou bonne réponse en manche 2 */
@@ -1072,6 +1087,20 @@
       // Petits jingles, une fois par écran
       if (`${e.n}:${e.debut ?? e.fin}` !== dernierSon) {
         dernierSon = `${e.n}:${e.debut ?? e.fin}`;
+        if (Ludik.voix) {
+          Ludik.voix.stop();
+          if (parle(e)) {
+            const V = Ludik.voix;
+            if (e.phase === 'q-intro') direIntro(e);
+            if (e.phase === 'q-manche') V.dire(`Manche ${NOMBRES[e.manche - 1]} : ${MANCHES[e.manche - 1].nom} !`, 300);
+            if (e.phase === 'q-annonce') V.dire(`${e.i === 0 ? 'Première question' : e.i + 1 === e.par ? 'Dernière question' : 'Question suivante'}. Thème : ${e.c === 'Toutes' ? 'culture générale' : e.c}.`, 700);
+            if (e.phase === 'q-question') V.dire(`${e.q} ${e.choix.map((c, k) => `${'ABCD'[k]} : ${c}.`).join(' ')}`, 200);
+            if (e.phase === 'q-correction' && e.choix) V.dire(`La bonne réponse était : ${e.choix[e.bonne]}.`, 300);
+            if (e.phase === 'q-alarme') V.dire('Alerte ! Un voleur a frappé !', 400);
+            if (e.phase === 'q-mini-annonce') V.dire('Place au mini-jeu !', 500);
+            if (e.phase === 'fin') V.dire('Et c\'est terminé ! Bravo à tous, et à bientôt !', 600);
+          }
+        }
         if (e.phase === 'q-annonce') fanfare([[523, 0], [659, 140], [784, 280], [1047, 420, .35]]);
         if (e.phase === 'q-jokers') fanfare([[392, 0], [523, 120, .25]]);
         if (e.phase === 'q-alarme') fanfare([0, 1, 2, 3, 4, 5, 6, 7].map(k => [k % 2 ? 660 : 880, k * 380, .34]));
@@ -1168,6 +1197,7 @@
       qpasse: () => { if (S().etat.phase === 'q-entracte') C().ecrire('reponses/' + C().moi, { passe: 1 }); },
       qpasser: () => { const e = S().etat; if (e.phase === 'q-intro' && C().hote()) avancer(e); },
       qmini: () => { reg.mini = !reg.mini; C().rafraichir(); },
+      qvoix: () => { const k = Object.keys(VOIX_REG); reg.voix = k[(k.indexOf(reg.voix) + 1) % k.length]; C().rafraichir(); },
       qcat: () => { reg.cat = (reg.cat + 1) % CATS().length; C().rafraichir(); },
       qgo: () => {
         const e = S().etat, p = S().prive;
