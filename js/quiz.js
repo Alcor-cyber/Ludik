@@ -352,7 +352,7 @@
     if (mj.n !== e.n || mj.seed !== e.seed) {
       const rnd = hasard(e.seed);
       mj = { n: e.n, seed: e.seed, fini: !!S().reponses?.[C().moi], k: 1, idx: 0, mode: 'voir', t0: e.debut + 500, compte: 0,
-        seq: Array.from({ length: 40 }, () => Math.floor(rnd() * 4)), pos: Array.from({ length: 20 }, () => [10 + rnd() * 80, 10 + rnd() * 72]) };
+        seqs: Array.from({ length: 30 }, (_, k) => Array.from({ length: k + 1 }, () => Math.floor(rnd() * 4))), pos: Array.from({ length: 20 }, () => [10 + rnd() * 80, 10 + rnd() * 72]) };
       EXT[e.jeu]?.init(mj, hasard(e.seed + 1), e);
     }
     mj.rendu = null; if (mj.vu) mj.vu = null;
@@ -410,7 +410,7 @@
         if (dt >= 0) {
           const pas = Math.floor(dt / 450);
           if (pas >= mj.k) { mj.mode = 'jouer'; mj.idx = 0; }
-          else if (dt % 450 < 300) allume = mj.seq[pas];
+          else if (dt % 450 < 300) allume = mj.seqs[mj.k - 1][pas];
         }
       }
       if (mj.flash && t < mj.flash.fin) allume = mj.flash.pad;
@@ -447,7 +447,7 @@
       const pad = +b.dataset.pad;
       mj.flash = { pad, fin: t + 180 };
       K.son([392, 523, 659, 784][pad], 0.18, 'triangle', 0.15);
-      if (mj.seq[mj.idx] !== pad) { K.son(140, 0.4, 'sawtooth'); return envoyer((100 - (mj.k - 1)) * 1e6 + (t - e.debut), `${mj.k - 1} couleur${mj.k > 2 ? 's' : ''} retenue${mj.k > 2 ? 's' : ''}`); }
+      if (mj.seqs[mj.k - 1][mj.idx] !== pad) { K.son(140, 0.4, 'sawtooth'); return envoyer((100 - (mj.k - 1)) * 1e6 + (t - e.debut), `${mj.k - 1} couleur${mj.k > 2 ? 's' : ''} retenue${mj.k > 2 ? 's' : ''}`); }
       mj.idx++;
       if (mj.idx >= mj.k) { mj.k++; mj.mode = 'voir'; mj.t0 = t + 400; }
     }
