@@ -128,7 +128,7 @@
   /* ---------- Mini-jeux entre les manches : le gagnant récupère un joker ---------- */
   const ANNONCE_MINI = 4200, BELLE = 6000, MINI_RES = 12000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
   const MINIS = {
-    chrono: { nom: 'Chrono aveugle', regle: e => `Le chrono démarre puis disparaît au bout de 3 secondes. Arrêtez-le pile à <b>${e.cible} secondes</b>.` },
+    chrono: { nom: 'Chrono aveugle', regle: e => `Le chrono disparaît au bout de 3 secondes.<br>Arrêtez-le pile à :<span class="objectif">${e.cible} s</span>` },
     memo: { nom: 'Mémo', regle: () => 'Regardez la suite de couleurs, puis reproduisez-la. Elle s\'allonge à chaque tour : une erreur et c\'est fini.' },
     buzzer: { nom: 'Buzzer', regle: () => 'Attendez que l\'écran passe au vert, puis tapez le plus vite possible. Trop tôt : faux départ.' },
     cible: { nom: 'La Cible', regle: () => 'Touchez les 20 cibles le plus vite possible.' },
