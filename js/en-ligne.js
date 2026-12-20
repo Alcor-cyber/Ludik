@@ -676,6 +676,9 @@
       if (e.phase === 'q-mini-intro' && e.joueurs.includes(b) && !salle.reponses?.[b]) {
         plus(b, entre(800, 2500), () => refSalle.child('reponses/' + b).set({ ok: 1 }));
       }
+      if (e.phase === 'q-entracte' && e.joueurs.includes(b) && !salle.reponses?.[b]) {
+        plus(b, entre(2000, 6000), () => refSalle.child('reponses/' + b).set({ passe: 1 }));
+      }
       if (e.phase === 'q-mini-gratte' && e.lots?.[b] && !salle.reponses?.[b]) {
         plus(b, entre(2500, 6000), () => refSalle.child('reponses/' + b).set({ gratte: 1 }));
       }

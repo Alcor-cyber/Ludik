@@ -530,6 +530,7 @@ body[data-q=q-alarme] .barre{visibility:hidden}
 .temps-orange{background:#ff8a1f}
 .temps-rouge{background:#c4122f}
 
+.entracte-suite{margin:0;font-weight:800;color:#ffd23f}
 /* Générique d'ouverture du quiz */
 body[data-q=q-intro] .barre{visibility:hidden}
 .iv{position:relative;width:100%;min-height:78vh}
