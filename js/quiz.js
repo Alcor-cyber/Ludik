@@ -751,11 +751,7 @@
         const presents = e.joueurs.filter(present);
         if (presents.length && presents.every(id => r[id])) setTimeout(() => avancer(e), 1500);
       }
-      if (e.phase === 'q-jokers') {
-        const r = S().reponses || {};
-        const presents = e.joueurs.filter(present);
-        if (presents.length && presents.every(id => r[id])) avancer(e);
-      }
+      // q-jokers : le chrono va toujours jusqu'au bout, même si tout le monde a choisi
       if (e.phase === 'q-question') {
         const r = S().reponses || {};
         const presents = e.joueurs.filter(present);
