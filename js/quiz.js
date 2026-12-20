@@ -86,7 +86,7 @@
     }
     if (g % p.par) return C().maj(etatAnnonce(p, g));
     const manche = Math.floor(g / p.par) % 3 + 1, partie = Math.floor(g / (3 * p.par)) + 1;
-    if (manche > 1 && p.minis) return C().maj(etatRoue(p, partie, manche));
+    if (manche > 1 && p.minis) return C().maj(annonceMini(etatRoue(p, partie, manche)));
     if (manche === 1) {
       // Fin de partie : on met les points de côté, la partie suivante repart de zéro
       const sc = S().scores || {}, cumul = { ...(S().cumul || {}) };
@@ -105,6 +105,7 @@
     else if (e.phase === 'q-vol') suivant(e);
     else if (e.phase === 'q-alarme') reveler(e);
     else if (e.phase === 'q-mini') miniResultat(e);
+    else if (e.phase === 'q-mini-annonce') C().maj({ ...e, phase: 'q-roue', debutRoue: C().maintenant() + 400, fin: C().maintenant() + 400 + ROUE });
     else if (e.phase === 'q-roue') C().maj({ ...e, phase: 'q-mini-intro', fin: C().maintenant() + MINI_OK });
     else if (e.phase === 'q-mini-intro') C().maj(etatMini(s.prive, e.partie, e.manche, e.jeu, e.cible));
     else if (e.phase === 'q-mini-res') finMini(e);
@@ -125,7 +126,7 @@
 
 
   /* ---------- Mini-jeux entre les manches : le gagnant récupère un joker ---------- */
-  const MINI_RES = 12000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
+  const ANNONCE_MINI = 4200, MINI_RES = 12000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
   const MINIS = {
     chrono: { nom: 'Chrono aveugle', regle: e => `Le chrono démarre puis disparaît au bout de 3 secondes. Arrêtez-le pile à <b>${e.cible} secondes</b>.` },
     memo: { nom: 'Mémo', regle: () => 'Regardez la suite de couleurs, puis reproduisez-la. Elle s\'allonge à chaque tour : une erreur et c\'est fini.' },
@@ -311,6 +312,9 @@
     if (p.solo) e.solo = true;
     return e;
   }
+
+  /* Écran « Mini-jeu ! » avant la roulette */
+  const annonceMini = e => ({ ...e, phase: 'q-mini-annonce', fin: C().maintenant() + ANNONCE_MINI });
 
   function etatMini(p, partie, manche, jeu, cible) {
     const debut = C().maintenant() + MINI_INTRO;
@@ -568,7 +572,7 @@
     lancer(liste) {
       if (S().test && reg.mode === 'mini') {
         const prive = { joueurs: liste, parties: 1, par: 1, qs: [], solo: true, minis: [reg.choixMini] };
-        return C().maj(etatRoue(prive, 1, 2, reg.choixMini), { scores: null, cumul: null, jokers: null, prive });
+        return C().maj(annonceMini(etatRoue(prive, 1, 2, reg.choixMini)), { scores: null, cumul: null, jokers: null, prive });
       }
       const cats = CATS();
       const cat = cats[reg.cat % cats.length];
@@ -652,6 +656,21 @@
       }
 
       if (e.phase === 'q-mini') return vueMini(e);
+
+      if (e.phase === 'q-mini-annonce') {
+        const lettres = [...'MINI-JEU'].map((l, k) => `<span style="--k:${k}">${l}</span>`).join('');
+        const cartes = ['🃏', '★', '🃏', '★', '🃏'].map((x, k) => `<i style="--k:${k}">${x}</i>`).join('');
+        const confettis = Array.from({ length: 26 }, (_, k) => `<b style="--x:${(k * 37) % 100};--d:${(k * 0.13) % 1.6}s;--c:${COULEURS[k % 4]};--r:${(k * 47) % 360}deg"></b>`).join('');
+        return `
+          <div class="mini-annonce">
+            <div class="eclats"></div>
+            <div class="confettis">${confettis}</div>
+            <p class="etiquette">${e.solo ? 'Entraînement' : `Avant la manche ${e.manche}`}</p>
+            <h2 class="mini-mot">${lettres}<em>!</em></h2>
+            <div class="cartes">${cartes}</div>
+            <p class="alerte-gen mini-enjeu"><span>${e.solo ? 'Pour la gloire' : 'Un joker à regagner'}</span></p>
+          </div>`;
+      }
 
       if (e.phase === 'q-roue') {
         const { svg, tour } = roue(e.jeu);
@@ -842,6 +861,7 @@
         if (e.phase === 'q-annonce') fanfare([[523, 0], [659, 140], [784, 280], [1047, 420, .35]]);
         if (e.phase === 'q-jokers') fanfare([[392, 0], [523, 120, .25]]);
         if (e.phase === 'q-alarme') fanfare([0, 1, 2, 3, 4, 5, 6, 7].map(k => [k % 2 ? 660 : 880, k * 380, .34]));
+        if (e.phase === 'q-mini-annonce') fanfare([[392, 0], [523, 110], [659, 220], [784, 330], [659, 480], [784, 590], [1047, 700, .5]]);
         if (e.phase === 'q-vol') fanfare([[523, 0], [392, 160], [262, 320, .4]]);
       }
       if (e.phase === 'q-mini') return brancherMini(e);
@@ -858,7 +878,7 @@
         return;
       }
       if (e.phase === 'q-mini-intro') { C().minuteur(() => { if (C().maintenant() >= e.fin) { C().arret(); avancer(e); } }, 500); return; }
-      const minute = { 'q-mini-res': MINI_RES, 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION, 'q-alarme': ALARME }[e.phase];
+      const minute = { 'q-mini-res': MINI_RES, 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION, 'q-alarme': ALARME, 'q-mini-annonce': ANNONCE_MINI }[e.phase];
       if (minute && e.pause) return;
       if (minute) {
         let bip = -1;

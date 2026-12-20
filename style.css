@@ -489,6 +489,31 @@ body[data-q=q-alarme] .barre{visibility:hidden}
 .temps-orange{background:#ff8a1f}
 .temps-rouge{background:#c4122f}
 
+/* Annonce « Mini-jeu ! » */
+body[data-q=q-mini-annonce] .barre{visibility:hidden}
+.mini-annonce{position:relative;width:100%;min-height:74vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden}
+.eclats{position:fixed;left:50%;top:45%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;z-index:-1;pointer-events:none;
+  background:repeating-conic-gradient(rgba(255,210,63,.22) 0 10deg,rgba(45,107,255,0) 10deg 20deg);animation:eclats 9s linear infinite}
+@keyframes eclats{to{transform:rotate(360deg)}}
+.mini-mot{margin:0;display:flex;font:400 clamp(40px,13vw,72px)/1 "Bowlby One",Impact,sans-serif;color:#ffd23f;text-shadow:0 6px 0 #040b38,0 0 30px rgba(255,210,63,.7)}
+.mini-mot span,.mini-mot em{display:inline-block;font-style:normal}
+.neuf .mini-mot span{animation:lettre .55s cubic-bezier(.2,1.7,.4,1) calc(var(--k)*70ms) both,dandine 1.2s ease-in-out calc(1s + var(--k)*90ms) infinite}
+.mini-mot em{color:#ff4d6d;margin-left:4px}
+.neuf .mini-mot em{animation:lettre .6s cubic-bezier(.2,2,.4,1) .65s both,secoue .3s linear 1.3s 3}
+@keyframes lettre{from{transform:translateY(-120px) scale(.3) rotate(-25deg);opacity:0}}
+@keyframes dandine{50%{transform:translateY(-8px)}}
+.cartes{display:flex;gap:10px}
+.cartes i{display:grid;place-items:center;width:44px;height:60px;border-radius:9px;font:400 24px/1 sans-serif;font-style:normal;color:#0a1a6e;
+  background:linear-gradient(#fff,#ffe9a0);border:3px solid #040b38;box-shadow:0 5px 0 #040b38;transform:rotate(calc((var(--k) - 2)*9deg)) translateY(calc(var(--k)*(4 - var(--k))*-4px))}
+.neuf .cartes i{animation:carte .7s cubic-bezier(.2,1.5,.4,1) calc(1s + var(--k)*110ms) both}
+@keyframes carte{from{transform:rotateY(180deg) translateY(80px) scale(.2);opacity:0}}
+.mini-enjeu{margin:0;font:400 18px/1 "Bowlby One",Impact,sans-serif}
+.neuf .mini-enjeu{animation:surgit .5s cubic-bezier(.2,1.5,.4,1) 1.8s both}
+.confettis{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.confettis b{position:absolute;top:-20px;left:calc(var(--x)*1%);width:9px;height:15px;border-radius:2px;background:var(--c);
+  transform:rotate(var(--r));animation:confetti 2.6s linear var(--d) infinite}
+@keyframes confetti{to{transform:translateY(110vh) rotate(calc(var(--r) + 540deg))}}
+
 /* Roulette des mini-jeux : une roue de plateau télé */
 .roue{position:relative;width:min(86vw,330px);aspect-ratio:1;margin:6px auto 0}
 .roue-disque{width:100%;height:100%;border-radius:50%;box-shadow:0 10px 0 #040b38,0 0 50px rgba(255,210,63,.45);animation:tourne 5.2s cubic-bezier(.17,.85,.25,1) forwards}
