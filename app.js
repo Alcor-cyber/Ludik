@@ -108,7 +108,6 @@
   });
 
   $('#retour').addEventListener('click', fermer);
-  $('#rejouer').addEventListener('click', ouverture);
 
   /* --- API publique pour les jeux --- */
   window.Ludik = {
