@@ -522,9 +522,8 @@
       if (dec) dec.textContent = avant && joue ? Math.ceil((e.debut - t) / 1000) : '';
       const info = document.getElementById('mini-info');
       if (info && joue) {
-        const r = S().reponses || {};
-        const n = e.joueurs.filter(id => r[id]).length;
-        info.textContent = mj.fini ? (e.jeu === 'moutons' ? '' : e.jeu === 'cible' ? '' : `${mj.txt || 'Envoyé'} · ${n}/${e.joueurs.length} ont terminé`) : '';
+        // Rien sur les autres joueurs : la surprise est au classement
+        info.textContent = mj.fini && !['moutons', 'cible'].includes(e.jeu) ? `${mj.txt || 'Envoyé'} · Verdict au classement…` : '';
       }
       if (!avant && joue) dessiner(e, t, p => { if (p !== dernierPad) { dernierPad = p; if (p >= 0) K.son([392, 523, 659, 784][p], 0.18, 'triangle', 0.15); } });
       if (t > e.fin && joue && !mj.fini) {
