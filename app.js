@@ -106,8 +106,32 @@
     };
     const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const t = setTimeout(finir, reduit ? 600 : 2900);
+    if (!reduit) bruitages(performance.now());
     intro.onclick = () => { clearTimeout(t); finir(); };
   }
+
+  /* Bruitages de l'ouverture, calés sur les animations CSS (le navigateur peut les taire tant qu'on n'a pas touché l'écran) */
+  function bruitages(t0) {
+    // Le kit sonore se charge juste après ce script : on l'attend, sans décaler le calage
+    const K = Ludik.kit, ecoule = performance.now() - t0;
+    if (!K?.bruit) { if (ecoule < 1500) setTimeout(() => bruitages(t0), 20); return; }
+    const plus = (ms, f) => setTimeout(f, Math.max(0, ms - ecoule));
+    // Dés qui roulent puis s'arrêtent
+    for (const [debut, n] of [[150, 9], [450, 9]]) for (let i = 0; i < n; i++) plus(debut + i * (60 + i * 12), () => K.bruit(0.04, 0.18 - i * 0.012, 2200 + Math.random() * 1500, 3));
+    // Cartes qui glissent
+    plus(250, () => K.bruit(0.35, 0.1, 900, 0.6)); plus(550, () => K.bruit(0.35, 0.1, 1100, 0.6));
+    // Les cinq tuiles L U D I K qui tombent, de plus en plus aigu
+    [0, 1, 2, 3, 4].forEach(i => plus(840 + i * 130, () => { K.son(180 + i * 30, 0.12, 'triangle', 0.25); K.bruit(0.05, 0.12, 800, 1); }));
+    // Petit jingle final
+    [[523, 1600], [659, 1720], [784, 1840], [1047, 1980]].forEach(([f, t], k) => plus(t, () => K.son(f, k === 3 ? 0.4 : 0.14, 'triangle', 0.18)));
+  }
+
+  /* Un « toc » discret sur chaque bouton (les mini-jeux gardent leurs propres sons) */
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest('button, [data-a], .pion, .jeu, a[href]');
+    if (!b || b.disabled || b.closest('.mini-scene')) return;
+    Ludik.kit?.clic?.();
+  }, { capture: true, passive: true });
 
   /* --- Événements --- */
   $('#joueurs').addEventListener('submit', e => {
@@ -213,7 +237,7 @@
 
   /* --- Mise à jour automatique ---
      À chaque modification publiée : augmenter VERSION ici ET dans version.json. */
-  const VERSION = 64;
+  const VERSION = 65;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   async function verifierMaj() {
     try {

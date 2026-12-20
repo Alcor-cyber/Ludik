@@ -99,6 +99,21 @@
       o.start(); o.stop(ctx.currentTime + duree);
     } catch {}
   };
+  // Bruit filtré : roulement de dés, glissement de carte…
+  K.bruit = (duree = 0.2, volume = 0.15, freq = 1200, q = 0.8, retard = 0) => {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const n = Math.ceil(ctx.sampleRate * duree), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+      const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime + retard;
+      src.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+      g.gain.setValueAtTime(volume, t); g.gain.exponentialRampToValueAtTime(0.0001, t + duree);
+      src.connect(f).connect(g).connect(ctx.destination); src.start(t);
+    } catch {}
+  };
+  // Petit « toc » de bouton : un clic bref et doux
+  K.clic = () => { K.son(520, 0.05, 'triangle', 0.12); K.bruit(0.03, 0.08, 3000, 1.5); };
   K.boum = () => { K.son(90, 0.9, 'sawtooth', 0.35); K.son(55, 1.2, 'square', 0.25); };
 
   Ludik.kit = K;
