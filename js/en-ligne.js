@@ -160,7 +160,7 @@
   /* Retour au salon, sans rien garder de la partie en cours */
   function arreter(message) {
     refTraits?.remove();
-    return maj({ phase: 'salon', message }, { scores: null, cumul: null, jokers: null, prive: null, secrets: null });
+    return maj({ phase: 'salon', message }, { scores: null, cumul: null, jokers: null, bonus: null, prive: null, secrets: null });
   }
 
   function quitter() {
@@ -621,7 +621,7 @@
     juge: b => JEUX[salle.jeu].apresDevine(b.dataset.ok === '1'),
     continuer: () => JEUX[salle.jeu].continuer(),
     rejouer: () => { refTraits.remove(); ACTIONS.lancer(); },
-    salon: () => { refTraits.remove(); maj({ phase: 'salon' }, { secrets: null, prive: null, scores: null, jokers: null }); },
+    salon: () => { refTraits.remove(); maj({ phase: 'salon' }, { secrets: null, prive: null, scores: null, jokers: null, bonus: null }); },
   };
 
   function clic(e) {
@@ -682,10 +682,11 @@
       }
       if (e.phase === 'q-jokers' && e.joueurs.includes(b) && !salle.reponses?.[b]) {
         plus(b, entre(1200, 5000), () => {
-          const pris = salle.jokers?.[b] || {};
-          const libres = ['moitie', 'block', 'vol', 'x2'].filter(t => !pris[t]);
+          const pris = salle.jokers?.[b] || {}, bonus = salle.bonus?.[b] || {};
+          const joues = t => pris[t] ? (pris[t].n || 1) : 0;
+          const libres = ['moitie', 'block', 'vol', 'x2'].filter(t => 1 + (bonus[t] || 0) - joues(t) > 0);
           if (libres.length && Math.random() < .35) {
-            const t = K.hasard(libres), j = { g: e.g, t: maintenant() };
+            const t = K.hasard(libres), j = { g: e.g, t: maintenant(), n: joues(t) + 1 };
             if (t === 'block' || t === 'vol') j.cible = K.hasard(e.joueurs.filter(x => x !== b && salle.joueurs[x]));
             refSalle.child(`jokers/${b}/${t}`).set(j);
           }

@@ -50,6 +50,10 @@
     return out;
   };
   const utilises = id => S().jokers?.[id] || {};
+  // Chaque joker : 1 par partie, plus ceux gagnés aux mini-jeux (bonus), moins ceux déjà joués
+  const joues = (id, type) => { const j = utilises(id)[type]; return j ? (j.n || 1) : 0; };
+  const dispo = (id, type) => 1 + (S().bonus?.[id]?.[type] || 0) - joues(id, type);
+  const pastille = n => n > 1 ? `<i class="pastille">${n}</i>` : '';
   const bloqueur = (id, e) => actifs(e).find(j => j.type === 'block' && j.cible === id);
   const present = id => !!S().joueurs?.[id];
 
@@ -108,7 +112,7 @@
     else if (e.phase === 'q-mini-annonce') C().maj({ ...e, phase: 'q-roue', debutRoue: C().maintenant() + 400, fin: C().maintenant() + 400 + ROUE });
     else if (e.phase === 'q-roue') C().maj({ ...e, phase: 'q-mini-intro', fin: C().maintenant() + MINI_OK });
     else if (e.phase === 'q-mini-intro') C().maj(etatMini(s.prive, e.partie, e.manche, e.jeu, e.cible));
-    else if (e.phase === 'q-mini-res') finMini(e);
+    else if (e.phase === 'q-mini-res' || e.phase === 'q-mini-lots') finMini(e);
     else if (e.phase === 'q-correction') apresCorrection(e);
   }
 
@@ -126,7 +130,7 @@
 
 
   /* ---------- Mini-jeux entre les manches : le gagnant récupère un joker ---------- */
-  const ANNONCE_MINI = 4200, BELLE = 6000, MINI_RES = 12000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
+  const ANNONCE_MINI = 4200, BELLE = 6000, LOTS = 9000, MINI_RES = 9000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
   const MINIS = {
     chrono: { nom: 'Chrono aveugle', regle: e => `Le chrono disparaît au bout de 3 secondes.<br>Arrêtez-le pile à :<span class="objectif">${e.cible} s</span>` },
     memo: { nom: 'Mémo', regle: () => 'Regardez la suite de couleurs, puis reproduisez-la. Elle s\'allonge à chaque tour : une erreur et c\'est fini.' },
@@ -350,17 +354,38 @@
     const meme = e.jeu === 'moutons' ? (a, b) => Math.floor(a.v / 1e6) === Math.floor(b.v / 1e6) : (a, b) => a.v === b.v;
     const gagnants = res[0] && res[0].v < 1e9 ? res.filter(x => meme(x, res[0])).map(x => x.id) : [];
     const belle = e.jeu === 'moutons' && gagnants.length > 1 && (e.tour || 0) < BELLES;
-    // Chaque gagnant récupère un de ses jokers déjà joués, tiré au sort
+    // Les éliminés des belles précédentes gardent leur place derrière les finalistes
+    const tous = belle ? res : [...res.map(x => ({ ...x, grp: 0 })), ...(e.reste || [])];
+    const lots = belle ? {} : distribuer(tous, meme);
+    const reste = belle ? [...res.filter(x => !gagnants.includes(x.id)).map(x => ({ ...x, grp: 1 })), ...(e.reste || []).map(x => ({ ...x, grp: x.grp + 1 }))] : null;
+    C().maj({ ...e, phase: 'q-mini-res', res: belle ? res : tous, gagnants, ...(belle && { belle: true, reste }), ...(Object.keys(lots).length && { lots }), fin: C().maintenant() + (belle ? BELLE : MINI_RES) });
+  }
+
+  /* Jokers gagnés : 1er seul (≤ 5 questions par manche), 2 premiers (≤ 10), sinon 3 premiers.
+     Le 1er en reçoit autant qu'il y a de places primées (3 au plus), le suivant un de moins… tirés au hasard. */
+  function distribuer(tous, meme) {
+    const par = S().prive?.par || 10, places = par <= 5 ? 1 : par <= 10 ? 2 : 3;
     const lots = {};
-    if (!belle && !e.solo) for (const id of gagnants) { const pris = Object.keys(utilises(id)); lots[id] = pris.length ? K.melanger(pris)[0] : 'aucun'; }
-    C().maj({ ...e, phase: 'q-mini-res', res, gagnants, ...(belle && { belle: true }), ...(Object.keys(lots).length && { lots }), fin: C().maintenant() + (belle ? BELLE : MINI_RES) });
+    for (const x of tous) {
+      if (x.v >= 1e9) continue;
+      const rang = 1 + tous.filter(y => (y.grp || 0) < (x.grp || 0) || ((y.grp || 0) === (x.grp || 0) && y.v < x.v && !meme(x, y))).length;
+      const n = Math.min(3, places - rang + 1);
+      if (n > 0) lots[x.id] = Array.from({ length: n }, () => K.hasard(JOKERS).id);
+    }
+    return lots;
   }
 
   function finMini(e) {
-    if (e.belle) return C().maj(etatMini({ ...S().prive, joueurs: e.gagnants, solo: e.solo }, e.partie, e.manche, 'moutons', null, (e.tour || 0) + 1));
+    if (e.belle) return C().maj({ ...etatMini({ ...S().prive, joueurs: e.gagnants, solo: e.solo }, e.partie, e.manche, 'moutons', null, (e.tour || 0) + 1), reste: e.reste });
+    // Après le classement, la page d'annonce des jokers distribués
+    if (e.phase === 'q-mini-res' && e.lots) return C().maj({ ...e, phase: 'q-mini-lots', fin: C().maintenant() + LOTS });
     if (e.solo) return C().maj({ phase: 'salon' });
     const extra = {};
-    for (const [id, type] of Object.entries(e.lots || {})) if (type !== 'aucun') extra[`jokers/${id}/${type}`] = null;
+    for (const [id, types] of Object.entries(e.lots || {})) {
+      const b = { ...(S().bonus?.[id] || {}) };
+      for (const t of types) b[t] = (b[t] || 0) + 1;
+      extra[`bonus/${id}`] = b;
+    }
     C().maj(etatManche(S().prive, e.partie, e.manche), extra);
   }
 
@@ -382,13 +407,15 @@
       </div>`;
   }
 
-  /* L'annonce, à tous, du joker tiré au sort pour chaque gagnant */
+  /* L'annonce, à tous, des jokers gagnés : cartes regroupées, pastille si plusieurs */
   function lots(e) {
     const l = Object.entries(e.lots || {});
-    if (!l.length) return '';
-    return `<div class="lots">${l.map(([id, type], k) => {
-      const j = JOKERS.find(x => x.id === type);
-      return `<div class="lot" style="--k:${k}"><span>${C().nom(id)}</span>${j ? `<b class="lot-carte">${j.nom}</b><small>récupère ce joker</small>` : '<small>a encore tous ses jokers</small>'}</div>`;
+    const rangs = l.map(([id, t]) => [id, t, e.res.findIndex(x => x.id === id)]).sort((a, b) => b[1].length - a[1].length || a[2] - b[2]);
+    return `<div class="lots">${rangs.map(([id, types], k) => {
+      const compte = {};
+      for (const t of types) compte[t] = (compte[t] || 0) + 1;
+      return `<div class="lot" style="--k:${k}"><span class="lot-nom">${C().nom(id)} <small>+${types.length} joker${types.length > 1 ? 's' : ''}</small></span>
+        <div class="lot-cartes">${Object.entries(compte).map(([t, n], c) => `<b class="lot-carte" style="--c:${c}">${JOKERS.find(x => x.id === t).nom}${pastille(n)}</b>`).join('')}</div></div>`;
     }).join('')}</div>`;
   }
 
@@ -607,8 +634,8 @@
 
     lancer(liste) {
       if (S().test && reg.mode === 'mini') {
-        const prive = { joueurs: liste, parties: 1, par: 1, qs: [], solo: true, minis: [reg.choixMini] };
-        return C().maj(annonceMini(etatRoue(prive, 1, 2, reg.choixMini)), { scores: null, cumul: null, jokers: null, prive });
+        const prive = { joueurs: liste, parties: 1, par: reg.par, qs: [], solo: true, minis: [reg.choixMini] };
+        return C().maj(annonceMini(etatRoue(prive, 1, 2, reg.choixMini)), { scores: null, cumul: null, jokers: null, bonus: null, prive });
       }
       const cats = CATS();
       const cat = cats[reg.cat % cats.length];
@@ -634,7 +661,7 @@
         return { q: q.q, c: q.c, d: q.d, choix: ordre.map(i => q.r[i]), bonne: ordre.indexOf(0) };
       });
       const prive = { qs, temps: TEMPS[reg.temps], joueurs: liste, par, parties: reg.parties, minis: reg.mini ? K.melanger(Object.keys(MINIS)) : null };
-      C().maj(etatManche(prive, 1, 1), { scores: null, cumul: null, jokers: null, prive });
+      C().maj(etatManche(prive, 1, 1), { scores: null, cumul: null, jokers: null, bonus: null, prive });
     },
 
     /* L'hôte : tout le monde a répondu, ou bonne réponse en manche 2 */
@@ -680,7 +707,7 @@
           <p class="etiquette">Partie ${e.partie}/${e.parties} · Manche ${e.manche}/3</p>
           <p class="nom-manche tv-titre">${m.nom}</p>
           <p class="regle">${m.regle}</p>
-          ${e.manche === 1 ? `<p class="etiquette">Vos jokers, une fois chacun par partie</p>
+          ${e.manche === 1 ? `<p class="etiquette">Vos jokers : un de chaque par partie, d'autres à gagner aux mini-jeux</p>
             <ul class="jokers-aide">${JOKERS.map(j => `<li><b>${j.nom}</b><span>${j.aide}</span></li>`).join('')}</ul>` : ''}
           ${s.scores ? C().classementHtml(cl, 5) : ''}
           ${hote ? '<button class="gros large" data-a="qgo" type="button">C\'est parti</button>' : attente(`${nom(s.hote)} lance la manche.`)}`;
@@ -746,10 +773,15 @@
           ${e.tour ? `<p class="etiquette">Après ${e.tour > 1 ? `${e.tour} belles` : 'une belle'}</p>` : ''}
           ${e.jeu === 'moutons' ? `<div class="bon-compte"><small>Le bon compte</small><b>${moutonsN(e)}</b><span>moutons</span></div>` : ''}
           <p class="nom-manche tv-titre">${noms.length ? (noms.length > 1 ? 'Ex aequo !' : `Bravo ${noms[0]} !`) : 'Personne ne gagne'}</p>
-          ${lots(e)}
           <ol class="classement">${e.res.map(x => `<li class="${x.id === moi ? 'moi' : ''}"><span>${nom(x.id)}</span>${x.temps != null ? resChrono(x) : `<b>${K.esc(x.txt)}</b>`}</li>`).join('')}</ol>
           ${compteur}`;
       }
+
+      if (e.phase === 'q-mini-lots') return `
+          <p class="etiquette">${MINIS[e.jeu].nom}</p>
+          <p class="nom-manche tv-titre">Distribution de jokers</p>
+          ${lots(e)}
+          ${compteur}`;
 
       if (e.phase === 'q-annonce') {
         const titre = e.i === 0 ? 'Première question' : e.i + 1 === e.par ? 'Dernière question' : 'Question suivante';
@@ -768,7 +800,6 @@
         const r = s.reponses || {};
         const joue = e.joueurs.includes(moi);
         const monJ = actifs(e).find(j => j.pid === moi);
-        const us = utilises(moi);
         const prets = joueurs.filter(id => r[id]).length;
         let corps;
         if (!joue) corps = attente('Les joueurs choisissent leurs jokers.');
@@ -783,7 +814,7 @@
         } else if (r[moi]) {
           corps = attente('Pas de joker pour cette question.');
         } else {
-          corps = `<div class="jokers grands">${JOKERS.map(j => `<button type="button" class="joker ${us[j.id] ? 'use' : ''}" data-a="qjoker" data-j="${j.id}" ${us[j.id] ? 'disabled' : ''}><b>${j.nom}</b><small>${us[j.id] ? 'Déjà joué' : j.aide}</small></button>`).join('')}</div>
+          corps = `<div class="jokers grands">${JOKERS.map(j => { const n = dispo(moi, j.id); return `<button type="button" class="joker ${n > 0 ? '' : 'use'}" data-a="qjoker" data-j="${j.id}" ${n > 0 ? '' : 'disabled'}><b>${j.nom}</b><small>${n > 0 ? j.aide : 'Déjà joué'}</small>${pastille(n)}</button>`; }).join('')}</div>
             <button class="gros clair large" data-a="qpret" type="button">Pas de joker</button>`;
         }
         return `
@@ -908,7 +939,7 @@
         return;
       }
       if (e.phase === 'q-mini-intro') { C().minuteur(() => { if (C().maintenant() >= e.fin) { C().arret(); avancer(e); } }, 500); return; }
-      const minute = { 'q-mini-res': e.belle ? BELLE : MINI_RES, 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION, 'q-alarme': ALARME, 'q-mini-annonce': ANNONCE_MINI }[e.phase];
+      const minute = { 'q-mini-res': e.belle ? BELLE : MINI_RES, 'q-mini-lots': LOTS, 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION, 'q-alarme': ALARME, 'q-mini-annonce': ANNONCE_MINI }[e.phase];
       if (minute && e.pause) return;
       if (minute) {
         let bip = -1;
@@ -973,15 +1004,16 @@
       },
       qjoker: b => {
         const e = S().etat, moi = C().moi, type = b.dataset.j;
-        if (e.phase !== 'q-jokers' || utilises(moi)[type] || actifs(e).some(j => j.pid === moi)) return;
+        if (e.phase !== 'q-jokers' || dispo(moi, type) <= 0 || actifs(e).some(j => j.pid === moi)) return;
         if (type === 'block' || type === 'vol') { cible = type; return C().rafraichir(); }
-        C().ecrire(`jokers/${moi}/${type}`, { g: e.g, t: C().maintenant() });
+        C().ecrire(`jokers/${moi}/${type}`, { g: e.g, t: C().maintenant(), n: joues(moi, type) + 1 });
         C().ecrire('reponses/' + moi, { pret: 1 });
       },
       qcible: b => {
         const e = S().etat;
         if (!cible || e.phase !== 'q-jokers') return;
-        C().ecrire(`jokers/${C().moi}/${cible}`, { g: e.g, t: C().maintenant(), cible: b.dataset.id });
+        if (dispo(C().moi, cible) <= 0) return;
+        C().ecrire(`jokers/${C().moi}/${cible}`, { g: e.g, t: C().maintenant(), cible: b.dataset.id, n: joues(C().moi, cible) + 1 });
         C().ecrire('reponses/' + C().moi, { pret: 1 });
         cible = null;
       },
@@ -994,7 +1026,7 @@
       },
       qreprise: () => {
         const e = S().etat;
-        C().maj(etatManche(S().prive, e.partie, 1), { jokers: null });
+        C().maj(etatManche(S().prive, e.partie, 1), { jokers: null, bonus: null });
       },
     },
   });

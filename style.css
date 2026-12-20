@@ -469,12 +469,18 @@ body[data-q=q-alarme] .barre{visibility:hidden}
 .stop.dedans{border-color:#1fbf5f;box-shadow:0 8px 0 #040b38,0 0 30px #1fbf5f}
 .stop.dehors{border-color:#ff4d6d}
 /* Jokers gagnés aux mini-jeux */
-.lots{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.lot{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800}
-.lot small{font-weight:600;opacity:.8}
-.lot-carte{display:grid;place-items:center;min-width:76px;height:96px;padding:0 10px;border-radius:12px;background:linear-gradient(#fff,#ffe9a0);color:#0a1a6e;
-  border:3px solid #040b38;box-shadow:0 6px 0 #040b38,0 0 26px rgba(255,210,63,.7);font:400 22px/1 "Bowlby One",Impact,sans-serif}
-.neuf .lot-carte{animation:carte .8s cubic-bezier(.2,1.5,.4,1) calc(.4s + var(--k)*.25s) both}
+.lots{display:flex;flex-direction:column;gap:16px;width:100%}
+.lot{display:flex;flex-direction:column;align-items:center;gap:8px}
+.neuf .lot{animation:surgit .5s cubic-bezier(.2,1.5,.4,1) calc(var(--k)*.6s) both}
+.lot-nom{font:400 22px/1.1 "Bowlby One",Impact,sans-serif;color:#fff;text-shadow:0 3px 0 #040b38}
+.lot-nom small{font:800 14px/1 Rubik,sans-serif;text-shadow:none;color:#1fbf5f;background:#fff;border-radius:999px;padding:3px 9px;vertical-align:middle}
+.lot-cartes{display:flex;gap:10px;justify-content:center}
+.lot-carte{position:relative;display:grid;place-items:center;min-width:72px;height:92px;padding:0 10px;border-radius:12px;background:linear-gradient(#fff,#ffe9a0);color:#0a1a6e;
+  border:3px solid #040b38;box-shadow:0 6px 0 #040b38,0 0 26px rgba(255,210,63,.7);font:400 21px/1 "Bowlby One",Impact,sans-serif}
+.neuf .lot-carte{animation:carte .8s cubic-bezier(.2,1.5,.4,1) calc(.3s + var(--k)*.6s + var(--c)*.2s) both}
+.pastille{position:absolute;right:-8px;bottom:-8px;min-width:28px;height:28px;padding:0 6px;border-radius:999px;display:grid;place-items:center;
+  background:#ff4d6d;color:#fff;border:3px solid #fff;font:400 15px/1 "Bowlby One",Impact,sans-serif;font-style:normal;box-shadow:0 3px 0 #040b38}
+.joker{position:relative}
 /* Spectateurs d'un mini-jeu */
 .duel{min-height:40vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
 .duel-noms{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
