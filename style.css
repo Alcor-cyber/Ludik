@@ -338,12 +338,12 @@ body[data-q=q-question] .neuf .pupitre{animation:surgit .5s cubic-bezier(.2,1.4,
 
 /* Réponses : jaune, bleu, blanc, ciel */
 body.plateau .rep{border-color:#fff;box-shadow:0 5px 0 #040b38}
-body.plateau .r0{background:#ffd23f;color:#0a1a6e}
-body.plateau .r1{background:#2d6bff;color:#fff}
-body.plateau .r2{background:#fff;color:#0a1a6e}
-body.plateau .r3{background:#38c4ff;color:#06134f}
-body.plateau .rep b{background:rgba(10,26,110,.18)}
-body.plateau .rep.choisi{outline-color:#ffd23f}
+body.plateau .rep{background:linear-gradient(160deg,#1f44d8,#0d2290);color:#fff;border-color:#ffd23f}
+body.plateau .rep b{background:#ffd23f;color:#0a1a6e}
+body.plateau .rep.choisi{background:#ffd23f;color:#0a1a6e;outline-color:#fff}
+body.plateau .rep.choisi b{background:#0a1a6e;color:#ffd23f}
+body.plateau .rep.bonne{background:#ffd23f;color:#0a1a6e}
+body.plateau .rep.bonne b{background:#0a1a6e;color:#ffd23f}
 body[data-q=q-question] .neuf .rep{animation:surgit .4s cubic-bezier(.2,1.5,.4,1) both}
 body[data-q=q-question] .neuf .rep.r1{animation-delay:.06s}body[data-q=q-question] .neuf .rep.r2{animation-delay:.12s}body[data-q=q-question] .neuf .rep.r3{animation-delay:.18s}
 body.plateau .rep.bonne{animation:gagnant 1s ease-in-out infinite;opacity:1}
