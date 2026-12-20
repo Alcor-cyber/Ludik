@@ -519,7 +519,6 @@
     [3, 'Que signifie « faire le pied de grue » ?', 'Attendre longtemps', 'Danser', 'Se tenir sur un pied', 'Se faire remarquer'],
     [3, 'Que signifie l\'expression « peigner la girafe » ?', 'Faire un travail inutile', 'Être très grand', 'Se coiffer', 'Voyager loin'],
     [2, 'Quel est le pluriel de « cheval » ?', 'Chevaux', 'Chevals', 'Chevaus', 'Chevaux-s'],
-    [2, 'Quel est le pluriel de « bijou » ?', 'Bijoux', 'Bijous', 'Bijoues', 'Bijou'],
     [3, 'Quel est le pluriel de « landau » ?', 'Landaus', 'Landaux', 'Landeaux', 'Landau'],
     [2, 'Comment appelle-t-on un mot formé des initiales d\'autres mots et qui se prononce comme un mot, comme « ovni » ?', 'Un acronyme', 'Un sigle', 'Un anagramme', 'Un synonyme'],
     [3, 'Quel mot est l\'anagramme de « chien » ?', 'Niche', 'Chêne', 'Échine', 'Chenil'],

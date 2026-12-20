@@ -1020,7 +1020,7 @@
           ${e.joueurs.includes(moi) ? `<p class="gain ${g > 0 ? 'ok' : g < 0 ? 'ko' : ''}">${g > 0 ? `+${g}` : g < 0 ? `−${-g}` : mine == null ? 'Pas de réponse' : mine === e.bonne ? '0' : 'Raté'}</p>
             ${notes.length ? `<p class="notes">${notes.map(K.esc).join(' · ')}</p>` : ''}` : ''}
           ${C().classementHtml(cl, 5, e.gains || {})}
-          ${e.c === 'Test' ? '' : dejaSignale.has(cleQ(e.q)) ? '<p class="signale-ok">⚠️ Question signalée, merci.</p>' : '<button type="button" class="signaler" data-a="qsignal">⚠️ Signaler la question</button>'}
+          ${dejaSignale.has(cleQ(e.q)) ? '<p class="signale-ok">⚠️ Question signalée, merci.</p>' : '<button type="button" class="signaler" data-a="qsignal">⚠️ Signaler la question</button>'}
           ${e.pause ? `<p class="en-pause">Pause</p>` : `<p class="attente">${label} dans <b id="qsec"></b> s</p><div class="jauge"><i id="jauge"></i></div>`}
           ${hote ? `<button class="gros ${e.pause ? '' : 'clair'} large" data-a="qpause" type="button">${e.pause ? 'Reprendre' : 'Pause'}</button>` : e.pause ? attente(`${nom(s.hote)} a mis le jeu en pause.`) : ''}`;
       }
