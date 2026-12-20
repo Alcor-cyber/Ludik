@@ -177,6 +177,32 @@ section{margin-bottom:28px}
 @keyframes saute{40%{transform:scale(.9) rotate(-8deg)}}
 
 
+/* ---------- Quiz ---------- */
+.question{font:800 clamp(22px,6vw,30px)/1.25 Rubik,sans-serif}
+.jauge{width:100%;height:14px;border:3px solid var(--trait);border-radius:999px;background:var(--papier);overflow:hidden}
+.jauge i{display:block;height:100%;width:100%;background:var(--bleu);transition:width .1s linear}
+.jauge i.urgent{background:var(--rose)}
+.reponses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;width:100%}
+.rep{display:flex;align-items:center;gap:12px;min-height:68px;padding:10px 14px;border:3px solid var(--trait);border-radius:16px;text-align:left;font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--ombre);color:#fff}
+.rep b{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.25);font:400 18px/1 "Bowlby One",sans-serif}
+.rep span{flex:1}
+.rep i{font-style:normal;font-weight:800;background:var(--papier);color:var(--encre);border-radius:999px;padding:2px 10px}
+.r0{background:var(--rose)}.r1{background:var(--bleu)}.r2{background:#ff8a1f;color:#141210}.r3{background:#141210;color:#ffd23f}
+.rep:disabled{cursor:default}
+.rep:disabled:not(.choisi){opacity:.45}
+.rep.choisi{outline:4px solid var(--trait);outline-offset:3px}
+.rep.fausse{opacity:.35}
+.rep.bonne{transform:scale(1.03)}
+.gain{font:400 clamp(26px,8vw,36px)/1 "Bowlby One",Impact,sans-serif}
+.gain.ok{color:var(--bleu)}
+.classement{list-style:none;margin:0;padding:0;counter-reset:c;width:100%;display:flex;flex-direction:column;gap:6px}
+.classement li{counter-increment:c;display:flex;align-items:center;gap:10px;background:var(--papier);border:2px solid var(--trait);border-radius:12px;padding:8px 14px;font-weight:700;text-align:left}
+.classement li::before{content:counter(c);display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--tuile);color:var(--tuile-txt);font:400 15px/1 "Bowlby One",sans-serif}
+.classement li span{flex:1}
+.classement li.moi{border-width:3px;background:var(--fond)}
+.classement.final li:first-child{font-size:20px;padding:14px}
+.classement.final li:first-child::before{background:var(--rose);color:#fff;width:36px;height:36px}
+
 /* ---------- Choix du mode ---------- */
 .titre-mode{text-align:center;margin:4vh 0 22px}
 .choix-mode{margin:6vh 0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}

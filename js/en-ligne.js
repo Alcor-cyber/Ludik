@@ -23,7 +23,9 @@
   let code = null, refSalle = null, refTraits = null;
   let salle = null, traits = [], dernier = '', derniereCle = '', scene = null;
   let traite = null, minuteur = null, choixVote = null, monTrait = null, envoye = null;
-  const reg = { inf: 1, amn: false, duree: 3, imp: 1 };
+  const reg = { inf: 1, amn: false, duree: 3, imp: 1, nbq: 10, temps: 2, cat: 0 };
+  const TEMPS = [10, 15, 20, 30];
+  const CATS = () => ['Toutes', ...new Set(Ludik.QUIZ.map(q => q.c))];
 
   /* ---------- Firebase ---------- */
   function charger() {
@@ -161,7 +163,7 @@
 
   function maj(etat, extra = {}) {
     traite = null;
-    return refSalle.update({ etat: { ...etat, n: (salle.etat?.n || 0) + 1 }, votes: null, devine: null, ...extra });
+    return refSalle.update({ etat: { ...etat, n: (salle.etat?.n || 0) + 1 }, votes: null, devine: null, reponses: null, ...extra });
   }
 
   /* Carte secrète : touchez pour la retourner */
@@ -256,6 +258,65 @@
     },
   };
 
+  /* ---------- Quiz ---------- */
+  JEUX.quiz = {
+    nom: 'Quiz', min: 2,
+    reglages: () => {
+      reg.temps = Math.min(TEMPS.length - 1, Math.max(0, reg.temps));
+      const cats = CATS();
+      return pas('nbq', 'Questions', reg.nbq) + pas('temps', 'Temps par question', TEMPS[reg.temps], ' s')
+        + `<div class="reglage"><span>Thème</span><button type="button" class="bascule" data-a="cat">${K.esc(cats[reg.cat % cats.length])}</button></div>`;
+    },
+    lancer(liste) {
+      const cats = CATS();
+      const cat = cats[reg.cat % cats.length];
+      const pool = Ludik.QUIZ.filter(q => cat === 'Toutes' || q.c === cat);
+      const qs = K.melanger(pool).slice(0, reg.nbq).map(q => {
+        const ordre = K.melanger([0, 1, 2, 3]);
+        return { q: q.q, c: q.c, choix: ordre.map(i => q.r[i]), bonne: ordre.indexOf(0) };
+      });
+      const prive = { qs, temps: TEMPS[reg.temps], joueurs: liste };
+      maj(etatQuestion(prive, 0), { scores: null, prive });
+    },
+  };
+
+  function etatQuestion({ qs, temps, joueurs }, i) {
+    const q = qs[i];
+    const debut = maintenant() + 1500; // le temps que la question arrive sur tous les téléphones
+    return { phase: 'question', i, total: qs.length, q: q.q, c: q.c, choix: q.choix, debut, fin: debut + temps * 1000, joueurs };
+  }
+  const question = i => maj(etatQuestion(salle.prive, i));
+
+  function corriger() {
+    const e = salle.etat;
+    const cle = 'corr' + e.n;
+    if (traite === cle) return;
+    traite = cle;
+    const rep = salle.reponses || {};
+    const bonne = salle.prive.qs[e.i].bonne;
+    const scores = { ...(salle.scores || {}) };
+    const gains = {}, choisis = {}, compte = [0, 0, 0, 0];
+    e.joueurs.forEach(id => {
+      scores[id] = scores[id] || 0;
+      const r = rep[id];
+      if (!r) return;
+      choisis[id] = r.k;
+      compte[r.k]++;
+      if (r.k === bonne) {
+        const f = Math.max(0, Math.min(1, (e.fin - r.t) / (e.fin - e.debut)));
+        gains[id] = Math.round((500 + 500 * f) / 10) * 10;
+        scores[id] += gains[id];
+      }
+    });
+    maj({ phase: 'correction', i: e.i, total: e.total, q: e.q, c: e.c, choix: e.choix, bonne, compte, gains, choisis, joueurs: e.joueurs }, { scores });
+  }
+
+  function classement(liste) {
+    const sc = salle.scores || {};
+    return [...liste].sort((a, b) => (sc[b] || 0) - (sc[a] || 0)).map(id => ({ id, nom: nomBrut(id), pts: sc[id] || 0 }));
+  }
+  const classementHtml = (cl, max = 99) => `<ol class="classement">${cl.slice(0, max).map(c => `<li class="${c.id === moi ? 'moi' : ''}"><span>${K.esc(c.nom)}</span><b>${c.pts}</b></li>`).join('')}</ol>`;
+
   function parole(vivants, roles, manche) {
     let o = K.melanger(vivants);
     while (roles[o[0]] === 'amn' && o.length > 1) o.push(o.shift());
@@ -309,6 +370,13 @@
       const tete = e.candidats.filter(id => compte[id] === max);
       if (tete.length > 1 && !e.revote) return maj({ ...e, candidats: tete, revote: true, titre: 'Égalité ! On revote' });
       return JEUX[salle.jeu].apresVote(K.hasard(tete));
+    }
+
+    if (e.phase === 'question') {
+      const r = salle.reponses || {};
+      const presents = e.joueurs.filter(id => salle.joueurs[id]);
+      if (presents.length && presents.every(id => r[id])) corriger();
+      return;
     }
 
     if (e.phase === 'dessin') {
@@ -433,9 +501,36 @@
           : `<p class="attente">${nom(salle.hote)} tranche…</p>`}`;
       }
 
+      case 'question': {
+        const r = salle.reponses || {};
+        const mien = r[moi];
+        const joue = e.joueurs.includes(moi);
+        const nb = e.joueurs.filter(id => r[id]).length;
+        return `
+          <p class="etiquette">${K.esc(e.c)} · Question ${e.i + 1}/${e.total}</p>
+          <p class="question">${K.esc(e.q)}</p>
+          <div class="jauge"><i id="jauge"></i></div>
+          <div class="reponses">${e.choix.map((t, k) => `<button type="button" class="rep r${k} ${mien?.k === k ? 'choisi' : ''}" data-a="repondre" data-k="${k}" ${mien || !joue ? 'disabled' : ''}><b>${'ABCD'[k]}</b><span>${K.esc(t)}</span></button>`).join('')}</div>
+          <p class="attente">${mien ? 'Réponse enregistrée. ' : ''}${nb}/${e.joueurs.length} réponses</p>`;
+      }
+
+      case 'correction': {
+        const mine = e.choisis?.[moi];
+        const g = e.gains?.[moi];
+        const dernier = e.i + 1 >= e.total;
+        return `
+          <p class="etiquette">${K.esc(e.c)} · Question ${e.i + 1}/${e.total}</p>
+          <p class="question">${K.esc(e.q)}</p>
+          <div class="reponses">${e.choix.map((t, k) => `<div class="rep r${k} ${k === e.bonne ? 'bonne' : 'fausse'} ${mine === k ? 'choisi' : ''}"><b>${k === e.bonne ? '✓' : 'ABCD'[k]}</b><span>${K.esc(t)}</span><i>${e.compte?.[k] || 0}</i></div>`).join('')}</div>
+          ${e.joueurs.includes(moi) ? `<p class="gain ${g ? 'ok' : ''}">${g ? `+${g} points` : mine == null ? 'Pas de réponse' : 'Raté'}</p>` : ''}
+          ${classementHtml(classement(e.joueurs), 5)}
+          ${hote() ? `<button class="gros large" data-a="suivante" type="button">${dernier ? 'Voir le classement final' : 'Question suivante'}</button>` : `<p class="attente">${nom(salle.hote)} passe à la suite.</p>`}`;
+      }
+
       case 'fin':
         return `
           <p class="victoire">${K.esc(e.titre)}</p>
+          ${e.classement ? `<ol class="classement final">${e.classement.map(c => `<li class="${c.id === moi ? 'moi' : ''}"><span>${K.esc(c.nom)}</span><b>${c.pts}</b></li>`).join('')}</ol>` : ''}
           ${(e.lignes || []).map(l => `<p>${K.esc(l)}</p>`).join('')}
           ${e.bilan ? `<ul class="bilan">${e.bilan.map(b => `<li class="${b.mort ? 'mort' : ''}"><span>${K.esc(b.nom)}</span><b class="${b.imp ? 'role-inf' : ''}">${K.esc(b.role)}</b></li>`).join('')}</ul>` : ''}
           ${hote() ? fermer : `<p class="attente">${nom(salle.hote)} va relancer.</p>`}`;
@@ -463,6 +558,23 @@
       };
       tic();
       minuteur = setInterval(tic, 250);
+    }
+    if (e.phase === 'question') {
+      let bip = -1;
+      const tic = () => {
+        const total = e.fin - e.debut;
+        const reste = Math.max(0, e.fin - maintenant());
+        const j = $('#jauge');
+        if (j) { j.style.width = Math.min(100, reste / total * 100) + '%'; j.classList.toggle('urgent', reste < 5000); }
+        const sec = Math.ceil(reste / 1000);
+        if (sec <= 3 && sec > 0 && sec !== bip) { bip = sec; K.son(1000, 0.05); }
+        if (reste <= 0) {
+          clearInterval(minuteur);
+          if (hote() && salle.etat.phase === 'question') setTimeout(corriger, 600);
+        }
+      };
+      tic();
+      minuteur = setInterval(tic, 100);
     }
     if (e.phase === 'vote' && choixVote) {
       const b = scene.querySelector(`.pion[data-id="${choixVote}"]`);
@@ -538,6 +650,8 @@
       if (k === 'duree') reg.duree = Math.min(10, Math.max(1, reg.duree));
       if (k === 'imp') reg.imp = Math.min(2, Math.max(1, reg.imp));
       if (k === 'inf') reg.inf = Math.max(1, reg.inf);
+      if (k === 'nbq') reg.nbq = Math.min(30, Math.max(5, reg.nbq + d * 4));
+      if (k === 'temps') reg.temps = Math.min(TEMPS.length - 1, Math.max(0, reg.temps));
       dernier = ''; afficher();
     },
     amn: () => { reg.amn = !reg.amn; dernier = ''; afficher(); },
@@ -573,10 +687,23 @@
       refSalle.child('devine').set(v);
     },
     clore: () => reagir(true),
+    repondre: b => {
+      const e = salle.etat;
+      if (e.phase !== 'question' || salle.reponses?.[moi] || maintenant() > e.fin) return;
+      scene.querySelectorAll('.rep').forEach(x => { x.disabled = true; x.classList.toggle('choisi', x === b); });
+      refSalle.child('reponses/' + moi).set({ k: +b.dataset.k, t: maintenant() });
+    },
+    suivante: () => {
+      const e = salle.etat;
+      if (e.i + 1 < e.total) return question(e.i + 1);
+      const cl = classement(e.joueurs);
+      maj({ phase: 'fin', titre: cl[0].pts ? `${cl[0].nom} gagne` : 'Personne ne marque', classement: cl, lignes: [] });
+    },
+    cat: () => { reg.cat = (reg.cat + 1) % CATS().length; dernier = ''; afficher(); },
     juge: b => JEUX[salle.jeu].apresDevine(b.dataset.ok === '1'),
     continuer: () => JEUX[salle.jeu].continuer(),
     rejouer: () => { refTraits.remove(); ACTIONS.lancer(); },
-    salon: () => { refTraits.remove(); maj({ phase: 'salon' }, { secrets: null, prive: null }); },
+    salon: () => { refTraits.remove(); maj({ phase: 'salon' }, { secrets: null, prive: null, scores: null }); },
   };
 
   function clic(e) {
