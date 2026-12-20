@@ -10,8 +10,11 @@
   const PREFERE = ['thomas', 'nicolas', 'henri', 'paul', 'daniel', 'mathieu', 'google français', 'french'];
   const choisir = () => {
     const fr = synth.getVoices().filter(v => /^fr(-|_|$)/i.test(v.lang));
-    voix = fr.find(v => /fr.FR/i.test(v.lang) && PREFERE.some(p => v.name.toLowerCase().includes(p)))
-      || fr.find(v => /fr.FR/i.test(v.lang)) || fr[0] || null;
+    // Les voix « améliorées » / « naturelles » (iOS, Android, Edge) sonnent bien moins robotiques
+    const note = v => { const n = v.name.toLowerCase();
+      return (/premium|enhanced|amélioré|natural|neural|online/.test(n) ? 100 : 0) + (/google/.test(n) ? 40 : 0)
+        + (/fr.FR/i.test(v.lang) ? 20 : 0) + (PREFERE.some(p => n.includes(p)) ? 10 : 0) + (v.localService === false ? 5 : 0); };
+    voix = fr.sort((a, b) => note(b) - note(a))[0] || null;
   };
   choisir();
   synth.addEventListener?.('voiceschanged', choisir);
@@ -47,7 +50,7 @@
       const u = new SpeechSynthesisUtterance(texte);
       u.lang = 'fr-FR';
       if (voix) u.voice = voix;
-      u.rate = 0.92; u.pitch = 0.8; u.volume = 1;
+      u.rate = 1; u.pitch = 1; u.volume = 1;
       u.onstart = debutCrepite;
       u.onend = u.onerror = finCrepite;
       synth.speak(u);
