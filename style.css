@@ -98,6 +98,9 @@ section{margin-bottom:28px}
 .jeu:hover{transform:translate(-2px,-2px) rotate(-.6deg);box-shadow:7px 7px 0 var(--ombre)}
 .jeu strong{font:400 26px/1.05 "Bowlby One",Impact,sans-serif}
 .jeu small{font-size:14px;font-weight:500}
+.jeu{display:grid;grid-template-columns:minmax(0,1fr) 92px;grid-auto-rows:auto;align-content:space-between;column-gap:12px}
+.jeu>:not(.illu){grid-column:1}
+.jeu .illu{grid-column:2;grid-row:1/span 3;align-self:center;width:92px;height:92px}
 .dos{background:repeating-linear-gradient(45deg,var(--papier) 0 10px,light-dark(#ffe9a3,#2d2516) 10px 20px);cursor:default;align-items:center;justify-content:center;text-align:center}
 .dos:hover{transform:none;box-shadow:5px 5px 0 var(--ombre)}
 .dos span{background:var(--papier);border:2px solid var(--trait);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px}
