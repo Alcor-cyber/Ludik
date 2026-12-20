@@ -370,6 +370,20 @@ body.plateau .alerte{background:#ff4d6d}
 
 .en-pause{font:400 clamp(30px,9vw,44px)/1 "Bowlby One",Impact,sans-serif;color:#ffd23f;animation:clignote 1.2s steps(2) infinite}
 
+/* Correction sur téléphone : seulement la bonne réponse, pour voir le classement sans défiler */
+@media (max-width:600px){
+  body[data-q=q-correction] .ecran{gap:12px}
+  body[data-q=q-correction] .rep:not(.bonne){display:none}
+  body[data-q=q-correction] .rep.bonne,body[data-q=q-correction] .rep.bonne.choisi{background:#1fbf5f;color:#fff;border-color:#fff;outline:0;transform:none;
+    animation:gagnantVert 1s ease-in-out infinite}
+  body[data-q=q-correction] .rep.bonne b{background:#fff;color:#1fbf5f}
+  body[data-q=q-correction] .pupitre{padding:14px 14px}
+  body[data-q=q-correction] .pupitre::before{display:none}
+  body[data-q=q-correction] .question{font-size:clamp(17px,4.8vw,22px)}
+  body[data-q=q-correction] .classement li{padding:6px 12px}
+}
+@keyframes gagnantVert{50%{box-shadow:0 5px 0 #040b38,0 0 0 6px rgba(31,191,95,.5),0 0 34px rgba(31,191,95,.8)}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
 }
