@@ -71,14 +71,18 @@ section{margin-bottom:28px}
 .titre-ligne{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;margin-bottom:14px}
 .compte{font-weight:700;font-size:14px}
 
-.tablee{background:var(--papier);border:3px solid var(--trait);border-radius:18px;padding:18px;box-shadow:6px 6px 0 var(--ombre)}
-.joueurs{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:44px}
-.joueurs li{display:flex;align-items:center;gap:2px;background:var(--fond);border:2px solid var(--trait);border-radius:999px;padding:4px 4px 4px 14px;font-weight:700;animation:pose .25s ease-out}
+.tablee{background:var(--papier);border:3px solid var(--trait);border-radius:18px;padding:18px 18px 22px;box-shadow:6px 6px 0 var(--ombre)}
+.joueurs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:44px}
+.joueurs li{display:flex;align-items:center;gap:2px;background:var(--fond);border:2px solid var(--trait);border-radius:999px;padding:4px 4px 4px 14px;font-weight:700}
+.joueurs li.neuf{animation:pose .25s ease-out}
 .joueurs li:nth-child(4n+2){background:var(--rose);color:#fff}
 .joueurs li:nth-child(4n+3){background:var(--bleu);color:#fff}
 .joueurs li:nth-child(4n){background:var(--papier)}
 .joueurs li button{border:0;background:none;width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;color:inherit}
 .joueurs li button:hover{background:rgba(0,0,0,.12)}
+.joueurs .plus,.joueurs .saisie{padding:0;background:var(--papier)!important;color:var(--encre)!important;border-style:dashed}
+.joueurs .plus button{width:46px;height:40px;border-radius:999px;font:800 26px/1 Rubik,sans-serif}
+.joueurs .saisie input{width:9em;height:40px;border:0;background:none;padding:0 14px;font-size:16px;font-weight:700;outline:none}
 .joueurs .vide{background:none;border:2px dashed var(--trait);color:var(--encre);padding:8px 14px;font-weight:500;opacity:.75}
 @keyframes pose{from{transform:scale(.6) rotate(-8deg);opacity:0}}
 .ajout{display:flex;gap:8px}

@@ -24,10 +24,26 @@
     minuteur = setTimeout(() => t.classList.remove('vu'), 2200);
   }
 
+  let saisie = false, neuf = -1;
   function dessinerJoueurs() {
-    $('#joueurs').innerHTML = joueurs.length
-      ? joueurs.map((j, i) => `<li>${esc(j)}<button type="button" data-i="${i}" aria-label="Retirer ${esc(j)}">×</button></li>`).join('')
-      : '<li class="vide">Personne à table. Ambiance feutrée.</li>';
+    const liste = joueurs.map((j, i) => `<li${i === neuf ? ' class="neuf"' : ''}>${esc(j)}<button type="button" data-i="${i}" aria-label="Retirer ${esc(j)}">×</button></li>`).join('');
+    const ajout = saisie
+      ? `<li class="saisie"><form id="ajout" autocomplete="off"><input id="nom" maxlength="18" placeholder="Prénom" aria-label="Prénom du joueur" enterkeyhint="done" autocapitalize="words"></form></li>`
+      : `<li class="plus"><button type="button" id="plus" aria-label="Ajouter un joueur">+</button></li>`;
+    $('#joueurs').innerHTML = liste + ajout;
+    neuf = -1;
+    if (saisie) $('#nom').focus();
+  }
+
+  function ajouter(nom) {
+    nom = nom.trim();
+    if (!nom) return false;
+    if (joueurs.some(j => j.toLowerCase() === nom.toLowerCase())) { toast(`${nom} est déjà à table.`); return false; }
+    if (joueurs.length >= 20) { toast('Vingt convives, la table est pleine.'); return false; }
+    joueurs.push(nom);
+    neuf = joueurs.length - 1;
+    sauver();
+    return true;
   }
 
   function dessinerJeux() {
@@ -77,20 +93,25 @@
   }
 
   /* --- Événements --- */
-  $('#ajout').addEventListener('submit', e => {
+  $('#joueurs').addEventListener('submit', e => {
     e.preventDefault();
-    const champ = $('#nom');
-    const nom = champ.value.trim();
-    if (!nom) return;
-    if (joueurs.some(j => j.toLowerCase() === nom.toLowerCase())) { toast(`${nom} est déjà à table.`); return; }
-    if (joueurs.length >= 20) { toast('Vingt convives, la table est pleine.'); return; }
-    joueurs.push(nom);
-    champ.value = '';
-    champ.focus();
-    sauver(); dessinerJoueurs();
+    ajouter($('#nom').value);
+    dessinerJoueurs(); // le champ reste ouvert pour le joueur suivant
+  });
+
+  $('#joueurs').addEventListener('focusout', e => {
+    if (e.target.id !== 'nom') return;
+    const nom = e.target.value;
+    setTimeout(() => { // laisse passer un éventuel envoi
+      if (!saisie || document.activeElement?.id === 'nom') return;
+      ajouter(nom);
+      saisie = false;
+      dessinerJoueurs();
+    }, 0);
   });
 
   $('#joueurs').addEventListener('click', e => {
+    if (e.target.closest('#plus')) { saisie = true; dessinerJoueurs(); return; }
     const b = e.target.closest('button[data-i]');
     if (!b) return;
     joueurs.splice(+b.dataset.i, 1);
@@ -114,7 +135,7 @@
 
   /* --- Mise à jour automatique ---
      À chaque modification publiée : augmenter VERSION ici ET dans version.json. */
-  const VERSION = 7;
+  const VERSION = 8;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   async function verifierMaj() {
     try {
