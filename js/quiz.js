@@ -125,7 +125,7 @@
 
 
   /* ---------- Mini-jeux entre les manches : le gagnant récupère un joker ---------- */
-  const MINI_RES = 12000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000, CASE_ROUE = 64;
+  const MINI_RES = 12000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
   const MINIS = {
     chrono: { nom: 'Chrono aveugle', regle: e => `Le chrono démarre puis disparaît au bout de 3 secondes. Arrêtez-le pile à <b>${e.cible} secondes</b>.` },
     memo: { nom: 'Mémo', regle: () => 'Regardez la suite de couleurs, puis reproduisez-la. Elle s\'allonge à chaque tour : une erreur et c\'est fini.' },
@@ -285,6 +285,24 @@
   };
   const m = () => mj;
   for (const [id, x] of Object.entries(EXT)) MINIS[id] = { nom: x.nom, regle: x.regle };
+
+  /* La roue : 8 cases jaunes et bleues, ampoules sur le pourtour */
+  const COURT = { chrono: 'Chrono', memo: 'Mémo', buzzer: 'Buzzer', cible: 'Cible', intrus: 'Intrus', calcul: 'Calcul', stop: 'Stop', moutons: 'Moutons' };
+  function roue(jeu) {
+    const ids = Object.keys(MINIS), n = ids.length, a = 360 / n, c = 150, r = 138;
+    const pt = (deg, rr) => { const t = deg * Math.PI / 180; return [(c + rr * Math.sin(t)).toFixed(1), (c - rr * Math.cos(t)).toFixed(1)]; };
+    const cases = ids.map((id, k) => {
+      const [x1, y1] = pt(k * a, r), [x2, y2] = pt((k + 1) * a, r);
+      const fond = k % 2 ? '#2d6bff' : '#ffd23f', txt = k % 2 ? '#fff' : '#0a1a6e';
+      return `<path d="M${c} ${c} L${x1} ${y1} A${r} ${r} 0 0 1 ${x2} ${y2} Z" fill="${fond}" stroke="#040b38" stroke-width="3"/>
+        <g transform="rotate(${k * a + a / 2} ${c} ${c})"><g transform="translate(${c} ${c - 70}) scale(.34) translate(-60 -60)">${(Ludik.MINI_ILLUS?.[id] || '').replace(/<\/?svg[^>]*>/g, '')}</g>
+        <text x="${c}" y="${c - 112}" text-anchor="middle" font-family="Bowlby One, Impact, sans-serif" font-size="14" fill="${txt}">${COURT[id] || id}</text></g>`;
+    }).join('');
+    const ampoules = Array.from({ length: 24 }, (_, k) => { const [x, y] = pt(k * 15, 146); return `<circle cx="${x}" cy="${y}" r="4" class="ampoule ${k % 2 ? 'b' : ''}"/>`; }).join('');
+    const svg = `<svg viewBox="0 0 300 300"><circle cx="${c}" cy="${c}" r="148" fill="#040b38"/>${cases}${ampoules}</svg>`;
+    const k = ids.indexOf(jeu);
+    return { svg, tour: 360 * 5 - (k * a + a / 2), pas: a };
+  }
 
   /* La roulette tire le mini-jeu (et la cible du chrono, annoncée dans la règle) */
   function etatRoue(p, partie, manche, jeu = p.minis[((partie - 1) * 2 + manche - 2) % p.minis.length]) {
@@ -636,17 +654,18 @@
       if (e.phase === 'q-mini') return vueMini(e);
 
       if (e.phase === 'q-roue') {
-        const ids = Object.keys(MINIS), tours = 4;
-        const bande = Array.from({ length: (tours + 1) * ids.length + 2 }, (_, k) => ids[k % ids.length]);
-        const arrivee = tours * ids.length + ids.indexOf(e.jeu);
+        const { svg, tour } = roue(e.jeu);
         const ecoule = Math.max(0, C().maintenant() - e.debutRoue);
+        const fini = ecoule >= ROUE;
         return `
           <p class="etiquette">${e.solo ? 'Mini-jeu · entraînement' : `Avant la manche ${e.manche} · un joker à gagner`}</p>
           <p class="nom-manche tv-titre">La roulette</p>
-          <div class="roue ${ecoule >= ROUE ? 'arrive' : ''}" id="roue">
-            <div class="roue-bande" style="--fin:${-(arrivee - 1) * CASE_ROUE}px;--case:${CASE_ROUE}px;animation-delay:${-ecoule}ms">${bande.map((id, k) => `<span class="${k === arrivee ? 'gagnant' : ''}">${MINIS[id].nom}</span>`).join('')}</div>
-            <i class="roue-fenetre"></i>
-          </div>`;
+          <div class="roue ${fini ? 'arrive' : ''}" id="roue">
+            <i class="roue-fleche"></i>
+            <div class="roue-disque" style="--r:${tour}deg;animation-delay:${e.debutRoue - C().maintenant()}ms">${svg}</div>
+            <b class="roue-moyeu"></b>
+          </div>
+          <p class="roue-resultat" id="roue-res">${MINIS[e.jeu].nom}</p>`;
       }
 
       if (e.phase === 'q-mini-intro') {
@@ -655,6 +674,7 @@
         const prets = joueurs.filter(id => r[id]?.ok);
         return `
           <p class="etiquette">${e.solo ? 'Mini-jeu · entraînement' : 'Mini-jeu · un joker à récupérer'}</p>
+          <div class="illu-regle">${Ludik.MINI_ILLUS?.[e.jeu] || ''}</div>
           <p class="nom-manche tv-titre">${MINIS[e.jeu].nom}</p>
           <p class="regle">${MINIS[e.jeu].regle(e)}</p>
           ${joue ? (r[moi]?.ok ? '<p class="badge-joker">Prêt ! On attend les autres…</p>' : '<button class="gros large ok-mini" data-a="qok" type="button">OK, c\'est parti</button>') : ''}
@@ -826,14 +846,14 @@
       }
       if (e.phase === 'q-mini') return brancherMini(e);
       if (e.phase === 'q-roue') {
-        // Le cliquetis de la roulette suit la même courbe que l'animation
-        const n = Object.keys(MINIS).length, arrivee = 4 * n + Object.keys(MINIS).indexOf(e.jeu) - 1;
+        // Le cliquetis suit la même courbe que la rotation : un clic par case
+        const { tour, pas } = roue(e.jeu);
         let derniere = -1;
         C().minuteur(() => {
           const t = C().maintenant(), x = Math.min(1, Math.max(0, (t - e.debutRoue) / ROUE));
-          const pos = Math.floor((1 - Math.pow(1 - x, 3)) * arrivee);
+          const pos = Math.floor((1 - Math.pow(1 - x, 3)) * tour / pas);
           if (pos !== derniere && x < 1) { derniere = pos; K.son(1300, 0.03, 'square', 0.08); }
-          if (t >= e.fin) { C().arret(); document.getElementById('roue')?.classList.add('arrive'); fanfare([[523, 0], [659, 120], [784, 240], [1047, 360, .35]]); setTimeout(() => avancer(e), 900); }
+          if (t >= e.fin) { C().arret(); document.getElementById('roue')?.classList.add('arrive'); fanfare([[523, 0], [659, 120], [784, 240], [1047, 360, .35]]); setTimeout(() => avancer(e), 1400); }
         }, 30);
         return;
       }
