@@ -72,7 +72,7 @@
       let c, essai = 0;
       do {
         c = Array.from({ length: 4 }, () => LETTRES[Math.random() * LETTRES.length | 0]).join('');
-      } while ((await db.ref('salles/' + c + '/hote').get()).exists() && ++essai < 10);
+      } while ((c === 'TEST' || (await db.ref('salles/' + c + '/hote').get()).exists()) && ++essai < 10);
       await db.ref('salles/' + c).set({ hote: moi, cree: firebase.database.ServerValue.TIMESTAMP, jeu: 'infiltre', etat: { phase: 'salon', n: 0 } });
       await db.ref('traits/' + c).remove();
       entrer(c, nom);
@@ -85,6 +85,7 @@
     if (!/^[A-Z]{4}$/.test(c)) return Ludik.toast('Le code fait quatre lettres.');
     try {
       await charger();
+      if (c === 'TEST') return salleTest(nom);
       if (!(await db.ref('salles/' + c + '/hote').get()).exists()) return Ludik.toast(`Aucune salle ${c}.`);
       entrer(c, nom);
     } catch (e) { erreur(e); }
@@ -128,7 +129,7 @@
       if (!salle || !salle.hote) { Ludik.toast('La salle a été fermée.'); return Ludik.fermer(); }
       if (!salle.joueurs?.[moi]) { Ludik.toast('Vous avez quitté la salle.'); return Ludik.fermer(); }
       afficher();
-      if (salle.hote === moi) reagir();
+      if (salle.hote === moi) { reagir(); bots(); }
     });
     refTraits.on('value', s => {
       traits = Object.values(s.val() || {});
@@ -595,6 +596,61 @@
     const b = e.target.closest('[data-a]');
     if (!b || b.disabled || !salle) return;
     (ACTIONS[b.dataset.a] || JEUX[salle.jeu]?.actions?.[b.dataset.a])?.(b);
+  }
+
+  /* ---------- Salle TEST : vous êtes l'hôte, trois bots jouent avec vous ---------- */
+  const BOTS = ['Bot Gaston', 'Bot Lucette', 'Bot Firmin'];
+  async function salleTest(nomHote) {
+    await db.ref('salles/TEST').set({
+      hote: moi, test: true, cree: firebase.database.ServerValue.TIMESTAMP, jeu: 'quiz', etat: { phase: 'salon', n: 0 },
+      joueurs: Object.fromEntries(BOTS.map((b, i) => ['bot' + i, { nom: b, t: 9e12 + i, co: true, bot: true }])),
+    });
+    await db.ref('traits/TEST').remove();
+    planifie.clear();
+    entrer('TEST', nomHote);
+  }
+
+  const planifie = new Set();
+  const entre = (a, b) => a + Math.random() * (b - a);
+  function gribouillis() {
+    let x = entre(.2, .8), y = entre(.2, .8);
+    return Array.from({ length: 14 }, () => {
+      x = Math.min(.92, Math.max(.08, x + entre(-.08, .08)));
+      y = Math.min(.92, Math.max(.08, y + entre(-.08, .08)));
+      return [+x.toFixed(3), +y.toFixed(3)];
+    });
+  }
+
+  /* Les bots jouent depuis le téléphone de l'hôte */
+  function bots() {
+    if (!salle?.test) return;
+    const e = salle.etat || {};
+    const plus = (cle, delai, fn) => {
+      const k = e.n + ':' + cle;
+      if (planifie.has(k)) return;
+      planifie.add(k);
+      setTimeout(() => { if (salle?.etat?.n === e.n) fn(); }, Math.max(300, delai));
+    };
+    for (const b of Object.keys(salle.joueurs || {}).filter(id => salle.joueurs[id].bot)) {
+      if (e.phase === 'vote' && e.votants?.includes(b) && !salle.votes?.[b]) {
+        plus(b, entre(1500, 4000), () => refSalle.child('votes/' + b).set(K.hasard(e.candidats.filter(x => x !== b && salle.joueurs[x]))));
+      }
+      if (e.phase === 'devine' && e.qui === b && !salle.devine) {
+        plus(b, 2500, () => refSalle.child('devine').set(K.hasard(['Aucune idée', 'Le chat', 'Fromage', 'Paris', 'Une chaise'])));
+      }
+      if (e.phase === 'dessin' && e.ordre[e.pos] === b) {
+        plus(b, entre(1200, 2500), () => refTraits.push({ pid: b, pos: e.pos, c: couleur(b), p: gribouillis() }));
+      }
+      if (e.phase === 'q-question' && e.joueurs.includes(b) && !salle.reponses?.[b]) {
+        const min = Math.max(0, e.debut - maintenant()) + 800;
+        const max = Math.min(min + 7000, e.fin - maintenant() - 300);
+        plus(b, entre(min, Math.max(min, max)), () => {
+          const bonne = salle.prive.qs[e.g].bonne;
+          const k = Math.random() < .55 ? bonne : K.hasard([0, 1, 2, 3].filter(x => x !== bonne));
+          refSalle.child('reponses/' + b).set({ k, t: maintenant() });
+        });
+      }
+    }
   }
 
   /* ---------- Pour les jeux en ligne définis ailleurs (quiz.js) ---------- */
