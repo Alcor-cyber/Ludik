@@ -446,6 +446,39 @@ body[data-q=q-alarme] .barre{visibility:hidden}
 .conf-titre{font:400 26px/1.1 "Bowlby One",Impact,sans-serif;margin:0}
 .confirme p{margin:0}
 
+/* L'Intrus */
+.intrus{width:min(100%,380px);display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px;background:rgba(4,11,56,.65);border:3px solid #ffd23f;border-radius:16px;touch-action:manipulation}
+.intrus button{aspect-ratio:1;border:0;padding:3px;background:transparent;border-radius:8px;display:grid;place-items:center}
+.intrus button.faux{background:rgba(255,77,109,.6)}
+.intrus svg{width:100%;height:100%;display:block}
+.intrus .carre{width:86%;height:86%;border-radius:22%;display:block}
+/* Calcul mental */
+.calcul{width:100%;display:flex;flex-direction:column;gap:14px;align-items:center}
+.operation{font:400 clamp(34px,11vw,54px)/1.1 "Bowlby One",Impact,sans-serif;color:#fff;text-shadow:0 4px 0 #040b38;background:linear-gradient(180deg,#1636c4,#0b1f86);border:4px solid #ffd23f;border-radius:20px;padding:18px 22px;width:100%}
+.choix-calcul{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choix-calcul button{min-height:72px;border:3px solid #ffd23f;border-radius:16px;background:linear-gradient(160deg,#1f44d8,#0d2290);color:#fff;font:400 28px/1 "Bowlby One",Impact,sans-serif;box-shadow:0 5px 0 #040b38;touch-action:manipulation}
+.choix-calcul button.faux{background:#ff4d6d;opacity:.5}
+/* Stop à la ligne */
+.stop{width:100%;min-height:40vh;display:flex;flex-direction:column;justify-content:center;gap:24px;border:4px solid #fff;border-radius:24px;background:linear-gradient(180deg,#1636c4,#0b1f86);padding:20px;box-shadow:0 8px 0 #040b38;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
+.piste{position:relative;height:56px;border-radius:14px;background:#040b38;border:3px solid #fff;overflow:hidden}
+.zone-or{position:absolute;top:0;bottom:0;background:linear-gradient(180deg,#ffe58a,#ffd23f);box-shadow:0 0 20px #ffd23f}
+.curseur{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;background:#ff4d6d;border-radius:3px;box-shadow:0 0 10px #ff4d6d}
+.stop-tape{font:400 clamp(36px,12vw,56px)/1 "Bowlby One",Impact,sans-serif;color:#ffd23f;text-shadow:0 4px 0 #040b38}
+.stop.dedans{border-color:#1fbf5f;box-shadow:0 8px 0 #040b38,0 0 30px #1fbf5f}
+.stop.dehors{border-color:#ff4d6d}
+/* Le Compte est bon */
+.pre{position:relative;width:100%;height:40vh;border-radius:22px;border:4px solid #fff;overflow:hidden;box-shadow:0 8px 0 #040b38;
+  background:radial-gradient(120% 60% at 50% 0,#a8e06b,#5fb83a 55%,#3f8f27)}
+.pre span{position:absolute;width:13%;margin:-4% 0 0 -6%;display:block}
+.pre svg{width:100%;height:auto;display:block;overflow:visible}
+.touffe{position:absolute;width:10px;height:6px;border-radius:50% 50% 0 0;background:#2f7a1d}
+.pre-cache{position:absolute;inset:0;display:grid;place-items:center;margin:0;font:400 clamp(24px,7vw,34px)/1.1 "Bowlby One",Impact,sans-serif;color:#fff;text-shadow:0 3px 0 #2f7a1d}
+.compteur-mouton{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;opacity:.35;pointer-events:none}
+.compteur-mouton.actif{opacity:1;pointer-events:auto}
+.compteur-mouton>button:not(.gros){width:60px;height:60px;border-radius:50%;border:3px solid #ffd23f;background:#122a9c;color:#fff;font:800 30px/1 Rubik,sans-serif;touch-action:manipulation}
+.compteur-mouton b{min-width:2.2em;font:400 48px/1 "Bowlby One",Impact,sans-serif;color:#ffd23f}
+.compteur-mouton .gros{flex-basis:100%;max-width:260px}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
 }

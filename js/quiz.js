@@ -14,7 +14,8 @@
   const RANG = [1000, 800, 650, 550, 450, 400, 350];
   const ptsRang = r => RANG[r] ?? 300;
   const MALUS = 300;
-  const reg = { par: 10, parties: 1, temps: 2, cat: 0, niv: 0, mini: true };
+  const reg = { par: 10, parties: 1, temps: 2, cat: 0, niv: 0, mini: true, mode: 'test', choixMini: 'intrus' };
+  const MODES_TEST = { normal: 'Quiz normal', test: 'Quiz test', mini: 'Mini-jeux' };
   const NIVEAUX = ['Progressive', 'Mélangée', 'Facile', 'Moyenne', 'Difficile'];
 
   const MANCHES = [
@@ -133,14 +134,165 @@
   const hasard = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const secondes = ms => (ms / 1000).toFixed(2).replace('.', ',');
 
-  function etatMini(p, partie, manche) {
-    const jeu = p.minis[((partie - 1) * 2 + manche - 2) % p.minis.length];
+
+  /* ---------- Mini-jeux, seconde fournée : L'Intrus, Calcul mental, Stop à la ligne, Le Compte est bon ---------- */
+  const fleche = r => `<svg viewBox="0 0 40 40" style="transform:rotate(${r}deg)"><path d="M20 4 L34 22 H25 V36 H15 V22 H6 Z" fill="#ffd23f" stroke="#040b38" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+  const fleur = (r, n) => `<svg viewBox="0 0 40 40" style="transform:rotate(${r}deg)">${Array.from({ length: n }, (_, k) => `<ellipse cx="20" cy="10" rx="5.5" ry="9" fill="#ff8fb0" stroke="#040b38" stroke-width="1.5" transform="rotate(${k * 360 / n} 20 20)"/>`).join('')}<circle cx="20" cy="20" r="5.5" fill="#ffd23f" stroke="#040b38" stroke-width="1.5"/></svg>`;
+  const mouton = (d, s) => `<svg viewBox="0 0 44 32" style="transform:scale(${d ? -s : s},${s})"><g fill="#141210"><rect x="12" y="20" width="3.5" height="10" rx="1.5"/><rect x="27" y="20" width="3.5" height="10" rx="1.5"/></g><g fill="#fff" stroke="#c9c2b0" stroke-width="1"><circle cx="12" cy="15" r="7"/><circle cx="20" cy="11" r="8"/><circle cx="28" cy="15" r="7"/><circle cx="18" cy="19" r="7"/><circle cx="26" cy="20" r="6"/></g><ellipse cx="36" cy="13" rx="5.5" ry="6.5" fill="#141210"/><circle cx="37.5" cy="11.5" r="1.2" fill="#fff"/></svg>`;
+  const moutonsN = e => 12 + Math.floor(hasard(e.seed + 7)() * 13);
+
+  const EXT = {
+    intrus: {
+      nom: 'L\'Intrus', regle: () => 'Trois grilles, un seul intrus à chaque fois : une nuance, un angle, un pétale. Une erreur coûte 3 secondes.', duree: 75000,
+      zone: '<div class="intrus" id="mini-zone"></div><p class="etiquette" id="mini-txt"></p>',
+      init(m, rnd) {
+        m.manche = 0; m.penal = 0;
+        m.intrus = [];
+        m.grilles = [0, 1, 2].map(k => {
+          const i = Math.floor(rnd() * 49), h = Math.floor(rnd() * 360), rot = Array.from({ length: 49 }, () => rnd());
+          const sens = rnd() < .5 ? -1 : 1;
+          const g = Array.from({ length: 49 }, (_, c) => {
+            const x = c === i;
+            if (k === 0) return `<span class="carre" style="background:hsl(${h} 72% ${x ? 58 : 54}%)"></span>`;
+            if (k === 1) return fleche(Math.floor(rot[c] * 4) * 90 + (x ? sens * 8 : 0));
+            return fleur(Math.floor(rot[c] * 360), x ? 5 : 6);
+          }).map((html, c) => `<button type="button" data-i="${c}">${html}</button>`).join('');
+          m.intrus.push(i);
+          return g;
+        });
+      },
+      dessiner(e, t, z, txt) {
+        if (m().rendu !== m().manche && m().manche < 3) { m().rendu = m().manche; z.innerHTML = m().grilles[m().manche]; }
+        if (!m().fini) txt.textContent = `Grille ${m().manche + 1}/3 · ${secondes(t - e.debut + m().penal)} s${m().penal ? ` (dont ${m().penal / 1000} s de pénalité)` : ''}`;
+        else txt.textContent = m().txt;
+      },
+      toucher(e, t, ev) {
+        const b = ev.target.closest('[data-i]');
+        if (!b) return;
+        if (+b.dataset.i === m().intrus[m().manche]) {
+          K.son(880, 0.12, 'triangle');
+          if (++m().manche >= 3) { const v = t - e.debut + m().penal; envoyer(v, `3 intrus en ${secondes(v)} s`); }
+        } else { m().penal += 3000; b.classList.add('faux'); K.son(140, 0.3, 'sawtooth'); }
+      },
+      tard: e => envoyer((3 - m().manche) * 1e6 + e.fin - e.debut, `${m().manche} intrus sur 3`),
+      bot: r => { const s = r(14000, 40000); return { delai: s, v: s, txt: `3 intrus en ${secondes(s)} s` }; },
+    },
+
+    calcul: {
+      nom: 'Calcul mental', regle: () => 'Cinq opérations, quatre propositions. Le plus rapide gagne ; une erreur coûte 3 secondes.', duree: 60000,
+      zone: '<div class="calcul" id="mini-zone"><p class="operation" id="mini-op"></p><div class="choix-calcul" id="mini-choix"></div></div><p class="etiquette" id="mini-txt"></p>',
+      init(m, rnd) {
+        const n = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+        const ops = [
+          () => { const a = n(23, 89), b = n(14, 78); return [`${a} + ${b}`, a + b]; },
+          () => { const a = n(52, 99), b = n(17, 49); return [`${a} − ${b}`, a - b]; },
+          () => { const a = n(6, 9), b = n(12, 19); return [`${a} × ${b}`, a * b]; },
+          () => { const a = n(4, 9), b = n(4, 9), c = n(5, 29); return [`${a} × ${b} − ${c}`, a * b - c]; },
+          () => { const a = n(2, 9), b = n(3, 9), c = n(3, 8); return [`(${a} + ${b}) × ${c}`, (a + b) * c]; },
+        ];
+        m.q = 0; m.penal = 0;
+        m.ops = ops.map(f => {
+          const [txt, r] = f();
+          const pres = [r, r + (rnd() < .5 ? 1 : -1), r + (rnd() < .5 ? 10 : -10), r + (rnd() < .5 ? 9 : -11)];
+          const ordre = pres.map(v => [rnd(), v]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+          return { txt, r, ordre };
+        });
+      },
+      dessiner(e, t, z, txt) {
+        const m0 = m();
+        if (m0.rendu !== m0.q && m0.q < 5) {
+          m0.rendu = m0.q;
+          const o = m0.ops[m0.q];
+          z.querySelector('#mini-op').textContent = `${o.txt} = ?`;
+          z.querySelector('#mini-choix').innerHTML = o.ordre.map(v => `<button type="button" data-v="${v}">${v}</button>`).join('');
+        }
+        txt.textContent = m0.fini ? m0.txt : `Opération ${m0.q + 1}/5 · ${secondes(t - e.debut + m0.penal)} s`;
+      },
+      toucher(e, t, ev) {
+        const b = ev.target.closest('[data-v]');
+        if (!b || b.disabled) return;
+        if (+b.dataset.v === m().ops[m().q].r) {
+          K.son(880, 0.1, 'triangle');
+          if (++m().q >= 5) { const v = t - e.debut + m().penal; envoyer(v, `5 calculs en ${secondes(v)} s`); }
+        } else { m().penal += 3000; b.disabled = true; b.classList.add('faux'); K.son(140, 0.3, 'sawtooth'); }
+      },
+      tard: e => envoyer((5 - m().q) * 1e6 + e.fin - e.debut, `${m().q} calcul${m().q > 1 ? 's' : ''} sur 5`),
+      bot: r => { const s = r(10000, 30000); return { delai: s, v: s, txt: `5 calculs en ${secondes(s)} s` }; },
+    },
+
+    stop: {
+      nom: 'Stop à la ligne', regle: () => 'Le curseur file de gauche à droite : arrêtez-le dans la zone dorée. Cinq essais, la zone rétrécit et le curseur accélère.', duree: 45000,
+      zone: '<div class="stop" id="mini-zone"><div class="piste"><i class="zone-or" id="mini-or"></i><b class="curseur" id="mini-cur"></b></div><p class="stop-tape">STOP</p></div><p class="etiquette" id="mini-txt"></p>',
+      init(m, rnd, e) {
+        const L = [18, 13, 9, 6, 4];
+        m.tours = L.map((w, k) => ({ w, g: rnd() * (100 - w), periode: [1500, 1250, 1050, 880, 760][k] }));
+        m.tour = 0; m.t0 = e.debut; m.touches = 0; m.dist = 0; m.pause = 0;
+      },
+      pos(t) { const o = m().tours[m().tour]; const x = ((t - m().t0) / o.periode) % 2; return (x < 1 ? x : 2 - x) * 100; },
+      dessiner(e, t, z, txt) {
+        const m0 = m(), o = m0.tours[Math.min(m0.tour, 4)];
+        const or = z.querySelector('#mini-or'), cur = z.querySelector('#mini-cur');
+        or.style.left = o.g + '%'; or.style.width = o.w + '%';
+        if (!m0.fini && t >= m0.pause) { cur.style.left = EXT.stop.pos(t) + '%'; z.classList.remove('dedans', 'dehors'); }
+        txt.textContent = m0.fini ? m0.txt : `Essai ${m0.tour + 1}/5 · ${m0.touches} dans la zone`;
+      },
+      toucher(e, t, ev) {
+        const m0 = m();
+        if (t < m0.pause) return;
+        const o = m0.tours[m0.tour], p = EXT.stop.pos(t);
+        const dedans = p >= o.g && p <= o.g + o.w;
+        m0.touches += dedans; m0.dist += Math.abs(p - (o.g + o.w / 2));
+        document.getElementById('mini-cur').style.left = p + '%';
+        document.getElementById('mini-zone').classList.add(dedans ? 'dedans' : 'dehors');
+        K.son(dedans ? 1000 : 160, 0.2, dedans ? 'triangle' : 'sawtooth');
+        m0.pause = t + 900;
+        if (++m0.tour >= 5) return envoyer((5 - m0.touches) * 1e6 + Math.round(m0.dist * 100), `${m0.touches}/5 dans la zone`);
+        m0.t0 = m0.pause;
+      },
+      tard: () => envoyer((5 - m().touches) * 1e6 + 5e5, `${m().touches}/5 dans la zone`),
+      bot: r => { const h = Math.floor(r(1, 5)); return { delai: r(8000, 14000), v: (5 - h) * 1e6 + Math.round(r(500, 3000)), txt: `${h}/5 dans la zone` }; },
+    },
+
+    moutons: {
+      nom: 'Le Compte est bon', regle: () => 'Un troupeau broute dans le pré pendant 4 secondes. Combien de moutons ? Le plus juste gagne, puis le plus rapide.', duree: 30000,
+      zone: '<div class="pre" id="mini-zone"></div><div class="compteur-mouton" id="mini-rep"><button type="button" data-m="-1" aria-label="Moins">−</button><b id="mini-val">10</b><button type="button" data-m="1" aria-label="Plus">+</button><button type="button" class="gros" data-m="ok">Valider</button></div><p class="etiquette" id="mini-txt"></p>',
+      init(m, rnd, e) {
+        const N = moutonsN(e);
+        m.val = 10; m.N = N;
+        m.pre = Array.from({ length: N }, () => `<span style="left:${4 + rnd() * 82}%;top:${6 + rnd() * 76}%;z-index:${Math.floor(rnd() * 9)}">${mouton(rnd() < .5, .8 + rnd() * .35)}</span>`).join('')
+          + Array.from({ length: 14 }, () => `<i class="touffe" style="left:${rnd() * 96}%;top:${rnd() * 94}%"></i>`).join('');
+      },
+      dessiner(e, t, z, txt) {
+        const m0 = m(), voir = t < e.debut + 4000;
+        if (voir && !m0.vu) { m0.vu = true; z.innerHTML = m0.pre; }
+        if (!voir && m0.vu !== 'cache') { m0.vu = 'cache'; z.innerHTML = '<p class="pre-cache">Combien de moutons ?</p>'; }
+        document.getElementById('mini-rep').classList.toggle('actif', !voir && !m0.fini);
+        document.getElementById('mini-val').textContent = m0.val;
+        txt.textContent = m0.fini ? m0.txt : voir ? `${Math.ceil((e.debut + 4000 - t) / 1000)} s pour compter…` : '';
+      },
+      toucher(e, t, ev) {
+        const b = ev.target.closest('[data-m]');
+        if (!b || t < e.debut + 4000) return;
+        if (b.dataset.m === 'ok') { const d = Math.abs(m().val - m().N); return envoyer(d * 1e6 + (t - e.debut), d ? `${m().val} (à ${d} près)` : `${m().val} : pile juste !`); }
+        m().val = Math.max(0, Math.min(60, m().val + +b.dataset.m));
+        K.son(700, 0.04);
+      },
+      tard: () => envoyer(Math.abs(m().val - m().N) * 1e6 + 3e4, `${m().val}, sans valider`),
+      bot: r => { const d = Math.floor(r(0, 4)); return { delai: r(7000, 15000), v: d * 1e6 + 9000, txt: d ? `À ${d} près` : 'Pile juste !' }; },
+    },
+  };
+  const m = () => mj;
+  for (const [id, x] of Object.entries(EXT)) MINIS[id] = { nom: x.nom, regle: x.regle };
+
+  function etatMini(p, partie, manche, jeu = p.minis[((partie - 1) * 2 + manche - 2) % p.minis.length]) {
     const debut = C().maintenant() + MINI_INTRO;
     const e = { phase: 'q-mini', jeu, partie, manche, parties: p.parties, joueurs: p.joueurs, debut, seed: Math.floor(Math.random() * 1e9) };
     if (jeu === 'chrono') { e.cible = 5 + Math.floor(Math.random() * 16); e.fin = debut + e.cible * 1000 + 8000; }
     if (jeu === 'buzzer') { e.vert = debut + 1500 + Math.floor(Math.random() * 4500); e.fin = e.vert + 4000; }
     if (jeu === 'memo') e.fin = debut + 90000;
     if (jeu === 'cible') e.fin = debut + 60000;
+    if (EXT[jeu]) e.fin = debut + EXT[jeu].duree;
+    if (p.solo) e.solo = true;
     return e;
   }
 
@@ -152,6 +304,7 @@
   }
 
   function finMini(e) {
+    if (e.solo) return C().maj({ phase: 'salon' });
     const r = S().reponses || {}, extra = {};
     for (const id of e.gagnants || []) {
       const pris = Object.keys(utilises(id));
@@ -176,9 +329,10 @@
     if (e.jeu === 'buzzer') jeu = '<div class="buzzer" id="mini-zone"><span id="mini-txt"></span></div>';
     if (e.jeu === 'chrono') jeu = `<div class="chrono-aveugle" id="mini-zone"><b id="mini-txt">0,00</b><span>Objectif : ${e.cible} s</span><i id="mini-sous">Touchez pour arrêter</i></div>`;
     if (e.jeu === 'memo') jeu = `<div class="memo" id="mini-zone">${COULEURS.map((c, k) => `<button type="button" class="pad" data-pad="${k}" style="--c:${c}" aria-label="Couleur ${k + 1}"></button>`).join('')}</div><p class="etiquette" id="mini-txt"></p>`;
+    if (EXT[e.jeu]) jeu = EXT[e.jeu].zone;
     if (e.jeu === 'cible') jeu = '<div class="cibles" id="mini-zone"><button type="button" class="la-cible" id="mini-cible" aria-label="Cible"></button><span id="mini-txt"></span></div>';
     return `
-      <p class="etiquette">Mini-jeu · un joker à récupérer</p>
+      <p class="etiquette">${e.solo ? 'Mini-jeu · entraînement' : 'Mini-jeu · un joker à récupérer'}</p>
       <p class="nom-manche tv-titre">${def.nom}</p>
       <p class="regle">${def.regle(e)}</p>
       <div class="mini-scene">
@@ -193,10 +347,12 @@
       const rnd = hasard(e.seed);
       mj = { n: e.n, fini: !!S().reponses?.[C().moi], k: 1, idx: 0, mode: 'voir', t0: e.debut + 500, compte: 0,
         seq: Array.from({ length: 40 }, () => Math.floor(rnd() * 4)), pos: Array.from({ length: 20 }, () => [10 + rnd() * 80, 10 + rnd() * 72]) };
+      EXT[e.jeu]?.init(mj, hasard(e.seed + 1), e);
     }
+    mj.rendu = null; if (mj.vu) mj.vu = null;
     const zone = document.getElementById('mini-zone');
     const joue = e.joueurs.includes(C().moi);
-    if (zone && joue) zone.addEventListener('pointerdown', ev => toucher(e, ev), { passive: true });
+    if (zone && joue) zone.closest('.mini-scene').addEventListener('pointerdown', ev => toucher(e, ev), { passive: true });
     let dernierPad = -1;
     C().minuteur(() => {
       const t = C().maintenant();
@@ -216,6 +372,7 @@
         if (e.jeu === 'buzzer') envoyer(2e9, 'Pas de buzz');
         if (e.jeu === 'chrono') envoyer(2e9, 'Chrono jamais arrêté');
         if (e.jeu === 'memo') envoyer((100 - (mj.k - 1)) * 1e6 + 90000, `${mj.k - 1} couleur${mj.k > 2 ? 's' : ''} retenue${mj.k > 2 ? 's' : ''}`);
+        if (EXT[e.jeu]) EXT[e.jeu].tard(e);
         if (e.jeu === 'cible') envoyer((20 - mj.compte) * 1e6 + 60000, `${mj.compte} cible${mj.compte > 1 ? 's' : ''} sur 20`);
       }
       if (t > e.fin + 1500) { C().arret(); avancer(e); }
@@ -225,6 +382,7 @@
   function dessiner(e, t, padSon) {
     const txt = document.getElementById('mini-txt'), zone = document.getElementById('mini-zone');
     if (!zone) return;
+    if (EXT[e.jeu]) return EXT[e.jeu].dessiner(e, t, zone, txt);
     if (e.jeu === 'buzzer') {
       const vert = t >= e.vert;
       zone.classList.toggle('vert', vert && !mj.fini);
@@ -267,6 +425,7 @@
   function toucher(e, ev) {
     const t = C().maintenant();
     if (mj.fini || t < e.debut || S().etat.n !== e.n) return;
+    if (EXT[e.jeu]) return EXT[e.jeu].toucher(e, t, ev);
     if (e.jeu === 'buzzer') {
       if (t < e.vert) { K.son(140, 0.4, 'sawtooth'); return envoyer(1e9, 'Faux départ'); }
       return envoyer(t - e.vert, `${Math.round(t - e.vert)} ms`);
@@ -299,6 +458,7 @@
     const r = (a, b) => a + Math.random() * (b - a);
     if (e.jeu === 'buzzer') { const ms = r(220, 650); return { delai: e.vert - e.debut + ms, v: ms, txt: `${Math.round(ms)} ms` }; }
     if (e.jeu === 'chrono') { const ec = r(100, 2500); return { delai: e.cible * 1000 + r(-2000, 2000), v: ec, txt: `Écart : ${secondes(ec)} s` }; }
+    if (EXT[e.jeu]) return EXT[e.jeu].bot(r);
     if (e.jeu === 'memo') { const k = Math.floor(r(3, 9)); return { delai: r(15000, 40000), v: (100 - k) * 1e6 + 30000, txt: `${k} couleurs retenues` }; }
     const s = r(14000, 30000); return { delai: s, v: s, txt: `20 cibles en ${secondes(s)} s` };
   };
@@ -354,12 +514,16 @@
     nom: 'Quiz', min: 2,
 
     reglages() {
+      const modeTest = S()?.test ? `<p class="etiquette">Salle TEST : mode</p>
+        <div class="pions">${Object.entries(MODES_TEST).map(([k, v]) => `<button type="button" class="pion ${reg.mode === k ? 'choisi' : ''}" data-a="qmode" data-m="${k}">${v}</button>`).join('')}</div>` : '';
+      if (S()?.test && reg.mode === 'mini') return modeTest + `<p class="etiquette">Quel mini-jeu ?</p>
+        <div class="pions">${Object.entries(MINIS).map(([k, v]) => `<button type="button" class="pion ${reg.choixMini === k ? 'choisi' : ''}" data-a="qchoixmini" data-m="${k}">${v.nom}</button>`).join('')}</div>`;
       reg.temps = Math.min(TEMPS.length - 1, Math.max(0, reg.temps));
       const cats = CATS();
       const total = reg.par * 3 * reg.parties;
       const minutes = Math.round(total * (TEMPS[reg.temps] + 25) / 60);
       const ligne = (k, label, val) => `<div class="reglage"><span>${label}</span><div class="pas"><button type="button" data-a="qreg" data-k="${k}" data-d="-1" aria-label="Moins">−</button><output>${val}</output><button type="button" data-a="qreg" data-k="${k}" data-d="1" aria-label="Plus">+</button></div></div>`;
-      return ligne('parties', 'Parties', reg.parties)
+      return modeTest + ligne('parties', 'Parties', reg.parties)
         + ligne('par', 'Questions par manche', reg.par)
         + ligne('temps', 'Temps par question', TEMPS[reg.temps] + ' s')
         + `<div class="reglage"><span>Thème</span><button type="button" class="bascule" data-a="qcat">${K.esc(cats[reg.cat % cats.length])}</button></div>`
@@ -369,6 +533,10 @@
     },
 
     lancer(liste) {
+      if (S().test && reg.mode === 'mini') {
+        const prive = { joueurs: liste, parties: 1, par: 1, qs: [], solo: true, minis: [reg.choixMini] };
+        return C().maj(etatMini(prive, 1, 2, reg.choixMini), { scores: null, cumul: null, jokers: null, prive });
+      }
       const cats = CATS();
       const cat = cats[reg.cat % cats.length];
       const niv = NIVEAUX[reg.niv];
@@ -387,7 +555,7 @@
         choisies = Array.from({ length: reg.parties }, (_, i) => choisies.slice(i * parPartie, (i + 1) * parPartie).sort((a, b) => a.d - b.d)).flat();
       }
       // Salle TEST : toujours la même question factice, pour ne rien dévoiler de la vraie banque
-      if (S().test) choisies = choisies.map((_, k) => ({ c: 'Test', d: [1, 2, 3][k % 3], q: `Question test n° ${k + 1} : choisissez « Bonne réponse ».`, r: ['Bonne réponse', 'Mauvaise réponse', 'Autre erreur', 'Toujours faux'] }));
+      if (S().test && reg.mode === 'test') choisies = choisies.map((_, k) => ({ c: 'Test', d: [1, 2, 3][k % 3], q: `Question test n° ${k + 1} : choisissez « Bonne réponse ».`, r: ['Bonne réponse', 'Mauvaise réponse', 'Autre erreur', 'Toujours faux'] }));
       const qs = choisies.map(q => {
         const ordre = K.melanger([0, 1, 2, 3]);
         return { q: q.q, c: q.c, d: q.d, choix: ordre.map(i => q.r[i]), bonne: ordre.indexOf(0) };
@@ -452,14 +620,16 @@
         const gagne = (e.gagnants || []).includes(moi);
         const pris = Object.keys(utilises(moi));
         let choix = '';
-        if (gagne && !pris.length) choix = '<p class="badge-joker">Vous avez encore tous vos jokers : rien à récupérer.</p>';
+        if (e.solo) choix = '';
+        else if (gagne && !pris.length) choix = '<p class="badge-joker">Vous avez encore tous vos jokers : rien à récupérer.</p>';
         else if (gagne && r[moi]?.rech) choix = `<p class="badge-joker">Joker ${JOKERS.find(j => j.id === r[moi].rech).nom} récupéré !</p>`;
         else if (gagne) choix = `<p class="etiquette">Quel joker récupérer ?</p><div class="jokers">${JOKERS.map(j => `<button type="button" class="joker" data-a="qrech" data-j="${j.id}" ${pris.includes(j.id) ? '' : 'disabled'}>${j.nom}</button>`).join('')}</div>`;
         const noms = (e.gagnants || []).map(nom);
         return `
           <p class="etiquette">${MINIS[e.jeu].nom}</p>
           <p class="nom-manche tv-titre">${noms.length ? (noms.length > 1 ? 'Ex aequo !' : `Bravo ${noms[0]} !`) : 'Personne ne gagne'}</p>
-          ${noms.length > 1 ? `<p>${noms.join(' et ')} récupèrent chacun un joker.</p>` : noms.length ? `<p>${noms[0]} récupère un joker.</p>` : ''}
+          ${e.jeu === 'moutons' ? `<p class="badge-joker">Il y avait ${moutonsN(e)} moutons.</p>` : ''}
+          ${e.solo ? '' : noms.length > 1 ? `<p>${noms.join(' et ')} récupèrent chacun un joker.</p>` : noms.length ? `<p>${noms[0]} récupère un joker.</p>` : ''}
           ${choix}
           <ol class="classement">${e.res.map(x => `<li class="${x.id === moi ? 'moi' : ''}"><span>${nom(x.id)}</span><b>${K.esc(x.txt)}</b></li>`).join('')}</ol>
           ${(e.gagnants || []).filter(id => id !== moi && r[id]?.rech).map(id => attente(`${nom(id)} récupère son joker ${JOKERS.find(j => j.id === r[id].rech).nom}.`)).join('')}
@@ -648,6 +818,8 @@
         C().rafraichir();
       },
       qniv: () => { reg.niv = (reg.niv + 1) % NIVEAUX.length; C().rafraichir(); },
+      qmode: b => { reg.mode = b.dataset.m; C().rafraichir(); },
+      qchoixmini: b => { reg.choixMini = b.dataset.m; C().rafraichir(); },
       qmini: () => { reg.mini = !reg.mini; C().rafraichir(); },
       qrech: b => {
         const e = S().etat, moi = C().moi;
