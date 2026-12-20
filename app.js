@@ -146,6 +146,7 @@
     $('#vue-local').hidden = m !== 'local';
     $('#vue-ligne').hidden = m !== 'ligne';
     $('#nav-retour').hidden = m === 'mode';
+    document.querySelector('.pied').hidden = m === 'mode';
     scrollTo(0, 0);
     if (m === 'ligne') window.Ludik.enLigne?.();
   }
@@ -172,7 +173,7 @@
 
   /* --- Mise à jour automatique ---
      À chaque modification publiée : augmenter VERSION ici ET dans version.json. */
-  const VERSION = 13;
+  const VERSION = 14;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   async function verifierMaj() {
     try {
