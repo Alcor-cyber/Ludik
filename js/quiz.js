@@ -3,7 +3,8 @@
      Manche 1 · Classique : rang des plus rapides, pas de malus.
      Manche 2 · Au plus rapide : seul le premier à répondre juste marque ; malus si erreur. La question s'arrête dès la première bonne réponse.
      Manche 3 · Sprint final : rang des plus rapides, malus si erreur.
-   Jokers, une fois chacun par partie, avant de répondre : 50/50, Block, Vol, ×2.
+   Avant chaque question : 5 s d'annonce (thème), puis 15 s pour jouer un joker.
+   Jokers, une fois chacun par partie : 50/50, Block, Vol, ×2. Un vol est révélé après la correction.
 */
 {
   const K = Ludik.kit;
@@ -28,7 +29,17 @@
     { id: 'x2', nom: '×2', aide: 'Double les points de votre bonne réponse.' },
   ];
 
-  let cible = null, derniereQ = -1;
+  const ANNONCE = 5000, JOKER = 15000, REVELATION = 7000;
+  let cible = null, derniereQ = -1, dernierSon = -1;
+
+  /* Le décor de plateau : projecteurs (affichés seulement pendant le quiz) */
+  if (!document.querySelector('.projos')) {
+    const d = document.createElement('div');
+    d.className = 'projos'; d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i><b class="sol"></b>';
+    document.body.append(d);
+  }
+  const fanfare = notes => notes.forEach(([f, t, d], k) => setTimeout(() => K.son(f, d || 0.16, 'triangle', 0.2), t));
 
   /* ---------- Aides ---------- */
   const S = () => C().salle;
@@ -50,13 +61,38 @@
   function etatManche(p, partie, manche) {
     return { phase: 'q-manche', partie, manche, parties: p.parties, joueurs: p.joueurs };
   }
+  const base = (p, g) => ({
+    g, i: g % p.par, par: p.par, partie: Math.floor(g / (3 * p.par)) + 1, manche: Math.floor(g / p.par) % 3 + 1,
+    parties: p.parties, c: p.qs[g].c, d: p.qs[g].d || 2, joueurs: p.joueurs,
+  });
+  const etatAnnonce = (p, g) => ({ ...base(p, g), phase: 'q-annonce', fin: C().maintenant() + ANNONCE });
+  const etatJokers = (p, g) => ({ ...base(p, g), phase: 'q-jokers', fin: C().maintenant() + JOKER });
   function etatQuestion(p, g) {
     const q = p.qs[g];
     const debut = C().maintenant() + 1500; // le temps que la question arrive partout
-    return {
-      phase: 'q-question', g, i: g % p.par, par: p.par, partie: Math.floor(g / (3 * p.par)) + 1, manche: Math.floor(g / p.par) % 3 + 1,
-      parties: p.parties, q: q.q, c: q.c, d: q.d || 2, choix: q.choix, debut, fin: debut + p.temps * 1000, joueurs: p.joueurs,
-    };
+    return { ...base(p, g), phase: 'q-question', q: q.q, choix: q.choix, debut, fin: debut + p.temps * 1000 };
+  }
+
+  /* Après une question (ou sa révélation) : question suivante, manche suivante, pause ou fin */
+  function suivant(e) {
+    const p = S().prive, g = e.g + 1;
+    if (g >= p.qs.length) {
+      const cl = C().classement(e.joueurs);
+      return C().maj({ phase: 'fin', titre: cl[0].pts > 0 ? `${cl[0].nom} gagne` : 'Personne ne marque', classement: cl, joueurs: e.joueurs });
+    }
+    if (g % p.par) return C().maj(etatAnnonce(p, g));
+    const manche = Math.floor(g / p.par) % 3 + 1, partie = Math.floor(g / (3 * p.par)) + 1;
+    if (manche === 1) return C().maj({ phase: 'q-pause', partie, parties: p.parties, joueurs: p.joueurs });
+    C().maj(etatManche(p, partie, manche));
+  }
+
+  /* Fin d'un écran minuté, côté hôte */
+  function avancer(e) {
+    const s = S();
+    if (!C().hote() || s.etat.n !== e.n || s.etat.phase !== e.phase || !C().premiere('av' + e.n)) return;
+    if (e.phase === 'q-annonce') C().maj(etatJokers(s.prive, e.g));
+    else if (e.phase === 'q-jokers') C().maj(etatQuestion(s.prive, e.g));
+    else if (e.phase === 'q-vol') suivant(e);
   }
 
   /* ---------- Correction (hôte) ---------- */
@@ -93,20 +129,16 @@
       gains[id] = g;
     });
 
-    const voles = new Set();
+    // Les vols ne sont révélés qu'après la correction
+    const voles = new Set(), vols = [];
     act.filter(j => j.type === 'vol').sort((a, b) => a.t - b.t).forEach(v => {
-      const n = C().nomBrut(v.cible);
-      if (gains[v.cible] > 0 && !voles.has(v.cible)) {
-        gains[v.pid] = (gains[v.pid] || 0) + gains[v.cible];
-        notes[v.pid].push(`Vole ${gains[v.cible]} à ${n}`);
-        notes[v.cible].push(`Volé par ${C().nomBrut(v.pid)}`);
-        gains[v.cible] = 0;
-        voles.add(v.cible);
-      } else notes[v.pid].push(`Vol à vide sur ${n}`);
+      const pts = gains[v.cible] > 0 && !voles.has(v.cible) ? gains[v.cible] : 0;
+      if (pts) voles.add(v.cible);
+      vols.push({ pid: v.pid, cible: v.cible, pts });
     });
 
     for (const id of e.joueurs) scores[id] += gains[id];
-    C().maj({ ...e, phase: 'q-correction', bonne, compte, gains, notes, choisis }, { scores });
+    C().maj({ ...e, phase: 'q-correction', bonne, compte, gains, notes, choisis, vols }, { scores });
   }
 
   /* ---------- Le jeu ---------- */
@@ -117,7 +149,7 @@
       reg.temps = Math.min(TEMPS.length - 1, Math.max(0, reg.temps));
       const cats = CATS();
       const total = reg.par * 3 * reg.parties;
-      const minutes = Math.round(total * (TEMPS[reg.temps] + 12) / 60);
+      const minutes = Math.round(total * (TEMPS[reg.temps] + 25) / 60);
       const ligne = (k, label, val) => `<div class="reglage"><span>${label}</span><div class="pas"><button type="button" data-a="qreg" data-k="${k}" data-d="-1" aria-label="Moins">−</button><output>${val}</output><button type="button" data-a="qreg" data-k="${k}" data-d="1" aria-label="Plus">+</button></div></div>`;
       return ligne('parties', 'Parties', reg.parties)
         + ligne('par', 'Questions par manche', reg.par)
@@ -156,6 +188,11 @@
     /* L'hôte : tout le monde a répondu, ou bonne réponse en manche 2 */
     reagir(e) {
       if (!e.phase?.startsWith('q-')) return false;
+      if (e.phase === 'q-jokers') {
+        const r = S().reponses || {};
+        const presents = e.joueurs.filter(present);
+        if (presents.length && presents.every(id => r[id])) avancer(e);
+      }
       if (e.phase === 'q-question') {
         const r = S().reponses || {};
         const bonne = S().prive?.qs[e.g]?.bonne;
@@ -173,11 +210,13 @@
       const attente = txt => `<p class="attente">${txt}</p>`;
       const joueurs = e.joueurs.filter(present);
       const cl = C().classement(e.joueurs);
+      const niveau = ['', 'Facile', 'Moyenne', 'Difficile'][e.d] || '';
+      const compteur = `<div class="compte-rebours"><b id="qsec"></b><div class="jauge"><i id="jauge"></i></div></div>`;
 
       if (e.phase === 'q-manche') {
         return `
           <p class="etiquette">Partie ${e.partie}/${e.parties} · Manche ${e.manche}/3</p>
-          <p class="nom-manche">${m.nom}</p>
+          <p class="nom-manche tv-titre">${m.nom}</p>
           <p class="regle">${m.regle}</p>
           ${e.manche === 1 ? `<p class="etiquette">Vos jokers, une fois chacun par partie</p>
             <ul class="jokers-aide">${JOKERS.map(j => `<li><b>${j.nom}</b><span>${j.aide}</span></li>`).join('')}</ul>` : ''}
@@ -185,37 +224,67 @@
           ${hote ? '<button class="gros large" data-a="qgo" type="button">C\'est parti</button>' : attente(`${nom(s.hote)} lance la manche.`)}`;
       }
 
+      if (e.phase === 'q-annonce') {
+        const titre = e.i === 0 ? 'Première question' : e.i + 1 === e.par ? 'Dernière question' : 'Question suivante';
+        return `
+          <div class="annonce">
+            <p class="etiquette">Manche ${e.manche} · ${m.nom}</p>
+            <p class="annonce-titre">${titre}</p>
+            <p class="annonce-num"><span>${e.i + 1}</span><small>/${e.par}</small></p>
+            <p class="annonce-theme"><small>Thème</small>${K.esc(e.c)}</p>
+            <p class="etiquette discret">${niveau}</p>
+          </div>
+          ${compteur}`;
+      }
+
+      if (e.phase === 'q-jokers') {
+        const r = s.reponses || {};
+        const joue = e.joueurs.includes(moi);
+        const monJ = actifs(e).find(j => j.pid === moi);
+        const us = utilises(moi);
+        const prets = joueurs.filter(id => r[id]).length;
+        let corps;
+        if (!joue) corps = attente('Les joueurs choisissent leurs jokers.');
+        else if (monJ) {
+          const j = JOKERS.find(x => x.id === monJ.type);
+          corps = `<div class="joker-joue"><b>${j.nom}</b><span>${monJ.cible ? `sur ${nom(monJ.cible)}` : j.aide}</span></div>${attente('Joker enregistré. Silence, on tourne…')}`;
+        } else if (cible) {
+          const cibles = joueurs.filter(id => id !== moi);
+          corps = `<div class="choix-cible"><p class="etiquette">${cible === 'block' ? 'Qui bloquer ?' : 'Qui voler ?'}</p>
+            <div class="pions">${cibles.map(id => `<button type="button" class="pion" data-a="qcible" data-id="${id}">${nom(id)}</button>`).join('') || '<p>Personne à viser.</p>'}</div>
+            <button type="button" class="lien-btn" data-a="qannule">Annuler</button></div>`;
+        } else if (r[moi]) {
+          corps = attente('Pas de joker pour cette question.');
+        } else {
+          corps = `<div class="jokers grands">${JOKERS.map(j => `<button type="button" class="joker ${us[j.id] ? 'use' : ''}" data-a="qjoker" data-j="${j.id}" ${us[j.id] ? 'disabled' : ''}><b>${j.nom}</b><small>${us[j.id] ? 'Déjà joué' : j.aide}</small></button>`).join('')}</div>
+            <button class="gros clair large" data-a="qpret" type="button">Pas de joker</button>`;
+        }
+        return `
+          <p class="etiquette">Question ${e.i + 1}/${e.par} · ${K.esc(e.c)}</p>
+          <p class="nom-manche tv-titre">Jokers</p>
+          ${compteur}
+          ${corps}
+          ${attente(`${prets}/${joueurs.length} prêts`)}`;
+      }
+
       if (e.phase === 'q-question') {
         const r = s.reponses || {};
         const mien = r[moi];
         const joue = e.joueurs.includes(moi);
-        const act = actifs(e);
-        const monJ = act.find(j => j.pid === moi);
+        const monJ = actifs(e).find(j => j.pid === moi);
         const bloq = bloqueur(moi, e);
         const cache = monJ?.type === 'moitie' ? deuxFausses(e) : [];
         const fige = !!(mien || !joue || bloq);
         const nb = e.joueurs.filter(id => r[id]).length;
-        const us = utilises(moi);
-        let jokers = '';
-        if (joue && !mien && !bloq) {
-          if (cible) {
-            const cibles = joueurs.filter(id => id !== moi && (cible === 'vol' || (!r[id] && !bloqueur(id, e))));
-            jokers = `<div class="choix-cible"><p class="etiquette">${cible === 'block' ? 'Qui bloquer ?' : 'Qui voler ?'}</p>
-              <div class="pions">${cibles.map(id => `<button type="button" class="pion" data-a="qcible" data-id="${id}">${nom(id)}</button>`).join('') || '<p>Personne à viser.</p>'}</div>
-              <button type="button" class="lien-btn" data-a="qannule">Annuler</button></div>`;
-          } else {
-            jokers = `<div class="jokers">${JOKERS.map(j => `<button type="button" class="joker ${us[j.id] ? 'use' : ''} ${monJ?.type === j.id ? 'actif' : ''}" data-a="qjoker" data-j="${j.id}" ${us[j.id] || monJ ? 'disabled' : ''} aria-label="${j.nom} : ${j.aide}">${j.nom}</button>`).join('')}</div>`;
-          }
-        }
-        const infoJ = monJ && monJ.type !== 'moitie' ? attente(`Joker ${JOKERS.find(j => j.id === monJ.type).nom} joué${monJ.cible ? ` sur ${nom(monJ.cible)}` : ''}.`) : '';
+        const infoJ = monJ ? `<p class="badge-joker">Joker ${JOKERS.find(j => j.id === monJ.type).nom}${monJ.cible ? ` sur ${nom(monJ.cible)}` : ''}</p>` : '';
         return `
           <p class="etiquette">Manche ${e.manche} · ${m.nom} · ${e.i + 1}/${e.par}</p>
-          <p class="question">${K.esc(e.q)}</p>
-          <p class="etiquette discret">${K.esc(e.c)} · ${['', 'Facile', 'Moyenne', 'Difficile'][e.d] || ''}</p>
+          <div class="pupitre"><p class="question">${K.esc(e.q)}</p></div>
+          <p class="etiquette discret">${K.esc(e.c)} · ${niveau}</p>
           <div class="jauge"><i id="jauge"></i></div>
           ${bloq && !mien ? `<p class="alerte">Bloqué par ${nom(bloq.pid)} !</p>` : ''}
           <div class="reponses">${e.choix.map((t, k) => `<button type="button" class="rep r${k} ${mien?.k === k ? 'choisi' : ''} ${cache.includes(k) ? 'elimine' : ''}" data-a="qrep" data-k="${k}" ${fige || cache.includes(k) ? 'disabled' : ''}><b>${'ABCD'[k]}</b><span>${K.esc(t)}</span></button>`).join('')}</div>
-          ${jokers}${infoJ}
+          ${infoJ}
           ${attente(`${mien ? 'Réponse enregistrée. ' : ''}${nb}/${e.joueurs.length} réponses`)}`;
       }
 
@@ -224,23 +293,36 @@
         const g = e.gains?.[moi] || 0;
         const notes = e.notes?.[moi] || [];
         const p = s.prive;
-        const suivant = e.g + 1;
-        const label = suivant >= p.qs.length ? 'Classement final'
-          : suivant % p.par ? 'Question suivante'
-          : Math.floor(suivant / p.par) % 3 ? 'Manche suivante' : 'Pause';
+        const suivantG = e.g + 1;
+        const vols = e.vols?.length;
+        const label = vols ? 'Révélation'
+          : suivantG >= p.qs.length ? 'Classement final'
+          : suivantG % p.par ? 'Question suivante'
+          : Math.floor(suivantG / p.par) % 3 ? 'Manche suivante' : 'Pause';
         return `
           <p class="etiquette">Manche ${e.manche} · ${m.nom} · ${e.i + 1}/${e.par}</p>
-          <p class="question">${K.esc(e.q)}</p>
+          <div class="pupitre"><p class="question">${K.esc(e.q)}</p></div>
           <div class="reponses">${e.choix.map((t, k) => `<div class="rep r${k} ${k === e.bonne ? 'bonne' : 'fausse'} ${mine === k ? 'choisi' : ''}"><b>${k === e.bonne ? '✓' : 'ABCD'[k]}</b><span>${K.esc(t)}</span><i>${e.compte?.[k] || 0}</i></div>`).join('')}</div>
           ${e.joueurs.includes(moi) ? `<p class="gain ${g > 0 ? 'ok' : g < 0 ? 'ko' : ''}">${g > 0 ? `+${g}` : g < 0 ? `−${-g}` : mine == null ? 'Pas de réponse' : mine === e.bonne ? '0' : 'Raté'}</p>
             ${notes.length ? `<p class="notes">${notes.map(K.esc).join(' · ')}</p>` : ''}` : ''}
+          ${vols ? `<p class="alerte rodeur">Un voleur rôde… ${vols > 1 ? 'Les révélations' : 'La révélation'} dans un instant.</p>` : ''}
           ${C().classementHtml(cl, 5)}
           ${hote ? `<button class="gros large" data-a="qsuite" type="button">${label}</button>` : attente(`${nom(s.hote)} passe à la suite.`)}`;
       }
 
+      if (e.phase === 'q-vol') {
+        return `
+          <p class="nom-manche tv-titre vol-titre">Au voleur !</p>
+          <ul class="vols">${e.vols.map((v, k) => `<li style="--k:${k}">${v.pts
+            ? `<b>${nom(v.pid)}</b> vole <strong>${v.pts} points</strong> à <b>${nom(v.cible)}</b>`
+            : `<b>${nom(v.pid)}</b> a tenté de voler <b>${nom(v.cible)}</b>… <strong>il n'y avait rien à prendre</strong>`}</li>`).join('')}</ul>
+          ${C().classementHtml(cl, 5)}
+          ${compteur}`;
+      }
+
       if (e.phase === 'q-pause') {
         return `
-          <p class="victoire">Pause</p>
+          <p class="victoire tv-titre">Pause</p>
           <p>Fin de la partie ${e.partie - 1}. Les jokers seront rechargés pour la partie ${e.partie}.</p>
           ${C().classementHtml(cl)}
           ${hote ? `<button class="gros large" data-a="qreprise" type="button">Lancer la partie ${e.partie}</button>` : attente(`${nom(s.hote)} relancera après la pause.`)}`;
@@ -249,8 +331,29 @@
     },
 
     apres(e) {
-      if (e.phase !== 'q-question') return;
       if (e.g !== derniereQ) { derniereQ = e.g; cible = null; }
+      // Petits jingles, une fois par écran
+      if (e.n !== dernierSon) {
+        dernierSon = e.n;
+        if (e.phase === 'q-annonce') fanfare([[523, 0], [659, 140], [784, 280], [1047, 420, .35]]);
+        if (e.phase === 'q-jokers') fanfare([[392, 0], [523, 120, .25]]);
+        if (e.phase === 'q-vol') fanfare([[880, 0, .12], [660, 160, .12], [880, 320, .12], [660, 480, .12], [220, 680, .5]]);
+      }
+      const minute = { 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION }[e.phase];
+      if (minute) {
+        let bip = -1;
+        C().minuteur(() => {
+          const reste = Math.max(0, e.fin - C().maintenant());
+          const j = document.getElementById('jauge'), sec = document.getElementById('qsec');
+          if (j) { j.style.width = Math.min(100, reste / minute * 100) + '%'; j.classList.toggle('urgent', e.phase === 'q-jokers' && reste < 5000); }
+          if (sec) sec.textContent = Math.ceil(reste / 1000);
+          const s = Math.ceil(reste / 1000);
+          if (e.phase === 'q-jokers' && s <= 3 && s > 0 && s !== bip) { bip = s; K.son(1000, 0.05); }
+          if (reste <= 0) { C().arret(); avancer(e); }
+        });
+        return;
+      }
+      if (e.phase !== 'q-question') return;
       let bip = -1;
       C().minuteur(() => {
         const total = e.fin - e.debut;
@@ -278,7 +381,8 @@
       qcat: () => { reg.cat = (reg.cat + 1) % CATS().length; C().rafraichir(); },
       qgo: () => {
         const e = S().etat, p = S().prive;
-        C().maj(etatQuestion(p, ((e.partie - 1) * 3 + (e.manche - 1)) * p.par));
+        if (e.phase !== 'q-manche') return;
+        C().maj(etatAnnonce(p, ((e.partie - 1) * 3 + (e.manche - 1)) * p.par));
       },
       qrep: b => {
         const e = S().etat, moi = C().moi;
@@ -286,30 +390,32 @@
         C().scene.querySelectorAll('.rep').forEach(x => { x.disabled = true; x.classList.toggle('choisi', x === b); });
         C().ecrire('reponses/' + moi, { k: +b.dataset.k, t: C().maintenant() });
       },
+      qpret: () => {
+        if (S().etat.phase !== 'q-jokers') return;
+        C().ecrire('reponses/' + C().moi, { pret: 1 });
+      },
       qjoker: b => {
         const e = S().etat, moi = C().moi, type = b.dataset.j;
-        if (utilises(moi)[type] || actifs(e).some(j => j.pid === moi)) return;
+        if (e.phase !== 'q-jokers' || utilises(moi)[type] || actifs(e).some(j => j.pid === moi)) return;
         if (type === 'block' || type === 'vol') { cible = type; return C().rafraichir(); }
         C().ecrire(`jokers/${moi}/${type}`, { g: e.g, t: C().maintenant() });
+        C().ecrire('reponses/' + moi, { pret: 1 });
       },
       qcible: b => {
         const e = S().etat;
-        if (!cible) return;
+        if (!cible || e.phase !== 'q-jokers') return;
         C().ecrire(`jokers/${C().moi}/${cible}`, { g: e.g, t: C().maintenant(), cible: b.dataset.id });
+        C().ecrire('reponses/' + C().moi, { pret: 1 });
         cible = null;
       },
       qannule: () => { cible = null; C().rafraichir(); },
       qsuite: () => {
-        const e = S().etat, p = S().prive;
-        const g = e.g + 1;
-        if (g >= p.qs.length) {
-          const cl = C().classement(e.joueurs);
-          return C().maj({ phase: 'fin', titre: cl[0].pts > 0 ? `${cl[0].nom} gagne` : 'Personne ne marque', classement: cl, joueurs: e.joueurs });
-        }
-        if (g % p.par) return C().maj(etatQuestion(p, g));
-        const manche = Math.floor(g / p.par) % 3 + 1, partie = Math.floor(g / (3 * p.par)) + 1;
-        if (manche === 1) return C().maj({ phase: 'q-pause', partie, parties: p.parties, joueurs: p.joueurs });
-        C().maj(etatManche(p, partie, manche));
+        const e = S().etat;
+        if (e.phase !== 'q-correction') return;
+        if (!e.vols?.length) return suivant(e);
+        const scores = { ...(S().scores || {}) };
+        for (const v of e.vols) if (v.pts) { scores[v.pid] = (scores[v.pid] || 0) + v.pts; scores[v.cible] = (scores[v.cible] || 0) - v.pts; }
+        C().maj({ phase: 'q-vol', g: e.g, i: e.i, par: e.par, manche: e.manche, partie: e.partie, parties: e.parties, joueurs: e.joueurs, vols: e.vols, fin: C().maintenant() + REVELATION }, { scores });
       },
       qreprise: () => {
         const e = S().etat;

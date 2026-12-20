@@ -140,6 +140,8 @@
 
   function quitter() {
     clearInterval(minuteur);
+    document.body.classList.remove('plateau');
+    delete document.body.dataset.q;
     if (!refSalle) return;
     refSalle.off(); refTraits.off();
     if (salle?.hote === moi) { refSalle.remove(); refTraits.remove(); }
@@ -333,6 +335,10 @@
   /* ---------- Affichage ---------- */
   function afficher() {
     if (!salle || !scene) return;
+    const ph = salle.etat?.phase || '';
+    const plateau = salle.jeu === 'quiz' && (ph.startsWith('q-') || ph === 'fin');
+    document.body.classList.toggle('plateau', plateau);
+    if (plateau) document.body.dataset.q = ph; else delete document.body.dataset.q;
     const html = vue();
     if (html === dernier) return;
     dernier = html;
@@ -640,6 +646,18 @@
       }
       if (e.phase === 'dessin' && e.ordre[e.pos] === b) {
         plus(b, entre(1200, 2500), () => refTraits.push({ pid: b, pos: e.pos, c: couleur(b), p: gribouillis() }));
+      }
+      if (e.phase === 'q-jokers' && e.joueurs.includes(b) && !salle.reponses?.[b]) {
+        plus(b, entre(1200, 5000), () => {
+          const pris = salle.jokers?.[b] || {};
+          const libres = ['moitie', 'block', 'vol', 'x2'].filter(t => !pris[t]);
+          if (libres.length && Math.random() < .35) {
+            const t = K.hasard(libres), j = { g: e.g, t: maintenant() };
+            if (t === 'block' || t === 'vol') j.cible = K.hasard(e.joueurs.filter(x => x !== b && salle.joueurs[x]));
+            refSalle.child(`jokers/${b}/${t}`).set(j);
+          }
+          refSalle.child('reponses/' + b).set({ pret: 1 });
+        });
       }
       if (e.phase === 'q-question' && e.joueurs.includes(b) && !salle.reponses?.[b]) {
         const min = Math.max(0, e.debut - maintenant()) + 800;
