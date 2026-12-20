@@ -343,9 +343,9 @@
   }
 
   function brancherMini(e) {
-    if (mj.n !== e.n) {
+    if (mj.n !== e.n || mj.seed !== e.seed) {
       const rnd = hasard(e.seed);
-      mj = { n: e.n, fini: !!S().reponses?.[C().moi], k: 1, idx: 0, mode: 'voir', t0: e.debut + 500, compte: 0,
+      mj = { n: e.n, seed: e.seed, fini: !!S().reponses?.[C().moi], k: 1, idx: 0, mode: 'voir', t0: e.debut + 500, compte: 0,
         seq: Array.from({ length: 40 }, () => Math.floor(rnd() * 4)), pos: Array.from({ length: 20 }, () => [10 + rnd() * 80, 10 + rnd() * 72]) };
       EXT[e.jeu]?.init(mj, hasard(e.seed + 1), e);
     }
@@ -770,8 +770,8 @@
     apres(e) {
       if (e.g !== derniereQ) { derniereQ = e.g; cible = null; }
       // Petits jingles, une fois par écran
-      if (e.n !== dernierSon) {
-        dernierSon = e.n;
+      if (`${e.n}:${e.debut ?? e.fin}` !== dernierSon) {
+        dernierSon = `${e.n}:${e.debut ?? e.fin}`;
         if (e.phase === 'q-annonce') fanfare([[523, 0], [659, 140], [784, 280], [1047, 420, .35]]);
         if (e.phase === 'q-jokers') fanfare([[392, 0], [523, 120, .25]]);
         if (e.phase === 'q-alarme') fanfare([0, 1, 2, 3, 4, 5, 6, 7].map(k => [k % 2 ? 660 : 880, k * 380, .34]));

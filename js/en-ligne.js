@@ -115,6 +115,7 @@
   /* ---------- Entrer / quitter ---------- */
   async function entrer(c, nom) {
     code = c;
+    derniereCle = ''; dernier = ''; // une salle recréée (TEST) repart des mêmes numéros d'écran
     if (c !== 'TEST') ecrire('ludik.salle', c); // la salle TEST reste secrète : jamais proposée au retour
     refSalle = db.ref('salles/' + c);
     refTraits = db.ref('traits/' + c);
