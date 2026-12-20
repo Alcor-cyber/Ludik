@@ -130,7 +130,7 @@
     buzzer: { nom: 'Buzzer', regle: () => 'Attendez que l\'écran passe au vert, puis tapez le plus vite possible. Trop tôt : faux départ.' },
     cible: { nom: 'La Cible', regle: () => 'Touchez les 20 cibles le plus vite possible.' },
   };
-  const COULEURS = ['#ffd23f', '#2d6bff', '#ff4d6d', '#ffffff'];
+  const COULEURS = ['#ffd23f', '#2d6bff', '#ff4d6d', '#1fbf5f'];
   const hasard = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const secondes = ms => (ms / 1000).toFixed(2).replace('.', ',');
 
@@ -367,7 +367,7 @@
         const n = e.joueurs.filter(id => r[id]).length;
         info.textContent = mj.fini ? `${mj.txt || 'Envoyé'} · ${n}/${e.joueurs.length} ont terminé` : '';
       }
-      if (!avant && joue) dessiner(e, t, p => { if (p !== dernierPad) { dernierPad = p; if (p >= 0) K.son([392, 523, 659, 784][p], 0.25, 'triangle', 0.15); } });
+      if (!avant && joue) dessiner(e, t, p => { if (p !== dernierPad) { dernierPad = p; if (p >= 0) K.son([392, 523, 659, 784][p], 0.18, 'triangle', 0.15); } });
       if (t > e.fin && joue && !mj.fini) {
         if (e.jeu === 'buzzer') envoyer(2e9, 'Pas de buzz');
         if (e.jeu === 'chrono') envoyer(2e9, 'Chrono jamais arrêté');
@@ -402,9 +402,9 @@
       if (!mj.fini && mj.mode === 'voir') {
         const dt = t - mj.t0;
         if (dt >= 0) {
-          const pas = Math.floor(dt / 650);
+          const pas = Math.floor(dt / 450);
           if (pas >= mj.k) { mj.mode = 'jouer'; mj.idx = 0; }
-          else if (dt % 650 < 420) allume = mj.seq[pas];
+          else if (dt % 450 < 300) allume = mj.seq[pas];
         }
       }
       if (mj.flash && t < mj.flash.fin) allume = mj.flash.pad;
@@ -443,7 +443,7 @@
       K.son([392, 523, 659, 784][pad], 0.18, 'triangle', 0.15);
       if (mj.seq[mj.idx] !== pad) { K.son(140, 0.4, 'sawtooth'); return envoyer((100 - (mj.k - 1)) * 1e6 + (t - e.debut), `${mj.k - 1} couleur${mj.k > 2 ? 's' : ''} retenue${mj.k > 2 ? 's' : ''}`); }
       mj.idx++;
-      if (mj.idx >= mj.k) { mj.k++; mj.mode = 'voir'; mj.t0 = t + 600; }
+      if (mj.idx >= mj.k) { mj.k++; mj.mode = 'voir'; mj.t0 = t + 400; }
     }
     if (e.jeu === 'cible') {
       if (!ev.target.closest('.la-cible')) return;
