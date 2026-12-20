@@ -143,7 +143,7 @@
   const fleur = (r, n) => `<svg viewBox="0 0 40 40" style="transform:rotate(${r}deg)">${Array.from({ length: n }, (_, k) => `<ellipse cx="20" cy="10" rx="5.5" ry="9" fill="#ff8fb0" stroke="#040b38" stroke-width="1.5" transform="rotate(${k * 360 / n} 20 20)"/>`).join('')}<circle cx="20" cy="20" r="5.5" fill="#ffd23f" stroke="#040b38" stroke-width="1.5"/></svg>`;
   const mouton = (d, s) => `<svg viewBox="0 0 44 32" style="transform:scale(${d ? -s : s},${s})"><g fill="#141210"><rect x="12" y="20" width="3.5" height="10" rx="1.5"/><rect x="27" y="20" width="3.5" height="10" rx="1.5"/></g><g fill="#fff" stroke="#c9c2b0" stroke-width="1"><circle cx="12" cy="15" r="7"/><circle cx="20" cy="11" r="8"/><circle cx="28" cy="15" r="7"/><circle cx="18" cy="19" r="7"/><circle cx="26" cy="20" r="6"/></g><ellipse cx="36" cy="13" rx="5.5" ry="6.5" fill="#141210"/><circle cx="37.5" cy="11.5" r="1.2" fill="#fff"/></svg>`;
   const moutonsN = e => 12 + Math.floor(hasard(e.seed + 7)() * 13);
-  const VOIR_MOUTONS = 7000, BELLES = 3;
+  const VOIR_MOUTONS = 7000, BELLES = 8;
 
   const EXT = {
     intrus: {
@@ -264,7 +264,7 @@
         const N = moutonsN(e);
         m.val = 10; m.N = N;
         // Les moutons se promènent un peu ; à chaque belle, ils vont plus vite et plus loin
-        const tour = e.tour || 0, ampl = 35 + tour * 70, duree = Math.max(0.7, 2.6 - tour * 0.7);
+        const tour = e.tour || 0, ampl = Math.min(260, 35 + tour * 60), duree = Math.max(0.3, 2.6 * Math.pow(0.65, tour));
         m.pre = Array.from({ length: N }, () => {
           const dx = (rnd() * 2 - 1) * ampl, dy = (rnd() * 2 - 1) * ampl * 0.35;
           return `<span style="left:${4 + rnd() * 82}%;top:${6 + rnd() * 76}%;z-index:${Math.floor(rnd() * 9)};--dx:${dx.toFixed(0)}%;--dy:${dy.toFixed(0)}%;--t:${(duree * (0.8 + rnd() * 0.5)).toFixed(2)}s;--d:${(-rnd() * 3).toFixed(2)}s">${mouton(dx < 0, .8 + rnd() * .35)}</span>`;
@@ -371,6 +371,16 @@
     C().ecrire('reponses/' + C().moi, { v, txt, ...extra });
   }
 
+  /* Ceux qui ne jouent pas (éliminés d'une belle, ou hors partie) voient qui s'affronte */
+  function spectateur(e) {
+    const noms = e.joueurs.map(C().nom);
+    return `<div class="duel">
+        <p class="etiquette">${e.tour ? `Belle n° ${e.tour}${e.tour > 1 ? ' · les moutons foncent' : ''}` : 'En piste'}</p>
+        <div class="duel-noms">${noms.map((n, k) => `${k ? '<i>VS</i>' : ''}<span style="--k:${k}">${n}</span>`).join('')}</div>
+        <p class="attente">${e.tour ? 'Vous êtes éliminé de la belle. Place au spectacle !' : 'Les joueurs s\'affrontent.'}</p>
+      </div>`;
+  }
+
   function vueMini(e) {
     const def = MINIS[e.jeu];
     const joue = e.joueurs.includes(C().moi);
@@ -384,9 +394,9 @@
       <p class="nom-manche tv-titre mini-titre">${def.nom}</p>
       <div class="mini-scene">
         <div class="mini-decompte" id="mini-dec"></div>
-        ${joue ? jeu : ''}
+        ${joue ? jeu : spectateur(e)}
       </div>
-      <p class="attente" id="mini-info">${joue ? '' : 'Les joueurs s\'affrontent.'}</p>`;
+      <p class="attente" id="mini-info"></p>`;
   }
 
   function brancherMini(e) {
@@ -406,8 +416,8 @@
       const dec = document.getElementById('mini-dec');
       const scene = document.querySelector('.mini-scene');
       const avant = t < e.debut;
-      scene?.classList.toggle('attend', avant);
-      if (dec) dec.textContent = avant ? Math.ceil((e.debut - t) / 1000) : '';
+      scene?.classList.toggle('attend', avant && joue);
+      if (dec) dec.textContent = avant && joue ? Math.ceil((e.debut - t) / 1000) : '';
       const info = document.getElementById('mini-info');
       if (info && joue) {
         const r = S().reponses || {};
