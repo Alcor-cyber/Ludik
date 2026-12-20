@@ -1,6 +1,7 @@
 /* Ludik — noyau de l'application.
    Pour ajouter un jeu : créer js/jeux/mon-jeu.js et appeler
-   Ludik.ajouterJeu({ id, nom, accroche, min, max, couleur, texte, lancer(scene, joueurs, fin) })
+   Ludik.ajouterJeu({ id, nom, accroche, min, max, couleur, texte, lancer(scene, joueurs, quitter) })
+   lancer peut renvoyer une fonction de nettoyage (minuteurs, sons), appelée à la sortie.
 */
 {
   const $ = s => document.querySelector(s);
@@ -69,10 +70,13 @@
     const scene = $('#scene');
     scene.innerHTML = '';
     $('#partie').hidden = false;
-    jeu.lancer(scene, [...joueurs], fermer);
+    nettoyage = jeu.lancer(scene, [...joueurs], fermer);
   }
 
+  let nettoyage = null;
   function fermer() {
+    if (typeof nettoyage === 'function') nettoyage();
+    nettoyage = null;
     $('#partie').hidden = true;
     $('#scene').innerHTML = '';
   }
@@ -135,7 +139,7 @@
 
   /* --- Mise à jour automatique ---
      À chaque modification publiée : augmenter VERSION ici ET dans version.json. */
-  const VERSION = 8;
+  const VERSION = 9;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   async function verifierMaj() {
     try {

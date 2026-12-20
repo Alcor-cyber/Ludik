@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -60,7 +60,7 @@
 <!-- Écran de jeu -->
 <section id="partie" hidden>
   <header class="barre">
-    <button id="retour" type="button" class="retour" aria-label="Retour à l'accueil">‹ Tablée</button>
+    <button id="retour" type="button" class="retour" aria-label="Retour à la tablée">‹</button>
     <h2 id="partie-titre"></h2>
   </header>
   <div id="scene" class="scene"></div>
@@ -68,7 +68,15 @@
 
 <div id="toast" class="toast" role="status"></div>
 
-<script src="app.js?v=8"></script>
-<!-- Les jeux s'ajoutent ici : <script src="js/jeux/nom-du-jeu.js"></script> -->
+<script src="app.js?v=9"></script>
+<script src="js/kit.js?v=9"></script>
+<script src="js/jeux/mots.js?v=9"></script>
+<script src="js/jeux/infiltre.js?v=9"></script>
+<script src="js/jeux/imposteur-dessin.js?v=9"></script>
+<script src="js/jeux/imposteur-chrono.js?v=9"></script>
+<script src="js/jeux/patate-chaude.js?v=9"></script>
+<script src="js/jeux/qui-de-nous.js?v=9"></script>
+<script src="js/jeux/action-verite.js?v=9"></script>
+<!-- Nouveau jeu : ajouter <script src="js/jeux/nom-du-jeu.js?v=N"></script> ici -->
 </body>
 </html>
