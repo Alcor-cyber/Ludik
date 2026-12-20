@@ -77,12 +77,20 @@
   function suivant(e) {
     const p = S().prive, g = e.g + 1;
     if (g >= p.qs.length) {
-      const cl = C().classement(e.joueurs);
-      return C().maj({ phase: 'fin', titre: cl[0].pts > 0 ? `${cl[0].nom} gagne` : 'Personne ne marque', classement: cl, joueurs: e.joueurs });
+      // Classement final : total des parties
+      const sc = S().scores || {}, cu = S().cumul || {};
+      const cl = e.joueurs.map(id => ({ id, nom: C().nomBrut(id), pts: (cu[id] || 0) + (sc[id] || 0) })).sort((a, b) => b.pts - a.pts);
+      const lignes = p.parties > 1 ? ['Total des deux parties', ...cl.map(c => { const a = cu[c.id] || 0, b = sc[c.id] || 0; return `${c.nom} : ${a} ${b < 0 ? '−' : '+'} ${Math.abs(b)}`; })] : [];
+      return C().maj({ phase: 'fin', titre: cl[0].pts > 0 ? `${cl[0].nom} gagne` : 'Personne ne marque', classement: cl, lignes, joueurs: e.joueurs });
     }
     if (g % p.par) return C().maj(etatAnnonce(p, g));
     const manche = Math.floor(g / p.par) % 3 + 1, partie = Math.floor(g / (3 * p.par)) + 1;
-    if (manche === 1) return C().maj({ phase: 'q-pause', partie, parties: p.parties, joueurs: p.joueurs });
+    if (manche === 1) {
+      // Fin de partie : on met les points de côté, la partie suivante repart de zéro
+      const sc = S().scores || {}, cumul = { ...(S().cumul || {}) };
+      for (const id of e.joueurs) cumul[id] = (cumul[id] || 0) + (sc[id] || 0);
+      return C().maj({ phase: 'q-pause', partie, parties: p.parties, joueurs: p.joueurs, cl: C().classement(e.joueurs) }, { scores: null, cumul });
+    }
     C().maj(etatManche(p, partie, manche));
   }
 
@@ -191,7 +199,7 @@
         return { q: q.q, c: q.c, d: q.d, choix: ordre.map(i => q.r[i]), bonne: ordre.indexOf(0) };
       });
       const prive = { qs, temps: TEMPS[reg.temps], joueurs: liste, par, parties: reg.parties };
-      C().maj(etatManche(prive, 1, 1), { scores: null, jokers: null, prive });
+      C().maj(etatManche(prive, 1, 1), { scores: null, cumul: null, jokers: null, prive });
     },
 
     /* L'hôte : tout le monde a répondu, ou bonne réponse en manche 2 */
@@ -333,8 +341,9 @@
       if (e.phase === 'q-pause') {
         return `
           <p class="victoire tv-titre">Pause</p>
-          <p>Fin de la partie ${e.partie - 1}. Les jokers seront rechargés pour la partie ${e.partie}.</p>
-          ${C().classementHtml(cl)}
+          <p>Fin de la partie ${e.partie - 1}. La partie ${e.partie} repart de zéro, jokers rechargés. Le classement final additionnera les deux parties.</p>
+          <p class="etiquette">Classement de la partie ${e.partie - 1}</p>
+          ${C().classementHtml(e.cl || cl)}
           ${hote ? `<button class="gros large" data-a="qreprise" type="button">Lancer la partie ${e.partie}</button>` : attente(`${nom(s.hote)} relancera après la pause.`)}`;
       }
       return null;
