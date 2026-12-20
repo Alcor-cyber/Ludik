@@ -53,6 +53,7 @@
     if (!p.value) p.value = lire('ludik.pseudo', '') || (Ludik.joueurs[0] ?? '');
     const h = location.hash.slice(1);
     if (/^[A-Z]{4}$/.test(h)) $('#code').value = h;
+    if (lire('ludik.salle') === 'TEST') ecrire('ludik.salle', null);
     const ancienne = lire('ludik.salle');
     $('#reprendre').hidden = !ancienne;
     if (ancienne) $('#reprendre').textContent = `Revenir dans la salle ${ancienne}`;
@@ -114,7 +115,7 @@
   /* ---------- Entrer / quitter ---------- */
   async function entrer(c, nom) {
     code = c;
-    ecrire('ludik.salle', c);
+    if (c !== 'TEST') ecrire('ludik.salle', c); // la salle TEST reste secrète : jamais proposée au retour
     refSalle = db.ref('salles/' + c);
     refTraits = db.ref('traits/' + c);
     const moiRef = refSalle.child('joueurs/' + moi);
