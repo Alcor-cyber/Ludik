@@ -122,7 +122,7 @@
     await moiRef.update({ nom, t: deja?.t ?? firebase.database.ServerValue.TIMESTAMP, co: true });
     moiRef.child('co').onDisconnect().set(false);
     dernier = ''; salle = null; traits = [];
-    scene = Ludik.ouvrirScene('Salle ' + c, quitter);
+    scene = Ludik.ouvrirScene('', quitter, { appuiLong: true });
     scene.addEventListener('click', clic);
     refSalle.on('value', s => {
       salle = s.val();
@@ -646,6 +646,10 @@
       }
       if (e.phase === 'dessin' && e.ordre[e.pos] === b) {
         plus(b, entre(1200, 2500), () => refTraits.push({ pid: b, pos: e.pos, c: couleur(b), p: gribouillis() }));
+      }
+      if (e.phase === 'q-mini' && e.joueurs.includes(b) && !salle.reponses?.[b] && Ludik.quizMiniBot) {
+        const x = Ludik.quizMiniBot(e);
+        plus(b, e.debut - maintenant() + x.delai, () => refSalle.child('reponses/' + b).set({ v: x.v, txt: x.txt }));
       }
       if (e.phase === 'q-jokers' && e.joueurs.includes(b) && !salle.reponses?.[b]) {
         plus(b, entre(1200, 5000), () => {

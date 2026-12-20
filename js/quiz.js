@@ -14,7 +14,7 @@
   const RANG = [1000, 800, 650, 550, 450, 400, 350];
   const ptsRang = r => RANG[r] ?? 300;
   const MALUS = 300;
-  const reg = { par: 10, parties: 1, temps: 2, cat: 0, niv: 0 };
+  const reg = { par: 10, parties: 1, temps: 2, cat: 0, niv: 0, mini: true };
   const NIVEAUX = ['Progressive', 'Mélangée', 'Facile', 'Moyenne', 'Difficile'];
 
   const MANCHES = [
@@ -85,6 +85,7 @@
     }
     if (g % p.par) return C().maj(etatAnnonce(p, g));
     const manche = Math.floor(g / p.par) % 3 + 1, partie = Math.floor(g / (3 * p.par)) + 1;
+    if (manche > 1 && p.minis) return C().maj(etatMini(p, partie, manche));
     if (manche === 1) {
       // Fin de partie : on met les points de côté, la partie suivante repart de zéro
       const sc = S().scores || {}, cumul = { ...(S().cumul || {}) };
@@ -102,6 +103,8 @@
     else if (e.phase === 'q-jokers') C().maj(etatQuestion(s.prive, e.g));
     else if (e.phase === 'q-vol') suivant(e);
     else if (e.phase === 'q-alarme') reveler(e);
+    else if (e.phase === 'q-mini') miniResultat(e);
+    else if (e.phase === 'q-mini-res') finMini(e);
     else if (e.phase === 'q-correction') apresCorrection(e);
   }
 
@@ -116,6 +119,189 @@
     for (const v of e.vols) if (v.pts) { scores[v.pid] = (scores[v.pid] || 0) + v.pts; scores[v.cible] = (scores[v.cible] || 0) - v.pts; }
     C().maj({ ...suite(e), phase: 'q-vol', fin: C().maintenant() + REVELATION }, { scores });
   }
+
+
+  /* ---------- Mini-jeux entre les manches : le gagnant récupère un joker ---------- */
+  const MINI_RES = 12000, MINI_INTRO = 6000;
+  const MINIS = {
+    chrono: { nom: 'Chrono aveugle', regle: e => `Le chrono démarre puis disparaît au bout de 3 secondes. Arrêtez-le pile à <b>${e.cible} secondes</b>.` },
+    memo: { nom: 'Mémo', regle: () => 'Regardez la suite de couleurs, puis reproduisez-la. Elle s\'allonge à chaque tour : une erreur et c\'est fini.' },
+    buzzer: { nom: 'Buzzer', regle: () => 'Attendez que l\'écran passe au vert, puis tapez le plus vite possible. Trop tôt : faux départ.' },
+    cible: { nom: 'La Cible', regle: () => 'Touchez les 20 cibles le plus vite possible.' },
+  };
+  const COULEURS = ['#ffd23f', '#2d6bff', '#ff4d6d', '#ffffff'];
+  const hasard = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const secondes = ms => (ms / 1000).toFixed(2).replace('.', ',');
+
+  function etatMini(p, partie, manche) {
+    const jeu = p.minis[((partie - 1) * 2 + manche - 2) % p.minis.length];
+    const debut = C().maintenant() + MINI_INTRO;
+    const e = { phase: 'q-mini', jeu, partie, manche, parties: p.parties, joueurs: p.joueurs, debut, seed: Math.floor(Math.random() * 1e9) };
+    if (jeu === 'chrono') { e.cible = 5 + Math.floor(Math.random() * 16); e.fin = debut + e.cible * 1000 + 8000; }
+    if (jeu === 'buzzer') { e.vert = debut + 1500 + Math.floor(Math.random() * 4500); e.fin = e.vert + 4000; }
+    if (jeu === 'memo') e.fin = debut + 90000;
+    if (jeu === 'cible') e.fin = debut + 60000;
+    return e;
+  }
+
+  function miniResultat(e) {
+    const r = S().reponses || {};
+    const res = e.joueurs.map(id => ({ id, v: r[id]?.v ?? 2e9, txt: r[id]?.txt || 'Pas de participation' })).sort((a, b) => a.v - b.v);
+    const gagnants = res[0] && res[0].v < 1e9 ? res.filter(x => x.v === res[0].v).map(x => x.id) : [];
+    C().maj({ ...e, phase: 'q-mini-res', res, gagnants, fin: C().maintenant() + MINI_RES });
+  }
+
+  function finMini(e) {
+    const r = S().reponses || {}, extra = {};
+    for (const id of e.gagnants || []) {
+      const pris = Object.keys(utilises(id));
+      const type = pris.includes(r[id]?.rech) ? r[id].rech : pris[0];
+      if (type) extra[`jokers/${id}/${type}`] = null;
+    }
+    C().maj(etatManche(S().prive, e.partie, e.manche), extra);
+  }
+
+  /* Ce que joue chaque téléphone, en local */
+  let mj = {};
+  function envoyer(v, txt) {
+    if (mj.fini) return;
+    mj.fini = true; mj.txt = txt;
+    C().ecrire('reponses/' + C().moi, { v, txt });
+  }
+
+  function vueMini(e) {
+    const def = MINIS[e.jeu];
+    const joue = e.joueurs.includes(C().moi);
+    let jeu = '';
+    if (e.jeu === 'buzzer') jeu = '<div class="buzzer" id="mini-zone"><span id="mini-txt"></span></div>';
+    if (e.jeu === 'chrono') jeu = `<div class="chrono-aveugle" id="mini-zone"><b id="mini-txt">0,00</b><span>Objectif : ${e.cible} s</span><i id="mini-sous">Touchez pour arrêter</i></div>`;
+    if (e.jeu === 'memo') jeu = `<div class="memo" id="mini-zone">${COULEURS.map((c, k) => `<button type="button" class="pad" data-pad="${k}" style="--c:${c}" aria-label="Couleur ${k + 1}"></button>`).join('')}</div><p class="etiquette" id="mini-txt"></p>`;
+    if (e.jeu === 'cible') jeu = '<div class="cibles" id="mini-zone"><button type="button" class="la-cible" id="mini-cible" aria-label="Cible"></button><span id="mini-txt"></span></div>';
+    return `
+      <p class="etiquette">Mini-jeu · un joker à récupérer</p>
+      <p class="nom-manche tv-titre">${def.nom}</p>
+      <p class="regle">${def.regle(e)}</p>
+      <div class="mini-scene">
+        <div class="mini-decompte" id="mini-dec"></div>
+        ${joue ? jeu : ''}
+      </div>
+      <p class="attente" id="mini-info">${joue ? '' : 'Les joueurs s\'affrontent.'}</p>`;
+  }
+
+  function brancherMini(e) {
+    if (mj.n !== e.n) {
+      const rnd = hasard(e.seed);
+      mj = { n: e.n, fini: !!S().reponses?.[C().moi], k: 1, idx: 0, mode: 'voir', t0: e.debut + 500, compte: 0,
+        seq: Array.from({ length: 40 }, () => Math.floor(rnd() * 4)), pos: Array.from({ length: 20 }, () => [10 + rnd() * 80, 10 + rnd() * 72]) };
+    }
+    const zone = document.getElementById('mini-zone');
+    const joue = e.joueurs.includes(C().moi);
+    if (zone && joue) zone.addEventListener('pointerdown', ev => toucher(e, ev), { passive: true });
+    let dernierPad = -1;
+    C().minuteur(() => {
+      const t = C().maintenant();
+      const dec = document.getElementById('mini-dec');
+      const scene = document.querySelector('.mini-scene');
+      const avant = t < e.debut;
+      scene?.classList.toggle('attend', avant);
+      if (dec) dec.textContent = avant ? Math.ceil((e.debut - t) / 1000) : '';
+      const info = document.getElementById('mini-info');
+      if (info && joue) {
+        const r = S().reponses || {};
+        const n = e.joueurs.filter(id => r[id]).length;
+        info.textContent = mj.fini ? `${mj.txt || 'Envoyé'} · ${n}/${e.joueurs.length} ont terminé` : '';
+      }
+      if (!avant && joue) dessiner(e, t, p => { if (p !== dernierPad) { dernierPad = p; if (p >= 0) K.son([392, 523, 659, 784][p], 0.25, 'triangle', 0.15); } });
+      if (t > e.fin && joue && !mj.fini) {
+        if (e.jeu === 'buzzer') envoyer(2e9, 'Pas de buzz');
+        if (e.jeu === 'chrono') envoyer(2e9, 'Chrono jamais arrêté');
+        if (e.jeu === 'memo') envoyer((100 - (mj.k - 1)) * 1e6 + 90000, `${mj.k - 1} couleur${mj.k > 2 ? 's' : ''} retenue${mj.k > 2 ? 's' : ''}`);
+        if (e.jeu === 'cible') envoyer((20 - mj.compte) * 1e6 + 60000, `${mj.compte} cible${mj.compte > 1 ? 's' : ''} sur 20`);
+      }
+      if (t > e.fin + 1500) { C().arret(); avancer(e); }
+    }, 40);
+  }
+
+  function dessiner(e, t, padSon) {
+    const txt = document.getElementById('mini-txt'), zone = document.getElementById('mini-zone');
+    if (!zone) return;
+    if (e.jeu === 'buzzer') {
+      const vert = t >= e.vert;
+      zone.classList.toggle('vert', vert && !mj.fini);
+      zone.classList.toggle('fini', mj.fini);
+      if (vert && !mj.bip) { mj.bip = true; K.son(1200, 0.15); }
+      txt.textContent = mj.fini ? mj.txt : vert ? 'TAPEZ !' : 'Attendez…';
+    }
+    if (e.jeu === 'chrono') {
+      const ecoule = (mj.stop ?? t) - e.debut;
+      txt.textContent = mj.fini ? secondes(ecoule) : ecoule < 3000 ? secondes(ecoule) : '? ? ?';
+      zone.classList.toggle('fini', mj.fini);
+      const sous = document.getElementById('mini-sous');
+      if (sous) sous.textContent = mj.fini ? mj.txt : 'Touchez pour arrêter';
+    }
+    if (e.jeu === 'memo') {
+      let allume = -1;
+      if (!mj.fini && mj.mode === 'voir') {
+        const dt = t - mj.t0;
+        if (dt >= 0) {
+          const pas = Math.floor(dt / 650);
+          if (pas >= mj.k) { mj.mode = 'jouer'; mj.idx = 0; }
+          else if (dt % 650 < 420) allume = mj.seq[pas];
+        }
+      }
+      if (mj.flash && t < mj.flash.fin) allume = mj.flash.pad;
+      zone.querySelectorAll('.pad').forEach((b, k) => b.classList.toggle('allume', k === allume));
+      zone.classList.toggle('a-vous', mj.mode === 'jouer' && !mj.fini);
+      padSon(mj.mode === 'voir' ? allume : -1);
+      txt.textContent = mj.fini ? mj.txt : mj.mode === 'voir' ? `Regardez… (${mj.k} couleur${mj.k > 1 ? 's' : ''})` : `À vous : ${mj.idx}/${mj.k}`;
+    }
+    if (e.jeu === 'cible') {
+      const c = document.getElementById('mini-cible');
+      if (mj.fini) { c.hidden = true; txt.textContent = mj.txt; return; }
+      const [x, y] = mj.pos[mj.compte];
+      c.style.left = x + '%'; c.style.top = y + '%';
+      txt.textContent = `${mj.compte}/20 · ${secondes(t - e.debut)} s`;
+    }
+  }
+
+  function toucher(e, ev) {
+    const t = C().maintenant();
+    if (mj.fini || t < e.debut || S().etat.n !== e.n) return;
+    if (e.jeu === 'buzzer') {
+      if (t < e.vert) { K.son(140, 0.4, 'sawtooth'); return envoyer(1e9, 'Faux départ'); }
+      return envoyer(t - e.vert, `${Math.round(t - e.vert)} ms`);
+    }
+    if (e.jeu === 'chrono') {
+      mj.stop = t;
+      const ecart = Math.abs(t - e.debut - e.cible * 1000);
+      return envoyer(ecart, `Écart : ${secondes(ecart)} s`);
+    }
+    if (e.jeu === 'memo') {
+      const b = ev.target.closest('.pad');
+      if (!b || mj.mode !== 'jouer') return;
+      const pad = +b.dataset.pad;
+      mj.flash = { pad, fin: t + 180 };
+      K.son([392, 523, 659, 784][pad], 0.18, 'triangle', 0.15);
+      if (mj.seq[mj.idx] !== pad) { K.son(140, 0.4, 'sawtooth'); return envoyer((100 - (mj.k - 1)) * 1e6 + (t - e.debut), `${mj.k - 1} couleur${mj.k > 2 ? 's' : ''} retenue${mj.k > 2 ? 's' : ''}`); }
+      mj.idx++;
+      if (mj.idx >= mj.k) { mj.k++; mj.mode = 'voir'; mj.t0 = t + 600; }
+    }
+    if (e.jeu === 'cible') {
+      if (!ev.target.closest('.la-cible')) return;
+      mj.compte++;
+      K.son(880 + mj.compte * 20, 0.06);
+      if (mj.compte >= 20) envoyer(t - e.debut, `20 cibles en ${secondes(t - e.debut)} s`);
+    }
+  }
+
+  /* Pour les bots de la salle TEST */
+  Ludik.quizMiniBot = e => {
+    const r = (a, b) => a + Math.random() * (b - a);
+    if (e.jeu === 'buzzer') { const ms = r(220, 650); return { delai: e.vert - e.debut + ms, v: ms, txt: `${Math.round(ms)} ms` }; }
+    if (e.jeu === 'chrono') { const ec = r(100, 2500); return { delai: e.cible * 1000 + r(-2000, 2000), v: ec, txt: `Écart : ${secondes(ec)} s` }; }
+    if (e.jeu === 'memo') { const k = Math.floor(r(3, 9)); return { delai: r(15000, 40000), v: (100 - k) * 1e6 + 30000, txt: `${k} couleurs retenues` }; }
+    const s = r(14000, 30000); return { delai: s, v: s, txt: `20 cibles en ${secondes(s)} s` };
+  };
 
   /* ---------- Correction (hôte) ---------- */
   function corriger() {
@@ -178,6 +364,7 @@
         + ligne('temps', 'Temps par question', TEMPS[reg.temps] + ' s')
         + `<div class="reglage"><span>Thème</span><button type="button" class="bascule" data-a="qcat">${K.esc(cats[reg.cat % cats.length])}</button></div>`
         + `<div class="reglage"><span>Difficulté</span><button type="button" class="bascule" data-a="qniv">${NIVEAUX[reg.niv]}</button></div>`
+        + `<div class="reglage"><span>Mini-jeux entre les manches</span><button type="button" class="bascule" data-a="qmini" aria-pressed="${reg.mini}">${reg.mini ? 'Oui' : 'Non'}</button></div>`
         + `<p class="aide">3 manches par partie, soit ${total} questions, environ ${minutes} minutes${reg.parties > 1 ? ', pause comprise entre les parties' : ''}.</p>`;
     },
 
@@ -205,13 +392,23 @@
         const ordre = K.melanger([0, 1, 2, 3]);
         return { q: q.q, c: q.c, d: q.d, choix: ordre.map(i => q.r[i]), bonne: ordre.indexOf(0) };
       });
-      const prive = { qs, temps: TEMPS[reg.temps], joueurs: liste, par, parties: reg.parties };
+      const prive = { qs, temps: TEMPS[reg.temps], joueurs: liste, par, parties: reg.parties, minis: reg.mini ? K.melanger(Object.keys(MINIS)) : null };
       C().maj(etatManche(prive, 1, 1), { scores: null, cumul: null, jokers: null, prive });
     },
 
     /* L'hôte : tout le monde a répondu, ou bonne réponse en manche 2 */
     reagir(e) {
       if (!e.phase?.startsWith('q-')) return false;
+      if (e.phase === 'q-mini') {
+        const r = S().reponses || {};
+        const presents = e.joueurs.filter(present);
+        if (presents.length && presents.every(id => r[id])) setTimeout(() => avancer(e), 1500);
+      }
+      if (e.phase === 'q-mini-res') {
+        const r = S().reponses || {};
+        const attendus = (e.gagnants || []).filter(id => present(id) && Object.keys(utilises(id)).length);
+        if (attendus.length && attendus.every(id => r[id]?.rech)) setTimeout(() => avancer(e), 3000);
+      }
       if (e.phase === 'q-jokers') {
         const r = S().reponses || {};
         const presents = e.joueurs.filter(present);
@@ -246,6 +443,27 @@
             <ul class="jokers-aide">${JOKERS.map(j => `<li><b>${j.nom}</b><span>${j.aide}</span></li>`).join('')}</ul>` : ''}
           ${s.scores ? C().classementHtml(cl, 5) : ''}
           ${hote ? '<button class="gros large" data-a="qgo" type="button">C\'est parti</button>' : attente(`${nom(s.hote)} lance la manche.`)}`;
+      }
+
+      if (e.phase === 'q-mini') return vueMini(e);
+
+      if (e.phase === 'q-mini-res') {
+        const r = s.reponses || {};
+        const gagne = (e.gagnants || []).includes(moi);
+        const pris = Object.keys(utilises(moi));
+        let choix = '';
+        if (gagne && !pris.length) choix = '<p class="badge-joker">Vous avez encore tous vos jokers : rien à récupérer.</p>';
+        else if (gagne && r[moi]?.rech) choix = `<p class="badge-joker">Joker ${JOKERS.find(j => j.id === r[moi].rech).nom} récupéré !</p>`;
+        else if (gagne) choix = `<p class="etiquette">Quel joker récupérer ?</p><div class="jokers">${JOKERS.map(j => `<button type="button" class="joker" data-a="qrech" data-j="${j.id}" ${pris.includes(j.id) ? '' : 'disabled'}>${j.nom}</button>`).join('')}</div>`;
+        const noms = (e.gagnants || []).map(nom);
+        return `
+          <p class="etiquette">${MINIS[e.jeu].nom}</p>
+          <p class="nom-manche tv-titre">${noms.length ? (noms.length > 1 ? 'Ex aequo !' : `Bravo ${noms[0]} !`) : 'Personne ne gagne'}</p>
+          ${noms.length > 1 ? `<p>${noms.join(' et ')} récupèrent chacun un joker.</p>` : noms.length ? `<p>${noms[0]} récupère un joker.</p>` : ''}
+          ${choix}
+          <ol class="classement">${e.res.map(x => `<li class="${x.id === moi ? 'moi' : ''}"><span>${nom(x.id)}</span><b>${K.esc(x.txt)}</b></li>`).join('')}</ol>
+          ${(e.gagnants || []).filter(id => id !== moi && r[id]?.rech).map(id => attente(`${nom(id)} récupère son joker ${JOKERS.find(j => j.id === r[id].rech).nom}.`)).join('')}
+          ${compteur}`;
       }
 
       if (e.phase === 'q-annonce') {
@@ -389,7 +607,8 @@
         if (e.phase === 'q-alarme') fanfare([0, 1, 2, 3, 4, 5, 6, 7].map(k => [k % 2 ? 660 : 880, k * 380, .34]));
         if (e.phase === 'q-vol') fanfare([[523, 0], [392, 160], [262, 320, .4]]);
       }
-      const minute = { 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION, 'q-alarme': ALARME }[e.phase];
+      if (e.phase === 'q-mini') return brancherMini(e);
+      const minute = { 'q-mini-res': MINI_RES, 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION, 'q-alarme': ALARME }[e.phase];
       if (minute && e.pause) return;
       if (minute) {
         let bip = -1;
@@ -429,6 +648,12 @@
         C().rafraichir();
       },
       qniv: () => { reg.niv = (reg.niv + 1) % NIVEAUX.length; C().rafraichir(); },
+      qmini: () => { reg.mini = !reg.mini; C().rafraichir(); },
+      qrech: b => {
+        const e = S().etat, moi = C().moi;
+        if (e.phase !== 'q-mini-res' || !(e.gagnants || []).includes(moi) || !utilises(moi)[b.dataset.j]) return;
+        C().ecrire('reponses/' + moi, { rech: b.dataset.j });
+      },
       qcat: () => { reg.cat = (reg.cat + 1) % CATS().length; C().rafraichir(); },
       qgo: () => {
         const e = S().etat, p = S().prive;

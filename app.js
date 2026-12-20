@@ -68,6 +68,7 @@
     if (joueurs.length < min) return toast(`Il faut au moins ${min} joueurs.`);
     if (jeu.max && joueurs.length > jeu.max) return toast(`${jeu.max} joueurs maximum pour ce jeu.`);
     $('#partie-titre').textContent = jeu.nom;
+    appuiLong = false;
     const scene = $('#scene');
     scene.innerHTML = '';
     afficherPartie();
@@ -139,7 +140,41 @@
     if (c) lancer(c.dataset.id);
   });
 
-  $('#retour').addEventListener('click', fermer);
+  /* Bouton retour : un clic suffit en local ; en salle, il faut rester appuyé puis confirmer */
+  let appuiLong = false, appui = null;
+  const retour = $('#retour');
+  retour.addEventListener('click', () => {
+    if (!appuiLong) return fermer();
+    if (!retour.dataset.fait) toast('Restez appuyé pour quitter la salle.');
+    delete retour.dataset.fait;
+  });
+  const lacher = () => { clearTimeout(appui); retour.classList.remove('charge'); };
+  retour.addEventListener('pointerdown', () => {
+    if (!appuiLong) return;
+    retour.classList.add('charge');
+    appui = setTimeout(() => { lacher(); retour.dataset.fait = 1; navigator.vibrate?.(30); confirmerSortie(); }, 900);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => retour.addEventListener(t, lacher));
+  retour.addEventListener('contextmenu', e => e.preventDefault());
+
+  function confirmerSortie() {
+    if (document.querySelector('.confirme')) return;
+    document.querySelector('.toast')?.classList.remove('vu');
+    const d = document.createElement('div');
+    d.className = 'confirme';
+    d.innerHTML = `<div class="boite" role="alertdialog" aria-modal="true" aria-labelledby="conf-t">
+      <p id="conf-t" class="conf-titre">Quitter la salle ?</p>
+      <p>Vous quitterez la partie en cours.</p>
+      <div class="duo"><button type="button" class="gros clair" data-r="rester">Rester</button><button type="button" class="gros rose" data-r="quitter">Quitter</button></div></div>`;
+    d.addEventListener('click', e => {
+      const r = e.target.closest('[data-r]')?.dataset.r || (e.target === d ? 'rester' : null);
+      if (!r) return;
+      d.remove();
+      if (r === 'quitter') fermer();
+    });
+    document.body.append(d);
+    d.querySelector('[data-r=rester]').focus();
+  }
 
   /* --- Local / en ligne --- */
   function mode(m) {
@@ -161,8 +196,9 @@
     toast,
     fermer,
     mode,
-    ouvrirScene(titre, quandOnQuitte) {
+    ouvrirScene(titre, quandOnQuitte, options = {}) {
       if (typeof nettoyage === 'function') nettoyage();
+      appuiLong = !!options.appuiLong;
       $('#partie-titre').textContent = titre;
       $('#scene').innerHTML = '';
       afficherPartie();
@@ -174,7 +210,7 @@
 
   /* --- Mise à jour automatique ---
      À chaque modification publiée : augmenter VERSION ici ET dans version.json. */
-  const VERSION = 32;
+  const VERSION = 33;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   async function verifierMaj() {
     try {
