@@ -290,7 +290,7 @@
         if (!voir && m0.vu !== 'cache') { m0.vu = 'cache'; z.innerHTML = '<p class="pre-cache">Combien de moutons ?</p>'; }
         document.getElementById('mini-rep').classList.toggle('actif', !voir && !m0.fini);
         document.getElementById('mini-val').textContent = m0.val;
-        txt.textContent = m0.fini ? m0.txt : voir ? `${Math.ceil((e.debut + VOIR_MOUTONS - t) / 1000)} s pour compter…` : '';
+        txt.textContent = m0.fini ? `Vous avez dit ${m0.val}. Verdict au classement…` : voir ? `${Math.ceil((e.debut + VOIR_MOUTONS - t) / 1000)} s pour compter…` : '';
       },
       toucher(e, t, ev) {
         const b = ev.target.closest('[data-m]');
@@ -516,7 +516,7 @@
       if (info && joue) {
         const r = S().reponses || {};
         const n = e.joueurs.filter(id => r[id]).length;
-        info.textContent = mj.fini ? (e.jeu === 'cible' ? `${mj.txt || 'Envoyé'} · Verdict au classement…` : `${mj.txt || 'Envoyé'} · ${n}/${e.joueurs.length} ont terminé`) : '';
+        info.textContent = mj.fini ? (e.jeu === 'moutons' ? '' : e.jeu === 'cible' ? `${mj.txt || 'Envoyé'} · Verdict au classement…` : `${mj.txt || 'Envoyé'} · ${n}/${e.joueurs.length} ont terminé`) : '';
       }
       if (!avant && joue) dessiner(e, t, p => { if (p !== dernierPad) { dernierPad = p; if (p >= 0) K.son([392, 523, 659, 784][p], 0.18, 'triangle', 0.15); } });
       if (t > e.fin && joue && !mj.fini) {
