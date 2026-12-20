@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ludik</title>
+<meta name="claude:search" content="Ludik est une application de jeux de soirée entre amis. On y inscrit les joueurs de la tablée puis on choisit un jeu dans la ludothèque. Style affiche de jeu de société : fond jaune, tuiles de lettres noires, dés et cartes, avec une animation d'ouverture. Party game, jeu à boire, jeu d'ambiance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ouverture -->
+<div id="intro" aria-hidden="true">
+  <div class="tapis">
+    <svg class="de d1" viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="18"/><circle cx="30" cy="30" r="8"/><circle cx="70" cy="30" r="8"/><circle cx="50" cy="50" r="8"/><circle cx="30" cy="70" r="8"/><circle cx="70" cy="70" r="8"/></svg>
+    <svg class="de d2" viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="18"/><circle cx="30" cy="30" r="8"/><circle cx="70" cy="70" r="8"/><circle cx="50" cy="50" r="8"/></svg>
+    <div class="carte c1"><span>♥</span></div>
+    <div class="carte c2"><span>♣</span></div>
+    <div class="tuiles">
+      <b style="--i:0">L</b><b style="--i:1">U</b><b style="--i:2">D</b><b style="--i:3">I</b><b style="--i:4">K</b>
+    </div>
+    <p class="sous">Jeux de soirée</p>
+  </div>
+  <p class="passer">Touchez pour passer</p>
+</div>
+
+<!-- Accueil -->
+<main id="accueil">
+  <header class="entete">
+    <div class="logo" aria-label="Ludik"><b>L</b><b>U</b><b>D</b><b>I</b><b>K</b></div>
+    <button id="rejouer" class="lien" type="button">Revoir l'ouverture</button>
+  </header>
+
+  <section class="tablee">
+    <div class="titre-ligne">
+      <h2>La tablée</h2>
+      <span id="compte" class="compte">0 joueur</span>
+    </div>
+    <ul id="joueurs" class="joueurs"></ul>
+    <form id="ajout" class="ajout" autocomplete="off">
+      <label for="nom" class="cache">Prénom du joueur</label>
+      <input id="nom" name="nom" maxlength="18" placeholder="Prénom du joueur">
+      <button type="submit">Ajouter</button>
+    </form>
+  </section>
+
+  <section class="ludo">
+    <div class="titre-ligne">
+      <h2>Les jeux</h2>
+      <span id="nbjeux" class="compte"></span>
+    </div>
+    <div id="jeux" class="jeux"></div>
+  </section>
+
+  <footer class="pied">Ludik · à consommer entre amis</footer>
+</main>
+
+<!-- Écran de jeu -->
+<section id="partie" hidden>
+  <header class="barre">
+    <button id="retour" type="button" class="retour" aria-label="Retour à l'accueil">‹ Tablée</button>
+    <h2 id="partie-titre"></h2>
+  </header>
+  <div id="scene" class="scene"></div>
+</section>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="app.js"></script>
+<!-- Les jeux s'ajoutent ici : <script src="js/jeux/nom-du-jeu.js"></script> -->
+</body>
+</html>
