@@ -203,6 +203,24 @@ section{margin-bottom:28px}
 .classement.final li:first-child{font-size:20px;padding:14px}
 .classement.final li:first-child::before{background:var(--rose);color:#fff;width:36px;height:36px}
 
+/* Quiz : manches et jokers */
+.nom-manche{font:400 clamp(36px,11vw,56px)/1.05 "Bowlby One",Impact,sans-serif}
+.regle{font-size:17px;font-weight:600;background:var(--papier);border:3px solid var(--trait);border-radius:16px;padding:14px 16px}
+.jokers-aide{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:6px}
+.jokers-aide li{display:flex;gap:12px;align-items:center;text-align:left;background:var(--papier);border:2px solid var(--trait);border-radius:12px;padding:8px 12px;font-size:15px}
+.jokers-aide b{flex:none;min-width:56px;text-align:center;background:var(--tuile);color:var(--tuile-txt);border-radius:8px;padding:4px 6px}
+.jokers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.joker{min-height:52px;border:3px solid var(--trait);border-radius:14px;background:var(--papier);font:400 18px/1 "Bowlby One",Impact,sans-serif;box-shadow:0 3px 0 var(--ombre)}
+.joker.use{text-decoration:line-through;opacity:.35;box-shadow:none}
+.joker.actif{background:var(--tuile);color:var(--tuile-txt);opacity:1}
+.joker:disabled{cursor:default}
+.choix-cible{width:100%;display:flex;flex-direction:column;gap:8px;align-items:center;background:var(--papier);border:3px dashed var(--trait);border-radius:16px;padding:12px}
+.alerte{background:var(--rose);color:#fff;font-weight:800;border-radius:12px;padding:10px 16px}
+.rep.elimine{display:none}
+.gain.ko{color:var(--rose)}
+.notes{font-weight:700}
+.discret{opacity:.7;margin-top:-8px!important}
+
 /* ---------- Choix du mode ---------- */
 .titre-mode{text-align:center;margin:4vh 0 22px}
 .choix-mode{margin:6vh 0 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
