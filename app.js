@@ -113,6 +113,24 @@
     get joueurs() { return [...joueurs]; },
   };
 
+  /* --- Mise à jour automatique ---
+     À chaque modification publiée : augmenter VERSION ici ET dans version.json. */
+  const VERSION = 5;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  async function verifierMaj() {
+    try {
+      const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+      const { v } = await r.json();
+      if (v === VERSION) return;
+      const deja = sessionStorage.getItem('ludik.maj');
+      if (deja == v) return; // évite une boucle si le cache résiste
+      sessionStorage.setItem('ludik.maj', v);
+      location.reload();
+    } catch {}
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) verifierMaj(); });
+  addEventListener('pageshow', verifierMaj);
+
   /* --- Démarrage --- */
   function demarrer(data) {
     if (Array.isArray(data?.joueurs)) joueurs = data.joueurs;
