@@ -86,7 +86,7 @@
     }
     if (g % p.par) return C().maj(etatAnnonce(p, g));
     const manche = Math.floor(g / p.par) % 3 + 1, partie = Math.floor(g / (3 * p.par)) + 1;
-    if (manche > 1 && p.minis) return C().maj(etatMini(p, partie, manche));
+    if (manche > 1 && p.minis) return C().maj(etatRoue(p, partie, manche));
     if (manche === 1) {
       // Fin de partie : on met les points de côté, la partie suivante repart de zéro
       const sc = S().scores || {}, cumul = { ...(S().cumul || {}) };
@@ -105,6 +105,8 @@
     else if (e.phase === 'q-vol') suivant(e);
     else if (e.phase === 'q-alarme') reveler(e);
     else if (e.phase === 'q-mini') miniResultat(e);
+    else if (e.phase === 'q-roue') C().maj({ ...e, phase: 'q-mini-intro', fin: C().maintenant() + MINI_OK });
+    else if (e.phase === 'q-mini-intro') C().maj(etatMini(s.prive, e.partie, e.manche, e.jeu, e.cible));
     else if (e.phase === 'q-mini-res') finMini(e);
     else if (e.phase === 'q-correction') apresCorrection(e);
   }
@@ -123,7 +125,7 @@
 
 
   /* ---------- Mini-jeux entre les manches : le gagnant récupère un joker ---------- */
-  const MINI_RES = 12000, MINI_INTRO = 6000;
+  const MINI_RES = 12000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000, CASE_ROUE = 64;
   const MINIS = {
     chrono: { nom: 'Chrono aveugle', regle: e => `Le chrono démarre puis disparaît au bout de 3 secondes. Arrêtez-le pile à <b>${e.cible} secondes</b>.` },
     memo: { nom: 'Mémo', regle: () => 'Regardez la suite de couleurs, puis reproduisez-la. Elle s\'allonge à chaque tour : une erreur et c\'est fini.' },
@@ -284,10 +286,18 @@
   const m = () => mj;
   for (const [id, x] of Object.entries(EXT)) MINIS[id] = { nom: x.nom, regle: x.regle };
 
-  function etatMini(p, partie, manche, jeu = p.minis[((partie - 1) * 2 + manche - 2) % p.minis.length]) {
+  /* La roulette tire le mini-jeu (et la cible du chrono, annoncée dans la règle) */
+  function etatRoue(p, partie, manche, jeu = p.minis[((partie - 1) * 2 + manche - 2) % p.minis.length]) {
+    const e = { phase: 'q-roue', jeu, partie, manche, parties: p.parties, joueurs: p.joueurs, debutRoue: C().maintenant() + 400, fin: C().maintenant() + 400 + ROUE };
+    if (jeu === 'chrono') e.cible = 5 + Math.floor(Math.random() * 16);
+    if (p.solo) e.solo = true;
+    return e;
+  }
+
+  function etatMini(p, partie, manche, jeu, cible) {
     const debut = C().maintenant() + MINI_INTRO;
     const e = { phase: 'q-mini', jeu, partie, manche, parties: p.parties, joueurs: p.joueurs, debut, seed: Math.floor(Math.random() * 1e9) };
-    if (jeu === 'chrono') { e.cible = 5 + Math.floor(Math.random() * 16); e.fin = debut + e.cible * 1000 + 8000; }
+    if (jeu === 'chrono') { e.cible = cible || 5 + Math.floor(Math.random() * 16); e.fin = debut + e.cible * 1000 + 8000; }
     if (jeu === 'buzzer') { e.vert = debut + 1500 + Math.floor(Math.random() * 4500); e.fin = e.vert + 4000; }
     if (jeu === 'memo') e.fin = debut + 90000;
     if (jeu === 'cible') e.fin = debut + 60000;
@@ -338,9 +348,7 @@
     if (EXT[e.jeu]) jeu = EXT[e.jeu].zone;
     if (e.jeu === 'cible') jeu = '<div class="cibles" id="mini-zone"><button type="button" class="la-cible" id="mini-cible" aria-label="Cible"></button><span id="mini-txt"></span></div>';
     return `
-      <p class="etiquette">${e.solo ? 'Mini-jeu · entraînement' : 'Mini-jeu · un joker à récupérer'}</p>
-      <p class="nom-manche tv-titre">${def.nom}</p>
-      <p class="regle">${def.regle(e)}</p>
+      <p class="nom-manche tv-titre mini-titre">${def.nom}</p>
       <div class="mini-scene">
         <div class="mini-decompte" id="mini-dec"></div>
         ${joue ? jeu : ''}
@@ -542,7 +550,7 @@
     lancer(liste) {
       if (S().test && reg.mode === 'mini') {
         const prive = { joueurs: liste, parties: 1, par: 1, qs: [], solo: true, minis: [reg.choixMini] };
-        return C().maj(etatMini(prive, 1, 2, reg.choixMini), { scores: null, cumul: null, jokers: null, prive });
+        return C().maj(etatRoue(prive, 1, 2, reg.choixMini), { scores: null, cumul: null, jokers: null, prive });
       }
       const cats = CATS();
       const cat = cats[reg.cat % cats.length];
@@ -574,6 +582,11 @@
     /* L'hôte : tout le monde a répondu, ou bonne réponse en manche 2 */
     reagir(e) {
       if (!e.phase?.startsWith('q-')) return false;
+      if (e.phase === 'q-mini-intro') {
+        const r = S().reponses || {};
+        const presents = e.joueurs.filter(present);
+        if (presents.length && presents.every(id => r[id]?.ok)) setTimeout(() => avancer(e), 600);
+      }
       if (e.phase === 'q-mini') {
         const r = S().reponses || {};
         const presents = e.joueurs.filter(present);
@@ -621,6 +634,33 @@
       }
 
       if (e.phase === 'q-mini') return vueMini(e);
+
+      if (e.phase === 'q-roue') {
+        const ids = Object.keys(MINIS), tours = 4;
+        const bande = Array.from({ length: (tours + 1) * ids.length + 2 }, (_, k) => ids[k % ids.length]);
+        const arrivee = tours * ids.length + ids.indexOf(e.jeu);
+        const ecoule = Math.max(0, C().maintenant() - e.debutRoue);
+        return `
+          <p class="etiquette">${e.solo ? 'Mini-jeu · entraînement' : `Avant la manche ${e.manche} · un joker à gagner`}</p>
+          <p class="nom-manche tv-titre">La roulette</p>
+          <div class="roue ${ecoule >= ROUE ? 'arrive' : ''}" id="roue">
+            <div class="roue-bande" style="--fin:${-(arrivee - 1) * CASE_ROUE}px;--case:${CASE_ROUE}px;animation-delay:${-ecoule}ms">${bande.map((id, k) => `<span class="${k === arrivee ? 'gagnant' : ''}">${MINIS[id].nom}</span>`).join('')}</div>
+            <i class="roue-fenetre"></i>
+          </div>`;
+      }
+
+      if (e.phase === 'q-mini-intro') {
+        const r = s.reponses || {};
+        const joue = e.joueurs.includes(moi);
+        const prets = joueurs.filter(id => r[id]?.ok);
+        return `
+          <p class="etiquette">${e.solo ? 'Mini-jeu · entraînement' : 'Mini-jeu · un joker à récupérer'}</p>
+          <p class="nom-manche tv-titre">${MINIS[e.jeu].nom}</p>
+          <p class="regle">${MINIS[e.jeu].regle(e)}</p>
+          ${joue ? (r[moi]?.ok ? '<p class="badge-joker">Prêt ! On attend les autres…</p>' : '<button class="gros large ok-mini" data-a="qok" type="button">OK, c\'est parti</button>') : ''}
+          <div class="pions">${joueurs.map(id => `<span class="pion ${r[id]?.ok ? 'choisi' : ''}">${nom(id)}</span>`).join('')}</div>
+          ${attente(`${prets.length}/${joueurs.length} prêts`)}`;
+      }
 
       if (e.phase === 'q-mini-res') {
         const r = s.reponses || {};
@@ -785,6 +825,19 @@
         if (e.phase === 'q-vol') fanfare([[523, 0], [392, 160], [262, 320, .4]]);
       }
       if (e.phase === 'q-mini') return brancherMini(e);
+      if (e.phase === 'q-roue') {
+        // Le cliquetis de la roulette suit la même courbe que l'animation
+        const n = Object.keys(MINIS).length, arrivee = 4 * n + Object.keys(MINIS).indexOf(e.jeu) - 1;
+        let derniere = -1;
+        C().minuteur(() => {
+          const t = C().maintenant(), x = Math.min(1, Math.max(0, (t - e.debutRoue) / ROUE));
+          const pos = Math.floor((1 - Math.pow(1 - x, 3)) * arrivee);
+          if (pos !== derniere && x < 1) { derniere = pos; K.son(1300, 0.03, 'square', 0.08); }
+          if (t >= e.fin) { C().arret(); document.getElementById('roue')?.classList.add('arrive'); fanfare([[523, 0], [659, 120], [784, 240], [1047, 360, .35]]); setTimeout(() => avancer(e), 900); }
+        }, 30);
+        return;
+      }
+      if (e.phase === 'q-mini-intro') { C().minuteur(() => { if (C().maintenant() >= e.fin) { C().arret(); avancer(e); } }, 500); return; }
       const minute = { 'q-mini-res': MINI_RES, 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION, 'q-alarme': ALARME }[e.phase];
       if (minute && e.pause) return;
       if (minute) {
@@ -827,6 +880,10 @@
       qniv: () => { reg.niv = (reg.niv + 1) % NIVEAUX.length; C().rafraichir(); },
       qmode: b => { reg.mode = b.dataset.m; C().rafraichir(); },
       qchoixmini: b => { reg.choixMini = b.dataset.m; C().rafraichir(); },
+      qok: () => {
+        if (S().etat.phase !== 'q-mini-intro') return;
+        C().ecrire('reponses/' + C().moi, { ok: 1 });
+      },
       qmini: () => { reg.mini = !reg.mini; C().rafraichir(); },
       qrech: b => {
         const e = S().etat, moi = C().moi;

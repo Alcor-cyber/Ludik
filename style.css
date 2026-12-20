@@ -489,6 +489,21 @@ body[data-q=q-alarme] .barre{visibility:hidden}
 .temps-orange{background:#ff8a1f}
 .temps-rouge{background:#c4122f}
 
+/* Roulette des mini-jeux */
+.roue{position:relative;width:100%;height:calc(64px * 3);overflow:hidden;border:4px solid #ffd23f;border-radius:22px;background:linear-gradient(180deg,#040b38,#122a9c 50%,#040b38);box-shadow:0 8px 0 #040b38,0 0 40px rgba(255,210,63,.35)}
+.roue-bande{display:flex;flex-direction:column;transform:translateY(var(--case));animation:roule 5.2s cubic-bezier(.22,.9,.28,1) forwards}
+.roue-bande span{flex:none;height:64px;display:grid;place-items:center;font:400 clamp(22px,7vw,30px)/1 "Bowlby One",Impact,sans-serif;color:#fff;opacity:.8;transition:color .2s,transform .3s}
+.roue.arrive .gagnant{color:#ffd23f;opacity:1;transform:scale(1.12);text-shadow:0 3px 0 #040b38,0 0 20px rgba(255,210,63,.9)}
+.roue.arrive .roue-fenetre{animation:clignote .5s steps(2) 3}
+@keyframes roule{from{transform:translateY(var(--case))}to{transform:translateY(var(--fin))}}
+.roue-fenetre{position:absolute;left:8px;right:8px;top:64px;height:64px;border:3px solid #ffd23f;border-radius:14px;background:rgba(255,210,63,.18);box-shadow:0 0 24px rgba(255,210,63,.6);pointer-events:none}
+.roue::before,.roue::after{content:"";position:absolute;left:0;right:0;height:64px;z-index:1;pointer-events:none}
+.roue::before{top:0;background:linear-gradient(#040b38,transparent)}
+.roue::after{bottom:0;background:linear-gradient(transparent,#040b38)}
+.ok-mini{height:64px;font-size:20px}
+body.plateau .pions span.pion{display:inline-grid;place-items:center}
+.mini-titre{font-size:clamp(26px,8vw,38px)!important}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
 }
