@@ -14,7 +14,7 @@
   const RANG = [1000, 800, 650, 550, 450, 400, 350];
   const ptsRang = r => RANG[r] ?? 300;
   const MALUS = 300;
-  const reg = { par: 10, parties: 1, temps: 2, cat: 0, niv: 0, mini: true, voix: 'hote', mode: 'test', choixMini: 'intrus' };
+  const reg = { par: 10, parties: 1, temps: 2, cat: 0, niv: 0, mini: true, voix: 'hote', musique: 'hote', mode: 'test', choixMini: 'intrus' };
   const MODES_TEST = { normal: 'Quiz normal', test: 'Quiz test', mini: 'Mini-jeux', signal: '⚠️ Signalées' };
 
   /* Questions signalées par les joueurs, et questions retirées de la banque (partagées via Firebase) */
@@ -76,11 +76,11 @@
   }
 
   function etatManche(p, partie, manche) {
-    return { phase: 'q-manche', partie, manche, parties: p.parties, joueurs: p.joueurs, voix: p.voix };
+    return { phase: 'q-manche', partie, manche, parties: p.parties, joueurs: p.joueurs, voix: p.voix, musique: p.musique };
   }
   const base = (p, g) => ({
     g, i: g % p.par, par: p.par, partie: Math.floor(g / (3 * p.par)) + 1, manche: Math.floor(g / p.par) % 3 + 1,
-    parties: p.parties, c: p.qs[g].c, d: p.qs[g].d || 2, joueurs: p.joueurs, voix: p.voix || 'hote',
+    parties: p.parties, c: p.qs[g].c, d: p.qs[g].d || 2, joueurs: p.joueurs, voix: p.voix || 'hote', musique: p.musique || 'hote',
   });
   const etatAnnonce = (p, g) => ({ ...base(p, g), phase: 'q-annonce', fin: C().maintenant() + ANNONCE });
   const etatJokers = (p, g) => ({ ...base(p, g), phase: 'q-jokers', fin: C().maintenant() + JOKER });
@@ -738,6 +738,7 @@
         + `<div class="reglage"><span>Difficulté</span><button type="button" class="bascule" data-a="qniv">${NIVEAUX[reg.niv]}</button></div>`
         + `<div class="reglage"><span>Mini-jeux entre les manches</span><button type="button" class="bascule" data-a="qmini" aria-pressed="${reg.mini}">${reg.mini ? 'Oui' : 'Non'}</button></div>`
         + `<div class="reglage"><span>Voix du présentateur</span><button type="button" class="bascule" data-a="qvoix">${VOIX_REG[reg.voix]}</button></div>`
+        + `<div class="reglage"><span>Musique</span><button type="button" class="bascule" data-a="qmusique">${VOIX_REG[reg.musique]}</button></div>`
         + `<p class="aide">3 manches par partie, soit ${total} questions, environ ${minutes} minutes${reg.parties > 1 ? ', pause comprise entre les parties' : ''}.</p>`;
     },
 
@@ -770,8 +771,8 @@
         const ordre = K.melanger([0, 1, 2, 3]);
         return { q: q.q, c: q.c, d: q.d, choix: ordre.map(i => q.r[i]), bonne: ordre.indexOf(0) };
       });
-      const prive = { qs, temps: TEMPS[reg.temps], joueurs: liste, par, parties: reg.parties, voix: reg.voix, minis: reg.mini ? K.melanger(Object.keys(MINIS)) : null };
-      C().maj({ phase: 'q-intro', parties: prive.parties, joueurs: prive.joueurs, fin: C().maintenant() + INTRO + 300, debutIntro: C().maintenant() + 300, voix: reg.voix }, { scores: null, cumul: null, jokers: null, bonus: null, prive });
+      const prive = { qs, temps: TEMPS[reg.temps], joueurs: liste, par, parties: reg.parties, voix: reg.voix, musique: reg.musique, minis: reg.mini ? K.melanger(Object.keys(MINIS)) : null };
+      C().maj({ phase: 'q-intro', parties: prive.parties, joueurs: prive.joueurs, fin: C().maintenant() + INTRO + 300, debutIntro: C().maintenant() + 300, voix: reg.voix, musique: reg.musique }, { scores: null, cumul: null, jokers: null, bonus: null, prive });
     },
 
     /* L'hôte : tout le monde a répondu, ou bonne réponse en manche 2 */
@@ -1198,6 +1199,7 @@
       qpasse: () => { if (S().etat.phase === 'q-entracte') C().ecrire('reponses/' + C().moi, { passe: 1 }); },
       qpasser: () => { const e = S().etat; if (e.phase === 'q-intro' && C().hote()) avancer(e); },
       qmini: () => { reg.mini = !reg.mini; C().rafraichir(); },
+      qmusique: () => { const k = Object.keys(VOIX_REG); reg.musique = k[(k.indexOf(reg.musique) + 1) % k.length]; C().rafraichir(); },
       qvoix: () => { const k = Object.keys(VOIX_REG); reg.voix = k[(k.indexOf(reg.voix) + 1) % k.length]; C().rafraichir(); },
       qcat: () => { reg.cat = (reg.cat + 1) % CATS().length; C().rafraichir(); },
       qgo: () => {

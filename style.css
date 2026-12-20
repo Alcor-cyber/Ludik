@@ -670,3 +670,7 @@ body.plateau .prets .pion.pret{background:#1fbf5f;border-color:#fff;color:#fff;t
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
 }
+
+/* Bouton de la musique */
+.bouton-musique{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;width:40px;height:40px;border-radius:50%;border:2px solid var(--encre,#111);background:var(--papier,#fff);color:var(--encre,#111);font-size:20px;line-height:1;display:grid;place-items:center;box-shadow:0 2px 0 var(--encre,#111);opacity:.85;padding:0}
+.bouton-musique.coupe{opacity:.45}

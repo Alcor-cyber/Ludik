@@ -12,7 +12,8 @@
   let file = [];
   const suivant = () => {
     const id = file.shift();
-    if (!id) return;
+    if (!id) return Ludik.musique?.baisser(false);
+    Ludik.musique?.baisser(true);
     lecteur.muted = false;
     lecteur.src = `audio/voix/${id}.mp3`;
     lecteur.play().catch(() => suivant());
@@ -70,8 +71,8 @@
       u.lang = 'fr-FR';
       if (voix) u.voice = voix;
       u.rate = 1; u.pitch = 1; u.volume = 1;
-      u.onstart = debutCrepite;
-      u.onend = u.onerror = finCrepite;
+      u.onstart = () => { debutCrepite(); Ludik.musique?.baisser(true); };
+      u.onend = u.onerror = () => { finCrepite(); if (!enCours) Ludik.musique?.baisser(false); };
       synth.speak(u);
     }, Math.max(0, delai));
     minuteurs.add(t);
@@ -80,7 +81,7 @@
     for (const t of minuteurs) clearTimeout(t);
     minuteurs.clear();
     synth.cancel();
-    file = []; lecteur.pause();
+    file = []; lecteur.pause(); Ludik.musique?.baisser(false);
     enCours = 0; clearInterval(crepite); crepite = null;
   };
 })();
