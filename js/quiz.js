@@ -512,6 +512,7 @@
   /* ---------- Le jeu ---------- */
   Ludik.jeuEnLigne('quiz', {
     nom: 'Quiz', min: 2,
+    reinit() { mj = {}; cible = null; derniereQ = -1; dernierSon = -1; },
 
     reglages() {
       const modeTest = S()?.test ? `<p class="etiquette">Salle TEST : mode</p>

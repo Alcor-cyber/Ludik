@@ -116,6 +116,10 @@
   async function entrer(c, nom) {
     code = c;
     derniereCle = ''; dernier = ''; // une salle recréée (TEST) repart des mêmes numéros d'écran
+    // Chaque ouverture de salle repart d'une partie neuve : rien ne survit de la précédente
+    traite = null; choixVote = null; planifie.clear();
+    Object.values(JEUX).forEach(j => j.reinit?.());
+    let premiere = true, avant = null;
     if (c !== 'TEST') ecrire('ludik.salle', c); // la salle TEST reste secrète : jamais proposée au retour
     refSalle = db.ref('salles/' + c);
     refTraits = db.ref('traits/' + c);
@@ -130,6 +134,19 @@
       salle = s.val();
       if (!salle || !salle.hote) { Ludik.toast('La salle a été fermée.'); return Ludik.fermer(); }
       if (!salle.joueurs?.[moi]) { Ludik.toast('Vous avez quitté la salle.'); return Ludik.fermer(); }
+      const enJeu = !['salon', 'fin'].includes(salle.etat?.phase || 'salon');
+      if (salle.hote === moi && enJeu) {
+        // L'hôte rouvre la salle : nouvelle partie
+        if (premiere) { premiere = false; avant = salle.joueurs; return arreter(null); }
+        // Un joueur a quitté la salle : la partie s'arrête
+        const partis = Object.keys(avant || {}).filter(id => !salle.joueurs[id]);
+        if (partis.length) {
+          const noms = partis.map(id => avant[id]?.nom || 'Un joueur');
+          avant = salle.joueurs;
+          return arreter(`${noms.join(' et ')} ${noms.length > 1 ? 'ont' : 'a'} quitté la salle : partie arrêtée.`);
+        }
+      }
+      premiere = false; avant = salle.joueurs;
       afficher();
       if (salle.hote === moi) { reagir(); bots(); }
     });
@@ -138,6 +155,12 @@
       peindre();
       if (salle?.hote === moi) reagir();
     });
+  }
+
+  /* Retour au salon, sans rien garder de la partie en cours */
+  function arreter(message) {
+    refTraits?.remove();
+    return maj({ phase: 'salon', message }, { scores: null, cumul: null, jokers: null, prive: null, secrets: null });
   }
 
   function quitter() {
@@ -373,6 +396,7 @@
       case 'salon': {
         const lj = liste.map(id => `<li class="${salle.joueurs[id].co === false ? 'absent' : ''}" style="--c:${couleur(id)}">${nom(id)}${id === salle.hote ? ' <small>hôte</small>' : ''}${id === moi ? ' <small>vous</small>' : ''}</li>`).join('');
         return `
+          ${e.message ? `<p class="alerte">${K.esc(e.message)}</p>` : ''}
           <p class="etiquette">Code de la salle</p>
           <p class="code-salle">${code}</p>
           <button class="gros clair" data-a="inviter" type="button">Inviter</button>
