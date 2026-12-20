@@ -126,7 +126,7 @@
 
 
   /* ---------- Mini-jeux entre les manches : le gagnant récupère un joker ---------- */
-  const ANNONCE_MINI = 4200, MINI_RES = 12000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
+  const ANNONCE_MINI = 4200, BELLE = 6000, MINI_RES = 12000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
   const MINIS = {
     chrono: { nom: 'Chrono aveugle', regle: e => `Le chrono démarre puis disparaît au bout de 3 secondes. Arrêtez-le pile à <b>${e.cible} secondes</b>.` },
     memo: { nom: 'Mémo', regle: () => 'Regardez la suite de couleurs, puis reproduisez-la. Elle s\'allonge à chaque tour : une erreur et c\'est fini.' },
@@ -143,6 +143,7 @@
   const fleur = (r, n) => `<svg viewBox="0 0 40 40" style="transform:rotate(${r}deg)">${Array.from({ length: n }, (_, k) => `<ellipse cx="20" cy="10" rx="5.5" ry="9" fill="#ff8fb0" stroke="#040b38" stroke-width="1.5" transform="rotate(${k * 360 / n} 20 20)"/>`).join('')}<circle cx="20" cy="20" r="5.5" fill="#ffd23f" stroke="#040b38" stroke-width="1.5"/></svg>`;
   const mouton = (d, s) => `<svg viewBox="0 0 44 32" style="transform:scale(${d ? -s : s},${s})"><g fill="#141210"><rect x="12" y="20" width="3.5" height="10" rx="1.5"/><rect x="27" y="20" width="3.5" height="10" rx="1.5"/></g><g fill="#fff" stroke="#c9c2b0" stroke-width="1"><circle cx="12" cy="15" r="7"/><circle cx="20" cy="11" r="8"/><circle cx="28" cy="15" r="7"/><circle cx="18" cy="19" r="7"/><circle cx="26" cy="20" r="6"/></g><ellipse cx="36" cy="13" rx="5.5" ry="6.5" fill="#141210"/><circle cx="37.5" cy="11.5" r="1.2" fill="#fff"/></svg>`;
   const moutonsN = e => 12 + Math.floor(hasard(e.seed + 7)() * 13);
+  const VOIR_MOUTONS = 7000, BELLES = 3;
 
   const EXT = {
     intrus: {
@@ -257,31 +258,36 @@
     },
 
     moutons: {
-      nom: 'Le Compte est bon', regle: () => 'Un troupeau broute dans le pré pendant 4 secondes. Combien de moutons ? Le plus juste gagne, puis le plus rapide.', duree: 30000,
+      nom: 'Le Compte est bon', regle: () => 'Un troupeau broute dans le pré pendant 7 secondes. Combien de moutons ? Le plus juste gagne. En cas d\'égalité, les ex aequo rejouent… et les moutons accélèrent.', duree: 40000,
       zone: '<div class="pre" id="mini-zone"></div><div class="compteur-mouton" id="mini-rep"><button type="button" data-m="-1" aria-label="Moins">−</button><b id="mini-val">10</b><button type="button" data-m="1" aria-label="Plus">+</button><button type="button" class="gros" data-m="ok">Valider</button></div><p class="etiquette" id="mini-txt"></p>',
       init(m, rnd, e) {
         const N = moutonsN(e);
         m.val = 10; m.N = N;
-        m.pre = Array.from({ length: N }, () => `<span style="left:${4 + rnd() * 82}%;top:${6 + rnd() * 76}%;z-index:${Math.floor(rnd() * 9)}">${mouton(rnd() < .5, .8 + rnd() * .35)}</span>`).join('')
+        // Les moutons se promènent un peu ; à chaque belle, ils vont plus vite et plus loin
+        const tour = e.tour || 0, ampl = 35 + tour * 70, duree = Math.max(0.7, 2.6 - tour * 0.7);
+        m.pre = Array.from({ length: N }, () => {
+          const dx = (rnd() * 2 - 1) * ampl, dy = (rnd() * 2 - 1) * ampl * 0.35;
+          return `<span style="left:${4 + rnd() * 82}%;top:${6 + rnd() * 76}%;z-index:${Math.floor(rnd() * 9)};--dx:${dx.toFixed(0)}%;--dy:${dy.toFixed(0)}%;--t:${(duree * (0.8 + rnd() * 0.5)).toFixed(2)}s;--d:${(-rnd() * 3).toFixed(2)}s">${mouton(dx < 0, .8 + rnd() * .35)}</span>`;
+        }).join('')
           + Array.from({ length: 14 }, () => `<i class="touffe" style="left:${rnd() * 96}%;top:${rnd() * 94}%"></i>`).join('');
       },
       dessiner(e, t, z, txt) {
-        const m0 = m(), voir = t < e.debut + 4000;
+        const m0 = m(), voir = t < e.debut + VOIR_MOUTONS;
         if (voir && !m0.vu) { m0.vu = true; z.innerHTML = m0.pre; }
         if (!voir && m0.vu !== 'cache') { m0.vu = 'cache'; z.innerHTML = '<p class="pre-cache">Combien de moutons ?</p>'; }
         document.getElementById('mini-rep').classList.toggle('actif', !voir && !m0.fini);
         document.getElementById('mini-val').textContent = m0.val;
-        txt.textContent = m0.fini ? m0.txt : voir ? `${Math.ceil((e.debut + 4000 - t) / 1000)} s pour compter…` : '';
+        txt.textContent = m0.fini ? m0.txt : voir ? `${Math.ceil((e.debut + VOIR_MOUTONS - t) / 1000)} s pour compter…` : '';
       },
       toucher(e, t, ev) {
         const b = ev.target.closest('[data-m]');
-        if (!b || t < e.debut + 4000) return;
+        if (!b || t < e.debut + VOIR_MOUTONS) return;
         if (b.dataset.m === 'ok') { const d = Math.abs(m().val - m().N); return envoyer(d * 1e6 + (t - e.debut), d ? `${m().val} (à ${d} près)` : `${m().val} : pile juste !`); }
         m().val = Math.max(0, Math.min(60, m().val + +b.dataset.m));
         K.son(700, 0.04);
       },
       tard: () => envoyer(Math.abs(m().val - m().N) * 1e6 + 3e4, `${m().val}, sans valider`),
-      bot: r => { const d = Math.floor(r(0, 4)); return { delai: r(7000, 15000), v: d * 1e6 + 9000, txt: d ? `À ${d} près` : 'Pile juste !' }; },
+      bot: r => { const d = Math.floor(r(0, 4)), delai = r(10000, 18000); return { delai, v: d * 1e6 + Math.round(delai), txt: d ? `À ${d} près` : 'Pile juste !' }; },
     },
   };
   const m = () => mj;
@@ -316,7 +322,7 @@
   /* Écran « Mini-jeu ! » avant la roulette */
   const annonceMini = e => ({ ...e, phase: 'q-mini-annonce', fin: C().maintenant() + ANNONCE_MINI });
 
-  function etatMini(p, partie, manche, jeu, cible) {
+  function etatMini(p, partie, manche, jeu, cible, tour = 0) {
     const debut = C().maintenant() + MINI_INTRO;
     const e = { phase: 'q-mini', jeu, partie, manche, parties: p.parties, joueurs: p.joueurs, debut, seed: Math.floor(Math.random() * 1e9) };
     if (jeu === 'chrono') { e.cible = cible || 5 + Math.floor(Math.random() * 16); e.fin = debut + e.cible * 1000 + 8000; }
@@ -325,6 +331,7 @@
     if (jeu === 'cible') e.fin = debut + 60000;
     if (EXT[jeu]) e.fin = debut + EXT[jeu].duree;
     if (p.solo) e.solo = true;
+    if (tour) e.tour = tour;
     return e;
   }
 
@@ -337,11 +344,15 @@
   function miniResultat(e) {
     const r = S().reponses || {};
     const res = e.joueurs.map(id => ({ id, v: r[id]?.v ?? 2e9, txt: r[id]?.txt || 'Pas de participation', ...(r[id]?.temps != null && { temps: r[id].temps }) })).sort((a, b) => a.v - b.v);
-    const gagnants = res[0] && res[0].v < 1e9 ? res.filter(x => x.v === res[0].v).map(x => x.id) : [];
-    C().maj({ ...e, phase: 'q-mini-res', res, gagnants, fin: C().maintenant() + MINI_RES });
+    // Au Compte est bon, seule la justesse départage : les ex aequo rejouent une belle
+    const meme = e.jeu === 'moutons' ? (a, b) => Math.floor(a.v / 1e6) === Math.floor(b.v / 1e6) : (a, b) => a.v === b.v;
+    const gagnants = res[0] && res[0].v < 1e9 ? res.filter(x => meme(x, res[0])).map(x => x.id) : [];
+    const belle = e.jeu === 'moutons' && gagnants.length > 1 && (e.tour || 0) < BELLES;
+    C().maj({ ...e, phase: 'q-mini-res', res, gagnants, ...(belle && { belle: true }), fin: C().maintenant() + (belle ? BELLE : MINI_RES) });
   }
 
   function finMini(e) {
+    if (e.belle) return C().maj(etatMini({ ...S().prive, joueurs: e.gagnants, solo: e.solo }, e.partie, e.manche, 'moutons', null, (e.tour || 0) + 1));
     if (e.solo) return C().maj({ phase: 'salon' });
     const r = S().reponses || {}, extra = {};
     for (const id of e.gagnants || []) {
@@ -711,8 +722,16 @@
         else if (gagne && r[moi]?.rech) choix = `<p class="badge-joker">Joker ${JOKERS.find(j => j.id === r[moi].rech).nom} récupéré !</p>`;
         else if (gagne) choix = `<p class="etiquette">Quel joker récupérer ?</p><div class="jokers">${JOKERS.map(j => `<button type="button" class="joker" data-a="qrech" data-j="${j.id}" ${pris.includes(j.id) ? '' : 'disabled'}>${j.nom}</button>`).join('')}</div>`;
         const noms = (e.gagnants || []).map(nom);
+        if (e.belle) return `
+          <p class="etiquette">${MINIS[e.jeu].nom}${e.tour ? ` · belle n° ${e.tour}` : ''}</p>
+          <p class="nom-manche tv-titre">Égalité !</p>
+          <p class="badge-joker">Il y avait ${moutonsN(e)} moutons.</p>
+          <p class="belle-annonce">${noms.slice(0, -1).join(', ')} et ${noms.at(-1)} rejouent.<br><b>Les moutons accélèrent !</b></p>
+          <ol class="classement">${e.res.map(x => `<li class="${x.id === moi ? 'moi' : ''}"><span>${nom(x.id)}</span><b>${K.esc(x.txt)}</b></li>`).join('')}</ol>
+          ${compteur}`;
         return `
           <p class="etiquette">${MINIS[e.jeu].nom}</p>
+          ${e.tour ? `<p class="etiquette">Après ${e.tour > 1 ? `${e.tour} belles` : 'une belle'}</p>` : ''}
           <p class="nom-manche tv-titre">${noms.length ? (noms.length > 1 ? 'Ex aequo !' : `Bravo ${noms[0]} !`) : 'Personne ne gagne'}</p>
           ${e.jeu === 'moutons' ? `<p class="badge-joker">Il y avait ${moutonsN(e)} moutons.</p>` : ''}
           ${e.solo ? '' : noms.length > 1 ? `<p>${noms.join(' et ')} récupèrent chacun un joker.</p>` : noms.length ? `<p>${noms[0]} récupère un joker.</p>` : ''}
@@ -878,7 +897,7 @@
         return;
       }
       if (e.phase === 'q-mini-intro') { C().minuteur(() => { if (C().maintenant() >= e.fin) { C().arret(); avancer(e); } }, 500); return; }
-      const minute = { 'q-mini-res': MINI_RES, 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION, 'q-alarme': ALARME, 'q-mini-annonce': ANNONCE_MINI }[e.phase];
+      const minute = { 'q-mini-res': e.belle ? BELLE : MINI_RES, 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION, 'q-alarme': ALARME, 'q-mini-annonce': ANNONCE_MINI }[e.phase];
       if (minute && e.pause) return;
       if (minute) {
         let bip = -1;
