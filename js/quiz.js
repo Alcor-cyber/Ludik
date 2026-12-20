@@ -134,7 +134,9 @@
 
   /* ---------- Mini-jeux entre les manches : le gagnant récupère un joker ---------- */
   /* Générique d'ouverture : [durée en ms] de chaque plan */
-  const PLANS = [3200, 6000, 4800, 6000, 4800, 2600], INTRO = PLANS.reduce((a, b) => a + b, 0);
+  // Écarts larges entre manches et entre jokers : la voix du présentateur lira chaque texte
+  const PAS_MANCHE = 3800, PAS_JOKER = 3800;
+  const PLANS = [5000, 900 + 3 * PAS_MANCHE + 1200, 7000, 900 + 4 * PAS_JOKER + 1200, 7500, 4000], INTRO = PLANS.reduce((a, b) => a + b, 0);
   const ENTRACTE = 60000, ANNONCE_MINI = 4200, BELLE = 6000, LOTS = 9000, GRATTE = 30000, MINI_RES = 9000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
   const MINIS = {
     chrono: { nom: 'Chrono aveugle', regle: e => `Le chrono disparaît au bout de 3 secondes.<br>Arrêtez-le pile à :<span class="objectif">${e.cible} s</span>` },
@@ -780,16 +782,16 @@
         return `
           <div class="iv">
             <div class="eclats"></div>
-            ${plan(0, `<p class="iv-sur" ${delai(200)}>Mesdames et messieurs…</p><h2 class="iv-logo" ${delai(900)}>Le Quiz<span>Ludik</span></h2>`)}
+            ${plan(0, `<p class="iv-sur" ${delai(400)}>Mesdames et messieurs…</p><h2 class="iv-logo" ${delai(1600)}>Le Quiz<span>Ludik</span></h2>`)}
             ${plan(1, `<p class="iv-titre" ${delai(100)}>3 manches</p>
-              <div class="iv-manches">${MANCHES.map((m, k) => `<div class="iv-manche" ${delai(500 + k * 700)}><b>${k + 1}</b><strong>${m.nom}</strong><small>${['Les plus rapides marquent', 'Un seul gagnant par question', 'Rapide… et gare au malus'][k]}</small></div>`).join('')}</div>`)}
+              <div class="iv-manches">${MANCHES.map((m, k) => `<div class="iv-manche" ${delai(900 + k * PAS_MANCHE)}><b>${k + 1}</b><strong>${m.nom}</strong><small>${['Les plus rapides marquent', 'Un seul gagnant par question', 'Rapide… et gare au malus'][k]}</small></div>`).join('')}</div>`)}
             ${plan(2, `<p class="iv-titre" ${delai(100)}>${themes.length} thèmes</p>
-              <div class="iv-themes">${themes.map((c, k) => `<span ${delai(300 + k * 110)}>${K.esc(c)}</span>`).join('')}</div>`)}
+              <div class="iv-themes">${themes.map((c, k) => `<span ${delai(600 + k * 170)}>${K.esc(c)}</span>`).join('')}</div>`)}
             ${plan(3, `<p class="iv-titre" ${delai(100)}>4 jokers</p>
-              <div class="iv-jokers">${JOKERS.map((j, k) => `<div class="iv-joker" ${delai(500 + k * 600)}><b>${j.nom}</b><small>${j.aide.split(/[.…]/)[0]}</small></div>`).join('')}</div>`)}
+              <div class="iv-jokers">${JOKERS.map((j, k) => `<div class="iv-joker" ${delai(900 + k * PAS_JOKER)}><b>${j.nom}</b><small>${j.aide.split(/[.…]/)[0]}</small></div>`).join('')}</div>`)}
             ${plan(4, `<p class="iv-titre" ${delai(100)}>Et entre les manches…</p>
-              <div class="iv-minis">${ids.map((id, k) => `<span ${delai(300 + k * 220)}>${Ludik.MINI_ILLUS?.[id] || ''}</span>`).join('')}</div>
-              <p class="iv-sous" ${delai(2400)}>${ids.length} mini-jeux pour regagner des jokers</p>`)}
+              <div class="iv-minis">${ids.map((id, k) => `<span ${delai(600 + k * 350)}>${Ludik.MINI_ILLUS?.[id] || ''}</span>`).join('')}</div>
+              <p class="iv-sous" ${delai(3800)}>${ids.length} mini-jeux pour regagner des jokers</p>`)}
             ${plan(5, `<h2 class="iv-fin" ${delai(100)}>Que le meilleur gagne !</h2>`)}
           </div>
           ${hote ? '<button class="lien-btn iv-passer" data-a="qpasser" type="button">Passer l\'intro</button>' : ''}`;
@@ -1032,7 +1034,13 @@
         if (e.phase === 'q-annonce') fanfare([[523, 0], [659, 140], [784, 280], [1047, 420, .35]]);
         if (e.phase === 'q-jokers') fanfare([[392, 0], [523, 120, .25]]);
         if (e.phase === 'q-alarme') fanfare([0, 1, 2, 3, 4, 5, 6, 7].map(k => [k % 2 ? 660 : 880, k * 380, .34]));
-        if (e.phase === 'q-intro') fanfare([[392, 0], [523, 160], [659, 320], [784, 480], [1047, 700, .6], [784, 3300], [1047, 3450, .3], [784, 9300], [1047, 9450, .3], [784, 14100], [1047, 14250, .3], [784, 20100], [1047, 20250, .3], [523, 24900], [659, 25050], [784, 25200], [1047, 25350, .7]]);
+        if (e.phase === 'q-intro') {
+          // Un jingle d'ouverture, puis une petite ponctuation à chaque nouveau plan
+          let t = 0; const notes = [[392, 0], [523, 160], [659, 320], [784, 480], [1047, 700, .6]];
+          PLANS.slice(0, -1).forEach(d => { t += d; notes.push([784, t], [1047, t + 150, .3]); });
+          notes.push([523, t + 600], [659, t + 750], [784, t + 900], [1047, t + 1050, .7]);
+          fanfare(notes);
+        }
         if (e.phase === 'q-mini-annonce') fanfare([[392, 0], [523, 110], [659, 220], [784, 330], [659, 480], [784, 590], [1047, 700, .5]]);
         if (e.phase === 'q-vol') fanfare([[523, 0], [392, 160], [262, 320, .4]]);
       }
