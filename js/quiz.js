@@ -150,6 +150,7 @@
   const PAS_MANCHE = 3800, PAS_JOKER = 3800;
   const VOIX_REG = { hote: 'Téléphone de l\'hôte', tous: 'Tous les téléphones', non: 'Muet' };
   const NOMBRES = ['un', 'deux', 'trois'];
+  const slug = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   // Le présentateur : textes de l'intro, calés sur les plans
   const parle = e => { const v = e.voix || 'hote'; return Ludik.voix?.actif && (v === 'tous' || (v === 'hote' && C().hote())); };
   const direIntro = e => {
@@ -160,7 +161,7 @@
       ...['Le cinquante-cinquante retire deux mauvaises réponses.', 'Le Block empêche un adversaire de répondre.', 'Le Vol vous fait empocher les points d\'un adversaire.', 'Le fois-deux double vos points… et votre malus !'].map((t, k) => [D(3) + 900 + k * PAS_JOKER, t]),
       [D(4) + 300, 'Et entre les manches, huit mini-jeux pour regagner des jokers !'],
       [D(5) + 200, 'Que le meilleur gagne !']];
-    textes.forEach(([t, txt]) => { if (t - ecoule > -400) Ludik.voix.dire(txt, Math.max(0, t - ecoule)); });
+    textes.forEach(([t, txt], k) => { if (t - ecoule > -400) Ludik.voix.dire(txt, Math.max(0, t - ecoule), 'intro-' + k); });
   };
   const PLANS = [5000, 900 + 3 * PAS_MANCHE + 1200, 7000, 900 + 4 * PAS_JOKER + 1200, 7500, 4000], INTRO = PLANS.reduce((a, b) => a + b, 0);
   const ENTRACTE = 60000, ANNONCE_MINI = 4200, BELLE = 6000, LOTS = 9000, GRATTE = 30000, MINI_RES = 11000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
@@ -1092,13 +1093,13 @@
           if (parle(e)) {
             const V = Ludik.voix;
             if (e.phase === 'q-intro') direIntro(e);
-            if (e.phase === 'q-manche') V.dire(`Manche ${NOMBRES[e.manche - 1]} : ${MANCHES[e.manche - 1].nom} !`, 300);
-            if (e.phase === 'q-annonce') V.dire(`${e.i === 0 ? 'Première question' : e.i + 1 === e.par ? 'Dernière question' : 'Question suivante'}. Thème : ${e.c === 'Toutes' ? 'culture générale' : e.c}.`, 700);
-            if (e.phase === 'q-question') V.dire(`${e.q} ${e.choix.map((c, k) => `${'ABCD'[k]} : ${c}.`).join(' ')}`, 200);
-            if (e.phase === 'q-correction' && e.choix) V.dire(`La bonne réponse était : ${e.choix[e.bonne]}.`, 300);
-            if (e.phase === 'q-alarme') V.dire('Alerte ! Un voleur a frappé !', 400);
-            if (e.phase === 'q-mini-annonce') V.dire('Place au mini-jeu !', 500);
-            if (e.phase === 'fin') V.dire('Et c\'est terminé ! Bravo à tous, et à bientôt !', 600);
+            if (e.phase === 'q-manche') V.dire(`Manche ${NOMBRES[e.manche - 1]} : ${MANCHES[e.manche - 1].nom} !`, 300, 'manche-' + e.manche);
+            if (e.phase === 'q-annonce') V.dire(`${e.i === 0 ? 'Première question' : e.i + 1 === e.par ? 'Dernière question' : 'Question suivante'}. Thème : ${e.c === 'Toutes' ? 'culture générale' : e.c}.`, 700, [`annonce-${e.i === 0 ? 0 : e.i + 1 === e.par ? 2 : 1}`, 'theme-' + slug(e.c)]);
+            if (e.phase === 'q-question') V.dire(`${e.q} ${e.choix.map((c, k) => `${'ABCD'[k]} : ${c}.`).join(' ')}`, 200, e.c === 'Test' ? 'test-q' : 'q/' + cleQ(e.q));
+            if (e.phase === 'q-correction' && e.choix) V.dire(`La bonne réponse était : ${e.choix[e.bonne]}.`, 300, e.c === 'Test' ? 'test-r' : 'r/' + cleQ(e.q));
+            if (e.phase === 'q-alarme') V.dire('Alerte ! Un voleur a frappé !', 400, 'alarme');
+            if (e.phase === 'q-mini-annonce') V.dire('Place au mini-jeu !', 500, 'mini');
+            if (e.phase === 'fin') V.dire('Et c\'est terminé ! Bravo à tous, et à bientôt !', 600, 'fin');
           }
         }
         if (e.phase === 'q-annonce') fanfare([[523, 0], [659, 140], [784, 280], [1047, 420, .35]]);

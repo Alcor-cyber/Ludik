@@ -1,9 +1,25 @@
 /* Ludik — le présentateur : synthèse vocale du téléphone, façon speakerine des années 60.
    Voix grave et posée, phrasé un peu lent, et un léger crépitement de vieux poste pendant qu'il parle. */
 (() => {
-  const synth = window.speechSynthesis;
-  const V = Ludik.voix = { actif: !!synth };
-  if (!synth) { V.dire = () => {}; V.stop = () => {}; return; }
+  const synth = window.speechSynthesis || { getVoices: () => [], speak() {}, cancel() {} };
+  const V = Ludik.voix = { actif: true };
+
+  // Phrases enregistrées (voix de présentateur) : liste des fichiers disponibles
+  const DISPO = new Set();
+  fetch('audio/voix/liste.json?t=' + Date.now()).then(r => r.json()).then(l => l.forEach(x => DISPO.add(x))).catch(() => {});
+  const lecteur = new Audio();
+  lecteur.preload = 'auto';
+  let file = [];
+  const suivant = () => {
+    const id = file.shift();
+    if (!id) return;
+    lecteur.muted = false;
+    lecteur.src = `audio/voix/${id}.mp3`;
+    lecteur.play().catch(() => suivant());
+  };
+  lecteur.addEventListener('ended', suivant);
+  lecteur.addEventListener('error', suivant);
+  const jouer = ids => { const libre = !file.length && (lecteur.paused || lecteur.ended); file.push(...ids); if (libre) suivant(); };
 
   // Une voix française, masculine de préférence
   let voix = null;
@@ -24,9 +40,9 @@
   document.addEventListener('pointerdown', () => {
     if (eveille) return;
     eveille = true;
-    const u = new SpeechSynthesisUtterance(' ');
-    u.volume = 0;
-    synth.speak(u);
+    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch {}
+    // Débloque aussi le lecteur audio (iOS)
+    if (!file.length && lecteur.paused) { lecteur.muted = true; lecteur.src = 'audio/voix/intro-0.mp3'; lecteur.play().then(() => { lecteur.pause(); lecteur.muted = false; }).catch(() => { lecteur.muted = false; }); }
   }, { capture: true, passive: true });
 
   // Crépitement de vieux téléviseur pendant que le présentateur parle
@@ -44,9 +60,12 @@
   const finCrepite = () => { enCours = Math.max(0, enCours - 1); if (!enCours) { clearInterval(crepite); crepite = null; } };
 
   const minuteurs = new Set();
-  V.dire = (texte, delai = 0) => {
+  // ids : une ou plusieurs phrases enregistrées ; sinon la voix du téléphone lit le texte
+  V.dire = (texte, delai = 0, ids) => {
     const t = setTimeout(() => {
       minuteurs.delete(t);
+      const l = ids ? [].concat(ids) : [];
+      if (l.length && l.every(x => DISPO.has(x))) return jouer(l);
       const u = new SpeechSynthesisUtterance(texte);
       u.lang = 'fr-FR';
       if (voix) u.voice = voix;
@@ -61,6 +80,7 @@
     for (const t of minuteurs) clearTimeout(t);
     minuteurs.clear();
     synth.cancel();
+    file = []; lecteur.pause();
     enCours = 0; clearInterval(crepite); crepite = null;
   };
 })();
