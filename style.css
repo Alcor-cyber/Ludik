@@ -553,7 +553,11 @@ body[data-q=q-mini-annonce] .barre{visibility:hidden}
 .illu-regle svg{width:100%;height:auto;display:block}
 .neuf .illu-regle{animation:surgit .6s cubic-bezier(.2,1.5,.4,1) both}
 .ok-mini{height:64px;font-size:20px}
-body.plateau .pions span.pion{display:inline-grid;place-items:center}
+body.plateau .pions span.pion{display:inline-grid;place-items:center;grid-auto-flow:column;gap:6px}
+body.plateau .prets .pion{transition:background .25s,border-color .25s,transform .25s}
+body.plateau .prets .pion.pret{background:#1fbf5f;border-color:#fff;color:#fff;transform:scale(1.06);box-shadow:0 0 18px rgba(31,191,95,.7)}
+.prets .pion.pret::before{content:"✓";font-weight:900}
+.prets.petits .pion{min-height:36px;padding:0 12px;font-size:14px}
 .mini-titre{font-size:clamp(26px,8vw,38px)!important}
 
 @media (prefers-reduced-motion:reduce){

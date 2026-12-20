@@ -726,7 +726,7 @@
           <p class="nom-manche tv-titre">${MINIS[e.jeu].nom}</p>
           <p class="regle">${MINIS[e.jeu].regle(e)}</p>
           ${joue ? (r[moi]?.ok ? '<p class="badge-joker">Prêt ! On attend les autres…</p>' : '<button class="gros large ok-mini" data-a="qok" type="button">OK, c\'est parti</button>') : ''}
-          <div class="pions">${joueurs.map(id => `<span class="pion ${r[id]?.ok ? 'choisi' : ''}">${nom(id)}</span>`).join('')}</div>
+          <div class="pions prets">${joueurs.map(id => `<span class="pion ${r[id]?.ok ? 'pret' : ''}">${nom(id)}</span>`).join('')}</div>
           ${attente(`${prets.length}/${joueurs.length} prêts`)}`;
       }
 
@@ -789,6 +789,7 @@
           <p class="nom-manche tv-titre">Jokers</p>
           ${compteur}
           ${corps}
+          <div class="pions prets petits">${joueurs.map(id => `<span class="pion ${r[id] ? 'pret' : ''}">${nom(id)}</span>`).join('')}</div>
           ${attente(`${prets}/${joueurs.length} prêts`)}`;
       }
 
