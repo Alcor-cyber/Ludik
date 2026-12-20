@@ -173,7 +173,7 @@
 
   /* --- Mise à jour automatique ---
      À chaque modification publiée : augmenter VERSION ici ET dans version.json. */
-  const VERSION = 14;
+  const VERSION = 15;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   async function verifierMaj() {
     try {
