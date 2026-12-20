@@ -176,6 +176,15 @@
     d.querySelector('[data-r=rester]').focus();
   }
 
+  /* Pas de zoom au double appui ni au pincement (Safari ignore parfois la balise viewport) */
+  let dernierAppui = 0;
+  document.addEventListener('touchend', e => {
+    const t = Date.now();
+    if (t - dernierAppui < 320 && !e.target.closest('input, textarea, select')) e.preventDefault();
+    dernierAppui = t;
+  }, { passive: false });
+  ['gesturestart', 'gesturechange'].forEach(g => document.addEventListener(g, e => e.preventDefault(), { passive: false }));
+
   /* --- Local / en ligne --- */
   function mode(m) {
     $('#vue-mode').hidden = m !== 'mode';
@@ -210,7 +219,7 @@
 
   /* --- Mise à jour automatique ---
      À chaque modification publiée : augmenter VERSION ici ET dans version.json. */
-  const VERSION = 33;
+  const VERSION = 34;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   async function verifierMaj() {
     try {
