@@ -214,6 +214,7 @@ section{margin-bottom:28px}
 .classement li:nth-child(1){background:linear-gradient(135deg,#fff3b0,#ffd23f 45%,#d9a400)!important;color:#3a2a00!important;border-color:#fff!important}
 .classement li:nth-child(2){background:linear-gradient(135deg,#ffffff,#d5dbe3 45%,#9aa5b4)!important;color:#1d2533!important;border-color:#fff!important}
 .classement li:nth-child(3){background:linear-gradient(135deg,#ffd9b3,#d08a4c 45%,#9a5a26)!important;color:#2e1606!important;border-color:#fff!important}
+.classement li:first-child::after{content:"";position:absolute;left:-10px;top:-16px;width:30px;height:23px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M4 26 L2 8 L12 16 L20 3 L28 16 L38 8 L36 26 Z' fill='%23ffd23f' stroke='%23040b38' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='20' cy='3.5' r='2.5' fill='%23ff4d6d' stroke='%23040b38' stroke-width='1.5'/%3E%3Ccircle cx='2.5' cy='8' r='2' fill='%232d6bff'/%3E%3Ccircle cx='37.5' cy='8' r='2' fill='%232d6bff'/%3E%3C/svg%3E") no-repeat center/contain;transform:rotate(-24deg);filter:drop-shadow(0 2px 0 rgba(4,11,56,.6));pointer-events:none}
 .classement li:nth-child(-n+3)::before{background:rgba(255,255,255,.7)!important;color:inherit!important}
 .classement li:nth-child(-n+3) b{color:inherit}
 .classement li.moi:nth-child(-n+3){box-shadow:0 0 0 3px #2d6bff}
@@ -389,7 +390,7 @@ body.plateau .gain.ok{color:#ffd23f;text-shadow:0 0 22px rgba(255,210,63,.7)}
 body.plateau .neuf .gain.ok{animation:surgit .5s cubic-bezier(.2,1.5,.4,1) both}
 body.plateau .gain.ko{color:#ff4d6d}
 body.plateau .classement li{background:rgba(18,42,156,.85);border-color:#ffd23f}
-body.plateau .classement li.moi{background:#ffd23f;color:#0a1a6e}
+body.plateau .classement li.moi{background:#1f45dc;color:#fff;border:3px solid #fff}
 body.plateau .regle,body.plateau .jokers-aide li,body.plateau .choix-cible{background:rgba(18,42,156,.85)}
 body.plateau .pion{background:#122a9c;color:#fff}
 body.plateau .gros.clair{background:transparent;color:#fff;border-color:#fff}
