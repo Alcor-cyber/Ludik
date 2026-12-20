@@ -752,6 +752,8 @@
       const joueurs = e.joueurs.filter(present);
       const cl = C().classement(e.joueurs);
       const niveau = ['', 'Facile', 'Moyenne', 'Difficile'][e.d] || '';
+      // Pastille de difficulté : couleur + jauge de 3 crans
+      const diff = e.d ? `<span class="diff niv${e.d}"><i></i><i></i><i></i>${niveau}</span>` : '';
       const compteur = `<div class="compte-rebours"><b id="qsec"></b><div class="jauge"><i id="jauge"></i></div></div>`;
 
       if (e.phase === 'q-manche') {
@@ -886,7 +888,7 @@
             <p class="annonce-titre">${titre}</p>
             <p class="annonce-num"><span>${e.i + 1}</span><small>/${e.par}</small></p>
             <p class="annonce-theme"><small>Thème</small>${K.esc(e.c)}</p>
-            <p class="etiquette discret">${niveau}</p>
+            ${diff}
           </div>
           ${compteur}`;
       }
@@ -934,7 +936,7 @@
         return `
           <p class="etiquette">Manche ${e.manche} · ${m.nom} · ${e.i + 1}/${e.par}</p>
           <div class="pupitre"><p class="question">${K.esc(e.q)}</p></div>
-          <p class="etiquette discret">${K.esc(e.c)} · ${niveau}</p>
+          <p class="etiquette discret theme-diff">${K.esc(e.c)} ${diff}</p>
           <div class="jauge"><i id="jauge"></i></div>
           ${bloq && !mien ? `<p class="alerte">Bloqué par ${nom(bloq.pid)} !</p>` : ''}
           <div class="reponses">${e.choix.map((t, k) => `<button type="button" class="rep r${k} ${mien?.k === k ? 'choisi' : ''} ${cache.includes(k) ? 'elimine' : ''}" data-a="qrep" data-k="${k}" ${fige || cache.includes(k) ? 'disabled' : ''}><b>${'ABCD'[k]}</b><span>${K.esc(t)}</span></button>`).join('')}</div>

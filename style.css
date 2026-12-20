@@ -530,6 +530,16 @@ body[data-q=q-alarme] .barre{visibility:hidden}
 .temps-orange{background:#ff8a1f}
 .temps-rouge{background:#c4122f}
 
+.diff{display:inline-flex;align-items:center;gap:4px;padding:7px 14px 7px 12px;border-radius:999px;font:400 18px/1 "Bowlby One",Impact,sans-serif;letter-spacing:.02em;text-transform:none;
+  color:#fff;border:3px solid #fff;box-shadow:0 4px 0 #040b38;opacity:1}
+.diff i{width:7px;height:16px;border-radius:3px;background:rgba(255,255,255,.35)}
+.diff i:last-of-type{margin-right:6px}
+.diff.niv1{background:#1fbf5f}.diff.niv1 i:nth-of-type(1){background:#fff}
+.diff.niv2{background:#ff9f1c}.diff.niv2 i:nth-of-type(-n+2){background:#fff}
+.diff.niv3{background:#ff3355}.diff.niv3 i{background:#fff}
+.theme-diff{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;opacity:1}
+.theme-diff .diff{font-size:14px;padding:5px 10px 5px 9px;border-width:2px}
+.theme-diff .diff i{width:5px;height:12px}
 .entracte-suite{margin:0;font-weight:800;color:#ffd23f}
 /* Générique d'ouverture du quiz */
 body[data-q=q-intro] .barre{visibility:hidden}
