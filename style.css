@@ -543,8 +543,9 @@ body[data-q=q-alarme] .barre{visibility:hidden}
 .entracte-suite{margin:0;font-weight:800;color:#ffd23f}
 /* Générique d'ouverture du quiz */
 body[data-q=q-intro] .barre{visibility:hidden}
-.iv{position:relative;width:100%;min-height:78vh}
-.iv-plan{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;opacity:0;visibility:hidden;
+.iv{position:fixed;inset:0;z-index:3}
+.iv .eclats,.mini-annonce .eclats{top:50%}
+.iv-plan{position:absolute;inset:0;padding:24px 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;opacity:0;visibility:hidden;
   animation:ivplan var(--d) linear both}
 @keyframes ivplan{0%{opacity:0;visibility:visible;transform:scale(.96)}6%{opacity:1;transform:none}92%{opacity:1;transform:none}100%{opacity:0;visibility:hidden;transform:scale(1.04)}}
 .iv-plan>*,.iv-plan [style*=animation-delay]{animation:ivsurgit .6s cubic-bezier(.2,1.5,.4,1) both}
@@ -575,7 +576,7 @@ body[data-q=q-intro] .barre{visibility:hidden}
 .iv-passer{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;color:#fff;opacity:.75}
 /* Annonce « Mini-jeu ! » */
 body[data-q=q-mini-annonce] .barre{visibility:hidden}
-.mini-annonce{position:relative;width:100%;min-height:74vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden}
+.mini-annonce{position:fixed;inset:0;z-index:3;padding:24px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden}
 .eclats{position:fixed;left:50%;top:45%;width:220vmax;height:220vmax;margin:-110vmax 0 0 -110vmax;z-index:-1;pointer-events:none;
   background:repeating-conic-gradient(rgba(255,210,63,.22) 0 10deg,rgba(45,107,255,0) 10deg 20deg);animation:eclats 9s linear infinite}
 @keyframes eclats{to{transform:rotate(360deg)}}
