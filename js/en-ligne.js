@@ -289,10 +289,16 @@
     return [...liste].sort((a, b) => (sc[b] || 0) - (sc[a] || 0)).map(id => ({ id, nom: nomBrut(id), pts: sc[id] || 0 }));
   }
   // deltas : { id: points gagnés ou perdus } → score en vert ou rouge, avec un « +N / −N » qui gigote à côté
-  const classementHtml = (cl, max = 99, deltas = {}) => `<ol class="classement">${cl.slice(0, max).map(c => {
+  // Les lignes partent de leur ancienne place (score d'avant) et glissent vers la nouvelle : on voit qui double qui
+  const classementHtml = (cl, max = 99, deltas = {}) => {
+    const avant = [...cl].sort((a, b) => (b.pts - (deltas[b.id] || 0)) - (a.pts - (deltas[a.id] || 0)));
+    return `<ol class="classement">${cl.slice(0, max).map((c, i) => {
     const d = deltas[c.id] || 0, sens = d > 0 ? 'monte' : d < 0 ? 'baisse' : '';
-    return `<li class="${c.id === moi ? 'moi' : ''} ${sens}"><span>${K.esc(c.nom)}</span>${d ? `<em class="delta">${d > 0 ? '+' : '−'}${Math.abs(d)}</em>` : ''}<b>${c.pts}</b></li>`;
+    const dep = Math.min(max, avant.findIndex(x => x.id === c.id)) - i;
+    const style = dep ? ` style="--dep:${dep}"` : '';
+    return `<li class="${c.id === moi ? 'moi' : ''} ${sens} ${dep > 0 ? 'double' : dep < 0 ? 'double-par' : ''}"${style}><span>${K.esc(c.nom)}</span>${d ? `<em class="delta">${d > 0 ? '+' : '−'}${Math.abs(d)}</em>` : ''}<b>${c.pts}</b></li>`;
   }).join('')}</ol>`;
+  };
 
   function parole(vivants, roles, manche) {
     let o = K.melanger(vivants);

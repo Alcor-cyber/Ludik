@@ -209,6 +209,13 @@ section{margin-bottom:28px}
 .neuf .classement li.baisse b{animation:score-baisse .6s ease-in-out .3s both}
 @keyframes score-monte{0%{transform:scale(1)}40%{transform:scale(1.35) translateY(-3px)}100%{transform:none}}
 @keyframes score-baisse{0%,100%{transform:none}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.classement li{position:relative}
+.neuf .classement li.double,.neuf .classement li.double-par{animation:glisse-rang .9s cubic-bezier(.5,0,.2,1.2) .9s both}
+.classement li.double{z-index:2}
+body.plateau .classement li.double:not(.moi){background:#142fa8}
+.neuf .classement li.double{animation-name:glisse-rang,depasse;animation-duration:.9s,.9s;animation-delay:.9s,.9s}
+@keyframes glisse-rang{from{transform:translateY(calc(var(--dep) * (100% + 6px)))}to{transform:none}}
+@keyframes depasse{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 3px #1fbf5f,0 10px 24px rgba(0,0,0,.45);scale:1.05}}
 .delta{font:400 14px/1 "Bowlby One",Impact,sans-serif;font-style:normal;padding:4px 8px;border-radius:999px;color:#fff;animation:gigote 1.1s ease-in-out infinite}
 .monte .delta{background:#1fbf5f}
 .baisse .delta{background:#ff3355}
