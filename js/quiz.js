@@ -13,7 +13,8 @@
   const RANG = [1000, 800, 650, 550, 450, 400, 350];
   const ptsRang = r => RANG[r] ?? 300;
   const MALUS = 300;
-  const reg = { par: 10, parties: 1, temps: 2, cat: 0 };
+  const reg = { par: 10, parties: 1, temps: 2, cat: 0, niv: 0 };
+  const NIVEAUX = ['Progressive', 'Mélangée', 'Facile', 'Moyenne', 'Difficile'];
 
   const MANCHES = [
     { nom: 'Classique', regle: 'Les bonnes réponses rapportent selon leur rang : 1 000 points pour la plus rapide, puis 800, 650… Aucune pénalité.', malus: 0 },
@@ -54,7 +55,7 @@
     const debut = C().maintenant() + 1500; // le temps que la question arrive partout
     return {
       phase: 'q-question', g, i: g % p.par, par: p.par, partie: Math.floor(g / (3 * p.par)) + 1, manche: Math.floor(g / p.par) % 3 + 1,
-      parties: p.parties, q: q.q, c: q.c, choix: q.choix, debut, fin: debut + p.temps * 1000, joueurs: p.joueurs,
+      parties: p.parties, q: q.q, c: q.c, d: q.d || 2, choix: q.choix, debut, fin: debut + p.temps * 1000, joueurs: p.joueurs,
     };
   }
 
@@ -122,22 +123,31 @@
         + ligne('par', 'Questions par manche', reg.par)
         + ligne('temps', 'Temps par question', TEMPS[reg.temps] + ' s')
         + `<div class="reglage"><span>Thème</span><button type="button" class="bascule" data-a="qcat">${K.esc(cats[reg.cat % cats.length])}</button></div>`
+        + `<div class="reglage"><span>Difficulté</span><button type="button" class="bascule" data-a="qniv">${NIVEAUX[reg.niv]}</button></div>`
         + `<p class="aide">3 manches par partie, soit ${total} questions, environ ${minutes} minutes${reg.parties > 1 ? ', pause comprise entre les parties' : ''}.</p>`;
     },
 
     lancer(liste) {
       const cats = CATS();
       const cat = cats[reg.cat % cats.length];
-      const pool = K.melanger(Ludik.QUIZ.filter(q => cat === 'Toutes' || q.c === cat));
+      const niv = NIVEAUX[reg.niv];
+      const d = { Facile: 1, Moyenne: 2, Difficile: 3 }[niv];
+      const pool = K.melanger(Ludik.QUIZ.filter(q => (cat === 'Toutes' || q.c === cat) && (!d || q.d === d)));
       let par = reg.par;
       if (pool.length < par * 3 * reg.parties) {
         par = Math.floor(pool.length / (3 * reg.parties));
         if (par < 1) return Ludik.toast('Pas assez de questions dans ce thème.');
         Ludik.toast(`${par} questions par manche : le thème n'en a pas davantage.`);
       }
-      const qs = pool.slice(0, par * 3 * reg.parties).map(q => {
+      let choisies = pool.slice(0, par * 3 * reg.parties);
+      if (niv === 'Progressive') {
+        // Dans chaque partie : les plus faciles en manche 1, les plus dures en manche 3
+        const parPartie = par * 3;
+        choisies = Array.from({ length: reg.parties }, (_, i) => choisies.slice(i * parPartie, (i + 1) * parPartie).sort((a, b) => a.d - b.d)).flat();
+      }
+      const qs = choisies.map(q => {
         const ordre = K.melanger([0, 1, 2, 3]);
-        return { q: q.q, c: q.c, choix: ordre.map(i => q.r[i]), bonne: ordre.indexOf(0) };
+        return { q: q.q, c: q.c, d: q.d, choix: ordre.map(i => q.r[i]), bonne: ordre.indexOf(0) };
       });
       const prive = { qs, temps: TEMPS[reg.temps], joueurs: liste, par, parties: reg.parties };
       C().maj(etatManche(prive, 1, 1), { scores: null, jokers: null, prive });
@@ -201,7 +211,7 @@
         return `
           <p class="etiquette">Manche ${e.manche} · ${m.nom} · ${e.i + 1}/${e.par}</p>
           <p class="question">${K.esc(e.q)}</p>
-          <p class="etiquette discret">${K.esc(e.c)}</p>
+          <p class="etiquette discret">${K.esc(e.c)} · ${['', 'Facile', 'Moyenne', 'Difficile'][e.d] || ''}</p>
           <div class="jauge"><i id="jauge"></i></div>
           ${bloq && !mien ? `<p class="alerte">Bloqué par ${nom(bloq.pid)} !</p>` : ''}
           <div class="reponses">${e.choix.map((t, k) => `<button type="button" class="rep r${k} ${mien?.k === k ? 'choisi' : ''} ${cache.includes(k) ? 'elimine' : ''}" data-a="qrep" data-k="${k}" ${fige || cache.includes(k) ? 'disabled' : ''}><b>${'ABCD'[k]}</b><span>${K.esc(t)}</span></button>`).join('')}</div>
@@ -264,6 +274,7 @@
         if (k === 'temps') reg.temps = Math.min(TEMPS.length - 1, Math.max(0, reg.temps + d));
         C().rafraichir();
       },
+      qniv: () => { reg.niv = (reg.niv + 1) % NIVEAUX.length; C().rafraichir(); },
       qcat: () => { reg.cat = (reg.cat + 1) % CATS().length; C().rafraichir(); },
       qgo: () => {
         const e = S().etat, p = S().prive;
