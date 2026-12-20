@@ -27,7 +27,7 @@
     { id: 'moitie', nom: '50/50', aide: 'Retire deux mauvaises réponses de votre écran.' },
     { id: 'block', nom: 'Block', aide: 'Empêche un adversaire de répondre à la question.' },
     { id: 'vol', nom: 'Vol', aide: 'Vous empochez les points gagnés par un adversaire sur la question.' },
-    { id: 'x2', nom: '×2', aide: 'Double les points de votre bonne réponse.' },
+    { id: 'x2', nom: '×2', aide: 'Double vos points… et votre malus si vous vous trompez.' },
   ];
 
   const ANNONCE = 5000, JOKER = 15000, REVELATION = 7000, CORRECTION = 8000, ALARME = 3500;
@@ -542,7 +542,11 @@
       choisis[id] = r.k;
       compte[r.k]++;
       if (r.k === bonne) justes.push({ id, t: r.t });
-      else if (m.malus) { gains[id] = -m.malus; notes[id].push(`Malus −${m.malus}`); }
+      else if (m.malus) {
+        // Le ×2 est une arme à double tranchant : il double aussi le malus
+        const x2 = act.find(j => j.pid === id && j.type === 'x2'), mal = m.malus * (x2 ? 2 : 1);
+        gains[id] = -mal; notes[id].push(`Malus −${mal}${x2 ? ' (×2)' : ''}`);
+      }
     }
 
     justes.sort((a, b) => a.t - b.t);
