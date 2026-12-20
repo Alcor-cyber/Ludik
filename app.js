@@ -129,17 +129,38 @@
 
   $('#retour').addEventListener('click', fermer);
 
+  /* --- Local / en ligne --- */
+  function mode(m) {
+    $('#m-local').setAttribute('aria-pressed', m === 'local');
+    $('#m-ligne').setAttribute('aria-pressed', m === 'ligne');
+    $('#vue-local').hidden = m !== 'local';
+    $('#vue-ligne').hidden = m !== 'ligne';
+    try { localStorage.setItem('ludik.mode', m); } catch {}
+    if (m === 'ligne') window.Ludik.enLigne?.();
+  }
+  $('#m-local').addEventListener('click', () => mode('local'));
+  $('#m-ligne').addEventListener('click', () => mode('ligne'));
+
   /* --- API publique pour les jeux --- */
   window.Ludik = {
     ajouterJeu(jeu) { jeux.push(jeu); dessinerJeux(); },
     toast,
     fermer,
+    mode,
+    ouvrirScene(titre, quandOnQuitte) {
+      if (typeof nettoyage === 'function') nettoyage();
+      $('#partie-titre').textContent = titre;
+      $('#scene').innerHTML = '';
+      $('#partie').hidden = false;
+      nettoyage = quandOnQuitte;
+      return $('#scene');
+    },
     get joueurs() { return [...joueurs]; },
   };
 
   /* --- Mise à jour automatique ---
      À chaque modification publiée : augmenter VERSION ici ET dans version.json. */
-  const VERSION = 9;
+  const VERSION = 10;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   async function verifierMaj() {
     try {
@@ -162,6 +183,10 @@
     dessinerJoueurs();
     dessinerJeux();
     if (!data?.vu) ouverture(); else $('#intro').hidden = true;
+    let m = 'local';
+    try { m = localStorage.getItem('ludik.mode') || 'local'; } catch {}
+    if (/^#[A-Z]{4}$/.test(location.hash)) m = 'ligne';
+    setTimeout(() => mode(m)); // laisse les scripts des jeux se charger
   }
 
   window.claude?.hot?.snapshot?.(() => ({ joueurs, vu: true }));

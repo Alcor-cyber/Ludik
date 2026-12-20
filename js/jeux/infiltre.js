@@ -18,6 +18,7 @@
     ['Tomate', 'Poivron'], ['Ketchup', 'Mayonnaise'], ['Pyjama', 'Peignoir'], ['Escargot', 'Limace'], ['Grenouille', 'Crapaud'],
     ['Pingouin', 'Manchot'], ['Fusée', 'Satellite'], ['Raclette', 'Fondue'], ['Apéro', 'Brunch'], ['Tente', 'Cabane'],
   ];
+  Ludik.PAIRES = PAIRES;
   const LIBELLE = { civ: 'Civil', inf: 'Infiltré', amn: 'Amnésique' };
 
   Ludik.ajouterJeu({

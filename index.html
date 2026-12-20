@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -39,6 +39,12 @@
     <div class="logo" aria-label="Ludik"><b>L</b><b>U</b><b>D</b><b>I</b><b>K</b></div>
   </header>
 
+  <div class="modes" role="group" aria-label="Mode de jeu">
+    <button type="button" id="m-local" aria-pressed="true">En local</button>
+    <button type="button" id="m-ligne" aria-pressed="false">En ligne</button>
+  </div>
+
+  <div id="vue-local">
   <section class="tablee">
     <div class="titre-ligne">
       <h2>La tablée</h2>
@@ -53,6 +59,28 @@
     </div>
     <div id="jeux" class="jeux"></div>
   </section>
+  </div>
+
+  <div id="vue-ligne" hidden>
+    <section class="tablee salle">
+      <div class="titre-ligne"><h2>En ligne</h2></div>
+      <p class="aide">Chacun joue sur son téléphone. Créez une salle, puis partagez le code.</p>
+      <div id="ligne-pret">
+        <label for="pseudo" class="etiq">Votre prénom</label>
+        <input id="pseudo" maxlength="18" autocomplete="off" autocapitalize="words" placeholder="Prénom">
+        <button class="gros large" id="creer" type="button">Créer une salle</button>
+        <p class="ou">ou</p>
+        <div class="rejoindre">
+          <label for="code" class="cache">Code de la salle</label>
+          <input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE">
+          <button class="gros" id="rejoindre" type="button">Rejoindre</button>
+        </div>
+        <button class="gros clair large" id="reprendre" type="button" hidden></button>
+      </div>
+      <p id="ligne-config" class="aide" hidden>Le mode en ligne attend sa configuration Firebase.</p>
+    </section>
+    <p class="note">En ligne : Infiltré, Imposteur dessin et Imposteur chrono.</p>
+  </div>
 
   <footer class="pied">Ludik · à consommer entre amis</footer>
 </main>
@@ -68,15 +96,17 @@
 
 <div id="toast" class="toast" role="status"></div>
 
-<script src="app.js?v=9"></script>
-<script src="js/kit.js?v=9"></script>
-<script src="js/jeux/mots.js?v=9"></script>
-<script src="js/jeux/infiltre.js?v=9"></script>
-<script src="js/jeux/imposteur-dessin.js?v=9"></script>
-<script src="js/jeux/imposteur-chrono.js?v=9"></script>
-<script src="js/jeux/patate-chaude.js?v=9"></script>
-<script src="js/jeux/qui-de-nous.js?v=9"></script>
-<script src="js/jeux/action-verite.js?v=9"></script>
+<script src="firebase-config.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script src="js/kit.js?v=10"></script>
+<script src="js/jeux/mots.js?v=10"></script>
+<script src="js/jeux/infiltre.js?v=10"></script>
+<script src="js/jeux/imposteur-dessin.js?v=10"></script>
+<script src="js/jeux/imposteur-chrono.js?v=10"></script>
+<script src="js/jeux/patate-chaude.js?v=10"></script>
+<script src="js/jeux/qui-de-nous.js?v=10"></script>
+<script src="js/jeux/action-verite.js?v=10"></script>
+<script src="js/en-ligne.js?v=10"></script>
 <!-- Nouveau jeu : ajouter <script src="js/jeux/nom-du-jeu.js?v=N"></script> ici -->
 </body>
 </html>
