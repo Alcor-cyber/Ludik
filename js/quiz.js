@@ -137,7 +137,7 @@
   // Écarts larges entre manches et entre jokers : la voix du présentateur lira chaque texte
   const PAS_MANCHE = 3800, PAS_JOKER = 3800;
   const PLANS = [5000, 900 + 3 * PAS_MANCHE + 1200, 7000, 900 + 4 * PAS_JOKER + 1200, 7500, 4000], INTRO = PLANS.reduce((a, b) => a + b, 0);
-  const ENTRACTE = 60000, ANNONCE_MINI = 4200, BELLE = 6000, LOTS = 9000, GRATTE = 30000, MINI_RES = 9000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
+  const ENTRACTE = 60000, ANNONCE_MINI = 4200, BELLE = 6000, LOTS = 9000, GRATTE = 30000, MINI_RES = 11000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
   const MINIS = {
     chrono: { nom: 'Chrono aveugle', regle: e => `Le chrono disparaît au bout de 3 secondes.<br>Arrêtez-le pile à :<span class="objectif">${e.cible} s</span>` },
     memo: { nom: 'Mémo', regle: () => 'Regardez la suite de couleurs, puis reproduisez-la. Elle s\'allonge à chaque tour : une erreur et c\'est fini.' },
@@ -453,6 +453,10 @@
     fini();
   }
 
+  // Suspense : le classement se dévoile du dernier au premier
+  const revele = n => +(0.4 + n * 0.9 + 0.6).toFixed(1);
+  const rang = (i, n) => `style="--r:${n - 1 - i}${i === 0 && n > 1 ? ';--top:.8s' : ''}"`;
+  const roulement = n => { for (let k = 0; k < n; k++) { const top = k === n - 1; setTimeout(() => top ? fanfare([[523, 0], [659, 120], [784, 240], [1047, 380, .4]]) : K.son(330 + k * 40, 0.12, 'triangle', 0.2), (400 + k * 900 + (top && n > 1 ? 800 : 0))); } };
   const deltasVols = e => {
     const d = {};
     for (const v of e.vols || []) if (v.pts) { d[v.pid] = (d[v.pid] || 0) + v.pts; d[v.cible] = (d[v.cible] || 0) - v.pts; }
@@ -512,7 +516,7 @@
       if (info && joue) {
         const r = S().reponses || {};
         const n = e.joueurs.filter(id => r[id]).length;
-        info.textContent = mj.fini ? `${mj.txt || 'Envoyé'} · ${n}/${e.joueurs.length} ont terminé` : '';
+        info.textContent = mj.fini ? (e.jeu === 'cible' ? `${mj.txt || 'Envoyé'} · Verdict au classement…` : `${mj.txt || 'Envoyé'} · ${n}/${e.joueurs.length} ont terminé`) : '';
       }
       if (!avant && joue) dessiner(e, t, p => { if (p !== dernierPad) { dernierPad = p; if (p >= 0) K.son([392, 523, 659, 784][p], 0.18, 'triangle', 0.15); } });
       if (t > e.fin && joue && !mj.fini) {
@@ -860,8 +864,8 @@
           <p class="etiquette">${MINIS[e.jeu].nom}</p>
           ${e.tour ? `<p class="etiquette">Après ${e.tour > 1 ? `${e.tour} belles` : 'une belle'}</p>` : ''}
           ${e.jeu === 'moutons' ? `<div class="bon-compte"><small>Le bon compte</small><b>${moutonsN(e)}</b><span>moutons</span></div>` : ''}
-          <p class="nom-manche tv-titre">${noms.length ? (noms.length > 1 ? 'Ex aequo !' : `Bravo ${noms[0]} !`) : 'Personne ne gagne'}</p>
-          <ol class="classement">${e.res.map(x => `<li class="${x.id === moi ? 'moi' : ''}"><span>${nom(x.id)}</span>${x.temps != null ? resChrono(x) : `<b>${K.esc(x.txt)}</b>`}</li>`).join('')}</ol>
+          <p class="nom-manche tv-titre titre-suspense" style="--fin:${revele(e.res.length)}s">${noms.length ? (noms.length > 1 ? 'Ex aequo !' : `Bravo ${noms[0]} !`) : 'Personne ne gagne'}</p>
+          <ol class="classement suspense">${e.res.map((x, i) => `<li class="${x.id === moi ? 'moi' : ''}" ${rang(i, e.res.length)}><span>${nom(x.id)}</span>${x.temps != null ? resChrono(x) : `<b>${K.esc(x.txt)}</b>`}</li>`).join('')}</ol>
           ${compteur}`;
       }
 
@@ -1015,7 +1019,7 @@
           <p class="nom-manche tv-titre">Pause</p>
           <p class="entracte-suite">Ensuite : ${e.mini ? 'un mini-jeu, puis ' : ''}la manche ${e.manche} · ${MANCHES[e.manche - 1].nom}</p>
           ${compteur}
-          ${C().classementHtml(e.cl || cl)}
+          ${C().classementHtml(e.cl || cl, 99, {}, true)}
           ${joue ? (r[moi]?.passe ? '<p class="badge-joker">On attend les autres…</p>' : '<button class="gros large" data-a="qpasse" type="button">Passer la pause</button>') : ''}
           <div class="pions prets petits">${joueurs.map(id => `<span class="pion ${r[id]?.passe ? 'pret' : ''}">${nom(id)}</span>`).join('')}</div>
           ${attente(`${passes}/${joueurs.length} veulent reprendre`)}`;
@@ -1026,7 +1030,7 @@
           <p class="victoire tv-titre">Pause</p>
           <p>Fin de la partie ${e.partie - 1}. La partie ${e.partie} repart de zéro, jokers rechargés. Le classement final additionnera les deux parties.</p>
           <p class="etiquette">Classement de la partie ${e.partie - 1}</p>
-          ${C().classementHtml(e.cl || cl)}
+          ${C().classementHtml(e.cl || cl, 99, {}, true)}
           ${hote ? `<button class="gros large" data-a="qreprise" type="button">Lancer la partie ${e.partie}</button>` : attente(`${nom(s.hote)} relancera après la pause.`)}`;
       }
       return null;
@@ -1040,6 +1044,8 @@
         if (e.phase === 'q-annonce') fanfare([[523, 0], [659, 140], [784, 280], [1047, 420, .35]]);
         if (e.phase === 'q-jokers') fanfare([[392, 0], [523, 120, .25]]);
         if (e.phase === 'q-alarme') fanfare([0, 1, 2, 3, 4, 5, 6, 7].map(k => [k % 2 ? 660 : 880, k * 380, .34]));
+        if (e.phase === 'q-mini-res' && !e.belle) roulement(e.res.length);
+        if (e.phase === 'q-entracte' || e.phase === 'q-pause') roulement((e.cl || []).length);
         if (e.phase === 'q-intro') {
           // Un jingle d'ouverture, puis une petite ponctuation à chaque nouveau plan
           let t = 0; const notes = [[392, 0], [523, 160], [659, 320], [784, 480], [1047, 700, .6]];

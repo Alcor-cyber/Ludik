@@ -210,6 +210,11 @@ section{margin-bottom:28px}
 @keyframes score-monte{0%{transform:scale(1)}40%{transform:scale(1.35) translateY(-3px)}100%{transform:none}}
 @keyframes score-baisse{0%,100%{transform:none}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 .classement li{position:relative}
+.neuf .classement.suspense li{animation:revele-rang .6s cubic-bezier(.2,1.5,.4,1) calc(.4s + var(--r) * .9s + var(--top, 0s)) both}
+.neuf .classement.suspense li:first-child{animation-name:revele-premier;animation-duration:.9s}
+@keyframes revele-rang{from{opacity:0;transform:translateX(-40px) scale(.9)}}
+@keyframes revele-premier{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.12);box-shadow:0 0 0 4px #ffd23f,0 0 30px rgba(255,210,63,.9)}100%{transform:none}}
+body.plateau .neuf .tv-titre.titre-suspense{animation:surgit .6s cubic-bezier(.2,1.5,.4,1) var(--fin) both}
 .neuf .classement li.double,.neuf .classement li.double-par{animation:glisse-rang .9s cubic-bezier(.5,0,.2,1.2) .9s both}
 .classement li.double{z-index:2}
 body.plateau .classement li.double:not(.moi){background:#142fa8}

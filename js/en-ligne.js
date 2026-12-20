@@ -290,12 +290,13 @@
   }
   // deltas : { id: points gagnés ou perdus } → score en vert ou rouge, avec un « +N / −N » qui gigote à côté
   // Les lignes partent de leur ancienne place (score d'avant) et glissent vers la nouvelle : on voit qui double qui
-  const classementHtml = (cl, max = 99, deltas = {}) => {
+  const classementHtml = (cl, max = 99, deltas = {}, suspense = false) => {
     const avant = [...cl].sort((a, b) => (b.pts - (deltas[b.id] || 0)) - (a.pts - (deltas[a.id] || 0)));
-    return `<ol class="classement">${cl.slice(0, max).map((c, i) => {
+    const n = Math.min(max, cl.length);
+    return `<ol class="classement ${suspense ? 'suspense' : ''}">${cl.slice(0, max).map((c, i) => {
     const d = deltas[c.id] || 0, sens = d > 0 ? 'monte' : d < 0 ? 'baisse' : '';
     const dep = Math.min(max, avant.findIndex(x => x.id === c.id)) - i;
-    const style = dep ? ` style="--dep:${dep}"` : '';
+    const style = suspense ? ` style="--r:${n - 1 - i}${i === 0 && n > 1 ? ';--top:.8s' : ''}"` : dep ? ` style="--dep:${dep}"` : '';
     return `<li class="${c.id === moi ? 'moi' : ''} ${sens} ${dep > 0 ? 'double' : dep < 0 ? 'double-par' : ''}"${style}><span>${K.esc(c.nom)}</span>${d ? `<em class="delta">${d > 0 ? '+' : '−'}${Math.abs(d)}</em>` : ''}<b>${c.pts}</b></li>`;
   }).join('')}</ol>`;
   };
