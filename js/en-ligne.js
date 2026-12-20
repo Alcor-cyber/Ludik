@@ -21,7 +21,7 @@
 
   let db = null, decalage = 0;
   let code = null, refSalle = null, refTraits = null;
-  let salle = null, traits = [], dernier = '', scene = null;
+  let salle = null, traits = [], dernier = '', derniereCle = '', scene = null;
   let traite = null, minuteur = null, choixVote = null, monTrait = null, envoye = null;
   const reg = { inf: 1, amn: false, duree: 3, imp: 1 };
 
@@ -332,6 +332,8 @@
     const focus = document.activeElement?.id;
     const vu = scene.querySelector('.carte-mot.vu');
     scene.innerHTML = `<div class="ecran">${html}</div>`;
+    const ecranCle = (salle.etat?.phase || '') + (salle.etat?.n ?? '');
+    if (ecranCle !== derniereCle) { derniereCle = ecranCle; scrollTo(0, 0); }
     for (const id in valeurs) { const i = scene.querySelector('#' + id); if (i) i.value = valeurs[id]; }
     if (focus) scene.querySelector('#' + focus)?.focus();
     if (vu) scene.querySelector('.carte-mot')?.classList.add('vu');

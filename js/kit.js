@@ -12,7 +12,7 @@
   /* Remplace l'écran du jeu */
   K.ecran = (scene, html) => {
     scene.innerHTML = `<div class="ecran">${html}</div>`;
-    scene.scrollTop = 0;
+    scrollTo(0, 0);
     return scene.firstElementChild;
   };
   K.clic = (racine, sel, fn) => racine.querySelector(sel).addEventListener('click', fn);

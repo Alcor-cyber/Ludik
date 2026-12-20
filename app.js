@@ -69,7 +69,7 @@
     $('#partie-titre').textContent = jeu.nom;
     const scene = $('#scene');
     scene.innerHTML = '';
-    $('#partie').hidden = false;
+    afficherPartie();
     nettoyage = jeu.lancer(scene, [...joueurs], fermer);
   }
 
@@ -79,6 +79,17 @@
     nettoyage = null;
     $('#partie').hidden = true;
     $('#scene').innerHTML = '';
+    $('#accueil').hidden = false;
+    scrollTo(0, defilement);
+  }
+
+  /* Une page à la fois : l'accueil disparaît pendant la partie */
+  let defilement = 0;
+  function afficherPartie() {
+    if ($('#partie').hidden) defilement = scrollY;
+    $('#accueil').hidden = true;
+    $('#partie').hidden = false;
+    scrollTo(0, 0);
   }
 
   /* --- Ouverture --- */
@@ -151,7 +162,7 @@
       if (typeof nettoyage === 'function') nettoyage();
       $('#partie-titre').textContent = titre;
       $('#scene').innerHTML = '';
-      $('#partie').hidden = false;
+      afficherPartie();
       nettoyage = quandOnQuitte;
       return $('#scene');
     },
@@ -160,7 +171,7 @@
 
   /* --- Mise à jour automatique ---
      À chaque modification publiée : augmenter VERSION ici ET dans version.json. */
-  const VERSION = 11;
+  const VERSION = 12;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   async function verifierMaj() {
     try {
