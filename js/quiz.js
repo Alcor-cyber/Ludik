@@ -454,9 +454,17 @@
   }
 
   // Suspense : le classement se dévoile du dernier au premier
-  const revele = n => +(0.4 + n * 0.9 + 0.6).toFixed(1);
-  const rang = (i, n) => `style="--r:${n - 1 - i}${i === 0 && n > 1 ? ';--top:.8s' : ''}"`;
-  const roulement = n => { for (let k = 0; k < n; k++) { const top = k === n - 1; setTimeout(() => top ? fanfare([[523, 0], [659, 120], [784, 240], [1047, 380, .4]]) : K.son(330 + k * 40, 0.12, 'triangle', 0.2), (400 + k * 900 + (top && n > 1 ? 800 : 0))); } };
+  const revele = n => +(0.4 + n * 0.9 + 0.6 + (n > 2 ? 0.9 : 0) + (n > 1 ? 1.4 : 0)).toFixed(1);
+  const pauseRang = (i, n) => (i <= 1 && n > 2 ? 0.9 : 0) + (i === 0 && n > 1 ? 1.4 : 0);
+  const rang = (i, n) => `style="--r:${n - 1 - i};--top:${pauseRang(i, n)}s"`;
+  const roulement = n => {
+    for (let k = 0; k < n; k++) {
+      const i = n - 1 - k, top = i === 0;
+      // Roulement de tambour avant le 2e et le 1er
+      if (pauseRang(i, n)) for (let r = 0; r < 8; r++) setTimeout(() => K.bruit(0.05, 0.12, 180, 1), (400 + k * 900 + pauseRang(i, n) * 1000) - 700 + r * 80);
+      setTimeout(() => top ? fanfare([[523, 0], [659, 120], [784, 240], [1047, 380, .4]]) : K.son(330 + k * 40, 0.12, 'triangle', 0.2), 400 + k * 900 + pauseRang(i, n) * 1000);
+    }
+  };
   const deltasVols = e => {
     const d = {};
     for (const v of e.vols || []) if (v.pts) { d[v.pid] = (d[v.pid] || 0) + v.pts; d[v.cible] = (d[v.cible] || 0) - v.pts; }
@@ -516,7 +524,7 @@
       if (info && joue) {
         const r = S().reponses || {};
         const n = e.joueurs.filter(id => r[id]).length;
-        info.textContent = mj.fini ? (e.jeu === 'moutons' ? '' : e.jeu === 'cible' ? `${mj.txt || 'Envoyé'} · Verdict au classement…` : `${mj.txt || 'Envoyé'} · ${n}/${e.joueurs.length} ont terminé`) : '';
+        info.textContent = mj.fini ? (e.jeu === 'moutons' ? '' : e.jeu === 'cible' ? '' : `${mj.txt || 'Envoyé'} · ${n}/${e.joueurs.length} ont terminé`) : '';
       }
       if (!avant && joue) dessiner(e, t, p => { if (p !== dernierPad) { dernierPad = p; if (p >= 0) K.son([392, 523, 659, 784][p], 0.18, 'triangle', 0.15); } });
       if (t > e.fin && joue && !mj.fini) {
@@ -566,10 +574,10 @@
     }
     if (e.jeu === 'cible') {
       const c = document.getElementById('mini-cible');
-      if (mj.fini) { c.hidden = true; txt.textContent = mj.txt; return; }
+      if (mj.fini) { c.hidden = true; txt.textContent = 'Terminé ! Verdict au classement…'; return; }
       const [x, y] = mj.pos[mj.compte];
       c.style.left = x + '%'; c.style.top = y + '%';
-      txt.textContent = `${mj.compte}/20 · ${secondes(t - e.debut)} s`;
+      txt.textContent = `${mj.compte}/20`; // pas de chrono affiché : la surprise est au classement
     }
   }
 

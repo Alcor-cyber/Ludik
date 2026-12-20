@@ -296,7 +296,7 @@
     return `<ol class="classement ${suspense ? 'suspense' : ''}">${cl.slice(0, max).map((c, i) => {
     const d = deltas[c.id] || 0, sens = d > 0 ? 'monte' : d < 0 ? 'baisse' : '';
     const dep = Math.min(max, avant.findIndex(x => x.id === c.id)) - i;
-    const style = suspense ? ` style="--r:${n - 1 - i}${i === 0 && n > 1 ? ';--top:.8s' : ''}"` : dep ? ` style="--dep:${dep}"` : '';
+    const style = suspense ? ` style="--r:${n - 1 - i};--top:${(i <= 1 && n > 2 ? 0.9 : 0) + (i === 0 && n > 1 ? 1.4 : 0)}s"` : dep ? ` style="--dep:${dep}"` : '';
     return `<li class="${c.id === moi ? 'moi' : ''} ${sens} ${dep > 0 ? 'double' : dep < 0 ? 'double-par' : ''}"${style}><span>${K.esc(c.nom)}</span>${d ? `<em class="delta">${d > 0 ? '+' : '−'}${Math.abs(d)}</em>` : ''}<b>${c.pts}</b></li>`;
   }).join('')}</ol>`;
   };

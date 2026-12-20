@@ -210,6 +210,14 @@ section{margin-bottom:28px}
 @keyframes score-monte{0%{transform:scale(1)}40%{transform:scale(1.35) translateY(-3px)}100%{transform:none}}
 @keyframes score-baisse{0%,100%{transform:none}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 .classement li{position:relative}
+/* Podium : or, argent, bronze */
+.classement li:nth-child(1){background:linear-gradient(135deg,#fff3b0,#ffd23f 45%,#d9a400)!important;color:#3a2a00!important;border-color:#fff!important}
+.classement li:nth-child(2){background:linear-gradient(135deg,#ffffff,#d5dbe3 45%,#9aa5b4)!important;color:#1d2533!important;border-color:#fff!important}
+.classement li:nth-child(3){background:linear-gradient(135deg,#ffd9b3,#d08a4c 45%,#9a5a26)!important;color:#2e1606!important;border-color:#fff!important}
+.classement li:nth-child(-n+3)::before{background:rgba(255,255,255,.7)!important;color:inherit!important}
+.classement li:nth-child(-n+3) b{color:inherit}
+.classement li.moi:nth-child(-n+3){box-shadow:0 0 0 3px #2d6bff}
+.neuf .classement.suspense li:nth-child(2){animation-name:revele-premier;animation-duration:.8s}
 .neuf .classement.suspense li{animation:revele-rang .6s cubic-bezier(.2,1.5,.4,1) calc(.4s + var(--r) * .9s + var(--top, 0s)) both}
 .neuf .classement.suspense li:first-child{animation-name:revele-premier;animation-duration:.9s}
 @keyframes revele-rang{from{opacity:0;transform:translateX(-40px) scale(.9)}}
