@@ -344,6 +344,8 @@ body.plateau .rep.choisi{background:#ffd23f;color:#0a1a6e;outline-color:#fff}
 body.plateau .rep.choisi b{background:#0a1a6e;color:#ffd23f}
 body.plateau .rep.bonne{background:#ffd23f;color:#0a1a6e}
 body.plateau .rep.bonne b{background:#0a1a6e;color:#ffd23f}
+body.plateau .rep.fausse.choisi{background:linear-gradient(160deg,#1f44d8,#0d2290);color:#fff;outline-color:#ff4d6d;opacity:.6}
+body.plateau .rep.fausse.choisi b{background:#ffd23f;color:#0a1a6e}
 body[data-q=q-question] .neuf .rep{animation:surgit .4s cubic-bezier(.2,1.5,.4,1) both}
 body[data-q=q-question] .neuf .rep.r1{animation-delay:.06s}body[data-q=q-question] .neuf .rep.r2{animation-delay:.12s}body[data-q=q-question] .neuf .rep.r3{animation-delay:.18s}
 body.plateau .rep.bonne{animation:gagnant 1s ease-in-out infinite;opacity:1}
