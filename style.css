@@ -280,8 +280,8 @@ body.plateau .projos{display:block;position:fixed;inset:0;z-index:0;pointer-even
   background:radial-gradient(closest-side,rgba(255,215,80,.45),rgba(255,215,80,0));animation:respire 3s ease-in-out infinite}
 @keyframes respire{50%{opacity:.55}}
 /* Annonce et révélation : les projecteurs s'agitent */
-body[data-q=q-annonce] .projos i,body[data-q=q-vol] .projos i{animation-duration:1.4s}
-body[data-q=q-vol] .projos .p1,body[data-q=q-vol] .projos .p2{background:linear-gradient(to top,rgba(255,77,109,.6),rgba(255,77,109,0) 85%)}
+body[data-q=q-annonce] .projos i,body[data-q=q-vol] .projos i,body[data-q=q-alarme] .projos i{animation-duration:.7s}
+body[data-q=q-alarme] .projos i,body[data-q=q-vol] .projos .p1,body[data-q=q-vol] .projos .p2{background:linear-gradient(to top,rgba(255,77,109,.6),rgba(255,77,109,0) 85%)}
 
 body.plateau .ecran{position:relative}
 body.plateau .tv-titre,body.plateau .annonce-titre,body.plateau .victoire{color:#ffd23f;text-shadow:0 4px 0 #040b38,0 0 26px rgba(255,210,63,.55)}
@@ -383,6 +383,28 @@ body.plateau .alerte{background:#ff4d6d}
   body[data-q=q-correction] .classement li{padding:6px 12px}
 }
 @keyframes gagnantVert{50%{box-shadow:0 5px 0 #040b38,0 0 0 6px rgba(31,191,95,.5),0 0 34px rgba(31,191,95,.8)}}
+
+/* Alerte générale : le voleur */
+body[data-q=q-alarme] .barre{visibility:hidden}
+.alarme{position:relative;width:100%;min-height:72vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.gyros{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.gyros i{position:absolute;top:-30vmax;width:60vmax;height:60vmax;border-radius:50%;filter:blur(30px);opacity:.75;animation:gyro .76s steps(1) infinite}
+.gyros i:first-child{left:-30vmax;background:#ff1f4b}
+.gyros i:last-child{right:-30vmax;background:#2d6bff;animation-delay:-.38s}
+@keyframes gyro{50%{opacity:0}}
+.gyros::before{content:"";position:absolute;inset:0;background:#ff1f4b;opacity:.22;animation:gyro .76s steps(1) infinite}
+.voleur{width:min(64vw,260px);filter:drop-shadow(0 10px 0 #040b38) drop-shadow(0 0 30px rgba(255,31,75,.6))}
+.neuf .voleur{animation:debarque .7s cubic-bezier(.2,1.5,.4,1) both,louche 1.4s .7s ease-in-out infinite}
+.voleur .pupilles{animation:regard 1.2s ease-in-out infinite}
+@keyframes debarque{from{transform:translateY(-80vh) rotate(-25deg)}}
+@keyframes louche{50%{transform:rotate(-5deg) translateX(-6px)}}
+@keyframes regard{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+.au-voleur{font:400 clamp(46px,15vw,84px)/.95 "Bowlby One",Impact,sans-serif;color:#fff;text-align:center;
+  text-shadow:0 5px 0 #ff1f4b,0 10px 0 #040b38,0 0 40px rgba(255,31,75,.9);animation:secoue .25s linear infinite}
+.neuf .au-voleur{animation:surgit .5s .35s cubic-bezier(.2,1.5,.4,1) both,secoue .25s .85s linear infinite}
+@keyframes secoue{25%{transform:translate(-3px,1px) rotate(-1.5deg)}75%{transform:translate(3px,-1px) rotate(1.5deg)}}
+.alerte-gen{background:repeating-linear-gradient(-45deg,#ffd23f 0 14px,#141210 14px 28px);padding:6px;border-radius:12px;box-shadow:0 6px 0 #040b38}
+.alerte-gen span{display:block;background:#ffd23f;color:#141210;border-radius:7px;padding:8px 16px;font:400 clamp(18px,5.5vw,26px)/1 "Bowlby One",Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}

@@ -29,7 +29,7 @@
     { id: 'x2', nom: '×2', aide: 'Double les points de votre bonne réponse.' },
   ];
 
-  const ANNONCE = 5000, JOKER = 15000, REVELATION = 7000, CORRECTION = 8000;
+  const ANNONCE = 5000, JOKER = 15000, REVELATION = 7000, CORRECTION = 8000, ALARME = 3500;
   let cible = null, derniereQ = -1, dernierSon = -1;
 
   /* Le décor de plateau : projecteurs (affichés seulement pendant le quiz) */
@@ -101,15 +101,20 @@
     if (e.phase === 'q-annonce') C().maj(etatJokers(s.prive, e.g));
     else if (e.phase === 'q-jokers') C().maj(etatQuestion(s.prive, e.g));
     else if (e.phase === 'q-vol') suivant(e);
+    else if (e.phase === 'q-alarme') reveler(e);
     else if (e.phase === 'q-correction') apresCorrection(e);
   }
 
   /* Après la correction : révélation du voleur s'il y en a un, sinon la suite */
+  const suite = e => ({ g: e.g, i: e.i, par: e.par, manche: e.manche, partie: e.partie, parties: e.parties, joueurs: e.joueurs, vols: e.vols });
   function apresCorrection(e) {
     if (!e.vols?.length) return suivant(e);
+    C().maj({ ...suite(e), phase: 'q-alarme', fin: C().maintenant() + ALARME });
+  }
+  function reveler(e) {
     const scores = { ...(S().scores || {}) };
     for (const v of e.vols) if (v.pts) { scores[v.pid] = (scores[v.pid] || 0) + v.pts; scores[v.cible] = (scores[v.cible] || 0) - v.pts; }
-    C().maj({ phase: 'q-vol', g: e.g, i: e.i, par: e.par, manche: e.manche, partie: e.partie, parties: e.parties, joueurs: e.joueurs, vols: e.vols, fin: C().maintenant() + REVELATION }, { scores });
+    C().maj({ ...suite(e), phase: 'q-vol', fin: C().maintenant() + REVELATION }, { scores });
   }
 
   /* ---------- Correction (hôte) ---------- */
@@ -330,9 +335,32 @@
           ${hote ? `<button class="gros ${e.pause ? '' : 'clair'} large" data-a="qpause" type="button">${e.pause ? 'Reprendre' : 'Pause'}</button>` : e.pause ? attente(`${nom(s.hote)} a mis le jeu en pause.`) : ''}`;
       }
 
+      if (e.phase === 'q-alarme') {
+        return `
+          <div class="alarme">
+            <div class="gyros"><i></i><i></i></div>
+            <svg class="voleur" viewBox="0 0 200 200" role="img" aria-label="Un voleur masqué">
+              <clipPath id="bonnet"><path d="M42 92 C42 32 158 32 158 92 Z"/></clipPath>
+              <path d="M42 92 C42 32 158 32 158 92 Z" fill="#0a1a6e"/>
+              <g clip-path="url(#bonnet)" fill="#ffd23f"><rect x="30" y="50" width="140" height="9"/><rect x="30" y="68" width="140" height="9"/></g>
+              <path d="M42 92 C42 32 158 32 158 92 Z" fill="none" stroke="#040b38" stroke-width="5"/>
+              <circle cx="100" cy="30" r="13" fill="#ffd23f" stroke="#040b38" stroke-width="5"/>
+              <circle cx="100" cy="122" r="58" fill="#f6c79a" stroke="#040b38" stroke-width="5"/>
+              <rect x="34" y="84" width="132" height="16" rx="8" fill="#0a1a6e" stroke="#040b38" stroke-width="5"/>
+              <path d="M44 104 Q100 92 156 104 L152 132 Q100 120 48 132 Z" fill="#141210"/>
+              <ellipse cx="76" cy="116" rx="14" ry="9" fill="#fff"/><ellipse cx="124" cy="116" rx="14" ry="9" fill="#fff"/>
+              <g class="pupilles"><circle cx="76" cy="116" r="5" fill="#141210"/><circle cx="124" cy="116" r="5" fill="#141210"/></g>
+              <path d="M78 152 Q102 166 124 148" fill="none" stroke="#040b38" stroke-width="5" stroke-linecap="round"/>
+              <g fill="#8a5a3a" opacity=".55"><circle cx="70" cy="150" r="2"/><circle cx="80" cy="160" r="2"/><circle cx="92" cy="166" r="2"/><circle cx="110" cy="166" r="2"/><circle cx="124" cy="160" r="2"/><circle cx="134" cy="150" r="2"/><circle cx="100" cy="172" r="2"/></g>
+            </svg>
+            <p class="au-voleur">Au voleur&nbsp;!</p>
+            <p class="alerte-gen"><span>Alerte générale</span></p>
+          </div>`;
+      }
+
       if (e.phase === 'q-vol') {
         return `
-          <p class="nom-manche tv-titre vol-titre">Au voleur !</p>
+          <p class="nom-manche tv-titre">Le butin</p>
           <ul class="vols">${e.vols.map((v, k) => `<li style="--k:${k}">${v.pts
             ? `<b>${nom(v.pid)}</b> vole <strong>${v.pts} points</strong> à <b>${nom(v.cible)}</b>`
             : `<b>${nom(v.pid)}</b> a tenté de voler <b>${nom(v.cible)}</b>… <strong>il n'y avait rien à prendre</strong>`}</li>`).join('')}</ul>
@@ -358,9 +386,10 @@
         dernierSon = e.n;
         if (e.phase === 'q-annonce') fanfare([[523, 0], [659, 140], [784, 280], [1047, 420, .35]]);
         if (e.phase === 'q-jokers') fanfare([[392, 0], [523, 120, .25]]);
-        if (e.phase === 'q-vol') fanfare([[880, 0, .12], [660, 160, .12], [880, 320, .12], [660, 480, .12], [220, 680, .5]]);
+        if (e.phase === 'q-alarme') fanfare([0, 1, 2, 3, 4, 5, 6, 7].map(k => [k % 2 ? 660 : 880, k * 380, .34]));
+        if (e.phase === 'q-vol') fanfare([[523, 0], [392, 160], [262, 320, .4]]);
       }
-      const minute = { 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION }[e.phase];
+      const minute = { 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION, 'q-alarme': ALARME }[e.phase];
       if (minute && e.pause) return;
       if (minute) {
         let bip = -1;
