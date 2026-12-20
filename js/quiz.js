@@ -453,6 +453,12 @@
     fini();
   }
 
+  const deltasVols = e => {
+    const d = {};
+    for (const v of e.vols || []) if (v.pts) { d[v.pid] = (d[v.pid] || 0) + v.pts; d[v.cible] = (d[v.cible] || 0) - v.pts; }
+    return d;
+  };
+
   /* L'annonce, à tous, des jokers gagnés : cartes regroupées, pastille si plusieurs */
   function lots(e) {
     const l = Object.entries(e.lots || {});
@@ -962,7 +968,7 @@
           <div class="reponses">${e.choix.map((t, k) => `<div class="rep r${k} ${k === e.bonne ? 'bonne' : 'fausse'} ${mine === k ? 'choisi' : ''}"><b>${k === e.bonne ? '✓' : 'ABCD'[k]}</b><span>${K.esc(t)}</span><i>${e.compte?.[k] || 0}</i></div>`).join('')}</div>
           ${e.joueurs.includes(moi) ? `<p class="gain ${g > 0 ? 'ok' : g < 0 ? 'ko' : ''}">${g > 0 ? `+${g}` : g < 0 ? `−${-g}` : mine == null ? 'Pas de réponse' : mine === e.bonne ? '0' : 'Raté'}</p>
             ${notes.length ? `<p class="notes">${notes.map(K.esc).join(' · ')}</p>` : ''}` : ''}
-          ${C().classementHtml(cl, 5)}
+          ${C().classementHtml(cl, 5, e.gains || {})}
           ${e.pause ? `<p class="en-pause">Pause</p>` : `<p class="attente">${label} dans <b id="qsec"></b> s</p><div class="jauge"><i id="jauge"></i></div>`}
           ${hote ? `<button class="gros ${e.pause ? '' : 'clair'} large" data-a="qpause" type="button">${e.pause ? 'Reprendre' : 'Pause'}</button>` : e.pause ? attente(`${nom(s.hote)} a mis le jeu en pause.`) : ''}`;
       }
@@ -996,7 +1002,7 @@
           <ul class="vols">${e.vols.map((v, k) => `<li style="--k:${k}">${v.pts
             ? `<b>${nom(v.pid)}</b> vole <strong>${v.pts} points</strong> à <b>${nom(v.cible)}</b>`
             : `<b>${nom(v.pid)}</b> a tenté de voler <b>${nom(v.cible)}</b>… <strong>il n'y avait rien à prendre</strong>`}</li>`).join('')}</ul>
-          ${C().classementHtml(cl, 5)}
+          ${C().classementHtml(cl, 5, deltasVols(e))}
           ${compteur}`;
       }
 

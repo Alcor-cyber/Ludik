@@ -288,7 +288,11 @@
     const sc = salle.scores || {};
     return [...liste].sort((a, b) => (sc[b] || 0) - (sc[a] || 0)).map(id => ({ id, nom: nomBrut(id), pts: sc[id] || 0 }));
   }
-  const classementHtml = (cl, max = 99) => `<ol class="classement">${cl.slice(0, max).map(c => `<li class="${c.id === moi ? 'moi' : ''}"><span>${K.esc(c.nom)}</span><b>${c.pts}</b></li>`).join('')}</ol>`;
+  // deltas : { id: points gagnés ou perdus } → score en vert ou rouge, avec un « +N / −N » qui gigote à côté
+  const classementHtml = (cl, max = 99, deltas = {}) => `<ol class="classement">${cl.slice(0, max).map(c => {
+    const d = deltas[c.id] || 0, sens = d > 0 ? 'monte' : d < 0 ? 'baisse' : '';
+    return `<li class="${c.id === moi ? 'moi' : ''} ${sens}"><span>${K.esc(c.nom)}</span>${d ? `<em class="delta">${d > 0 ? '+' : '−'}${Math.abs(d)}</em>` : ''}<b>${c.pts}</b></li>`;
+  }).join('')}</ol>`;
 
   function parole(vivants, roles, manche) {
     let o = K.melanger(vivants);
