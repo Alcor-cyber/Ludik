@@ -728,6 +728,7 @@
     get salle() { return salle; }, get moi() { return moi; }, get scene() { return scene; },
     maj, hote, nom, nomBrut, maintenant, classement, classementHtml,
     ecrire: (chemin, v) => refSalle.child(chemin).set(v),
+    base: () => db, // pour les données hors salle (questions signalées)
     rafraichir: () => { dernier = ''; afficher(); },
     minuteur: (fn, ms = 100) => { clearInterval(minuteur); fn(); minuteur = setInterval(fn, ms); },
     arret: () => clearInterval(minuteur),

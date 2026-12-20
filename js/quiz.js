@@ -15,7 +15,19 @@
   const ptsRang = r => RANG[r] ?? 300;
   const MALUS = 300;
   const reg = { par: 10, parties: 1, temps: 2, cat: 0, niv: 0, mini: true, mode: 'test', choixMini: 'intrus' };
-  const MODES_TEST = { normal: 'Quiz normal', test: 'Quiz test', mini: 'Mini-jeux' };
+  const MODES_TEST = { normal: 'Quiz normal', test: 'Quiz test', mini: 'Mini-jeux', signal: '⚠️ Signalées' };
+
+  /* Questions signalées par les joueurs, et questions retirées de la banque (partagées via Firebase) */
+  const cleQ = q => { let h = 5381; for (const ch of q) h = (h * 33 ^ ch.charCodeAt(0)) >>> 0; return 'q' + h.toString(36); };
+  let signalements = {}, retirees = {}, ecoute = false;
+  const ecouter = () => {
+    if (ecoute || !C()?.base?.()) return;
+    ecoute = true;
+    const db = C().base();
+    db.ref('signalements').on('value', x => { signalements = x.val() || {}; if (S()?.etat?.phase === 'salon') C().rafraichir(); });
+    db.ref('retirees').on('value', x => { retirees = x.val() || {}; if (S()?.etat?.phase === 'salon') C().rafraichir(); });
+  };
+  const dejaSignale = new Set();
   const NIVEAUX = ['Progressive', 'Mélangée', 'Facile', 'Moyenne', 'Difficile'];
 
   const MANCHES = [
@@ -465,6 +477,22 @@
       setTimeout(() => top ? fanfare([[523, 0], [659, 120], [784, 240], [1047, 380, .4]]) : K.son(330 + k * 40, 0.12, 'triangle', 0.2), 400 + k * 900 + pauseRang(i, n) * 1000);
     }
   };
+  function vueSignalees() {
+    const sig = Object.entries(signalements).sort((a, b) => Object.keys(b[1].par || {}).length - Object.keys(a[1].par || {}).length);
+    const ret = Object.entries(retirees);
+    const carte = ([k, x], retiree) => `<div class="signal">
+        <p class="signal-meta">${K.esc(x.c || '')}${x.d ? ` · ${['', 'Facile', 'Moyenne', 'Difficile'][x.d]}` : ''}${retiree ? '' : ` · <b>${Object.keys(x.par || {}).length} signalement${Object.keys(x.par || {}).length > 1 ? 's' : ''}</b>`}</p>
+        <p class="signal-q">${K.esc(x.q)}</p>
+        ${x.choix ? `<ul class="signal-rep">${x.choix.map(t => `<li class="${t === x.bonne ? 'bonne' : ''}">${t === x.bonne ? '✓ ' : ''}${K.esc(t)}</li>`).join('')}</ul>` : ''}
+        ${retiree ? `<div class="duo"><button type="button" class="gros clair" data-a="qrestaurer" data-k="${k}">Remettre en service</button></div>`
+          : `<p class="signal-par">Par ${Object.values(x.par || {}).map(K.esc).join(', ')}</p>
+        <div class="duo"><button type="button" class="gros clair" data-a="qgarder" data-k="${k}">Remettre en service</button><button type="button" class="gros" data-a="qretirer" data-k="${k}">Supprimer</button></div>`}
+      </div>`;
+    return `<p class="etiquette">Questions signalées (${sig.length})</p>
+      ${sig.length ? sig.map(x => carte(x, false)).join('') : '<p class="attente">Aucune question signalée. Le public est conquis.</p>'}
+      ${ret.length ? `<p class="etiquette">Retirées de la banque (${ret.length})</p>${ret.map(x => carte(x, true)).join('')}` : ''}`;
+  }
+
   const deltasVols = e => {
     const d = {};
     for (const v of e.vols || []) if (v.pts) { d[v.pid] = (d[v.pid] || 0) + v.pts; d[v.cible] = (d[v.cible] || 0) - v.pts; }
@@ -679,6 +707,8 @@
     reglages() {
       const modeTest = S()?.test ? `<p class="etiquette">Salle TEST : mode</p>
         <div class="pions">${Object.entries(MODES_TEST).map(([k, v]) => `<button type="button" class="pion ${reg.mode === k ? 'choisi' : ''}" data-a="qmode" data-m="${k}">${v}</button>`).join('')}</div>` : '';
+      ecouter();
+      if (S()?.test && reg.mode === 'signal') return modeTest + vueSignalees();
       if (S()?.test && reg.mode === 'mini') return modeTest + `<p class="etiquette">Quel mini-jeu ?</p>
         <div class="pions">${Object.entries(MINIS).map(([k, v]) => `<button type="button" class="pion ${reg.choixMini === k ? 'choisi' : ''}" data-a="qchoixmini" data-m="${k}">${v.nom}</button>`).join('')}</div>`;
       reg.temps = Math.min(TEMPS.length - 1, Math.max(0, reg.temps));
@@ -696,6 +726,7 @@
     },
 
     lancer(liste) {
+      if (S().test && reg.mode === 'signal') return Ludik.toast('Choisissez un mode de jeu pour lancer.');
       if (S().test && reg.mode === 'mini') {
         const prive = { joueurs: liste, parties: 1, par: reg.par, qs: [], solo: true, minis: [reg.choixMini] };
         return C().maj(annonceMini(etatRoue(prive, 1, 2, reg.choixMini)), { scores: null, cumul: null, jokers: null, bonus: null, prive });
@@ -704,7 +735,7 @@
       const cat = cats[reg.cat % cats.length];
       const niv = NIVEAUX[reg.niv];
       const d = { Facile: 1, Moyenne: 2, Difficile: 3 }[niv];
-      const pool = K.melanger(Ludik.QUIZ.filter(q => (cat === 'Toutes' || q.c === cat) && (!d || q.d === d)));
+      const pool = K.melanger(Ludik.QUIZ.filter(q => (cat === 'Toutes' || q.c === cat) && (!d || q.d === d) && !retirees[cleQ(q.q)]));
       let par = reg.par;
       if (pool.length < par * 3 * reg.parties) {
         par = Math.floor(pool.length / (3 * reg.parties));
@@ -972,6 +1003,7 @@
           ${e.joueurs.includes(moi) ? `<p class="gain ${g > 0 ? 'ok' : g < 0 ? 'ko' : ''}">${g > 0 ? `+${g}` : g < 0 ? `−${-g}` : mine == null ? 'Pas de réponse' : mine === e.bonne ? '0' : 'Raté'}</p>
             ${notes.length ? `<p class="notes">${notes.map(K.esc).join(' · ')}</p>` : ''}` : ''}
           ${C().classementHtml(cl, 5, e.gains || {})}
+          ${e.c === 'Test' ? '' : dejaSignale.has(cleQ(e.q)) ? '<p class="signale-ok">⚠️ Question signalée, merci.</p>' : '<button type="button" class="signaler" data-a="qsignal">⚠️ Signaler la question</button>'}
           ${e.pause ? `<p class="en-pause">Pause</p>` : `<p class="attente">${label} dans <b id="qsec"></b> s</p><div class="jauge"><i id="jauge"></i></div>`}
           ${hote ? `<button class="gros ${e.pause ? '' : 'clair'} large" data-a="qpause" type="button">${e.pause ? 'Reprendre' : 'Pause'}</button>` : e.pause ? attente(`${nom(s.hote)} a mis le jeu en pause.`) : ''}`;
       }
@@ -1110,6 +1142,23 @@
         C().rafraichir();
       },
       qniv: () => { reg.niv = (reg.niv + 1) % NIVEAUX.length; C().rafraichir(); },
+      qsignal: () => {
+        const e = S().etat;
+        if (e.phase !== 'q-correction' || !C().base?.()) return;
+        const k = cleQ(e.q);
+        if (dejaSignale.has(k)) return;
+        dejaSignale.add(k);
+        C().base().ref('signalements/' + k).update({ q: e.q, c: e.c, d: e.d || 0, bonne: e.choix[e.bonne], choix: e.choix, t: firebase.database.ServerValue.TIMESTAMP, ['par/' + C().moi]: C().nomBrut(C().moi) })
+          .then(() => Ludik.toast('Merci, la question est signalée.'), () => { dejaSignale.delete(k); Ludik.toast('Signalement impossible pour le moment.'); C().rafraichir(); });
+        C().rafraichir();
+      },
+      qgarder: b => { C().base().ref('signalements/' + b.dataset.k).remove(); },
+      qretirer: b => {
+        const x = signalements[b.dataset.k]; if (!x) return;
+        C().base().ref().update({ ['retirees/' + b.dataset.k]: { q: x.q, c: x.c, d: x.d, bonne: x.bonne, choix: x.choix || null }, ['signalements/' + b.dataset.k]: null });
+        Ludik.toast('Question retirée de la banque.');
+      },
+      qrestaurer: b => { C().base().ref('retirees/' + b.dataset.k).remove(); Ludik.toast('Question remise en service.'); },
       qmode: b => { reg.mode = b.dataset.m; C().rafraichir(); },
       qchoixmini: b => { reg.choixMini = b.dataset.m; C().rafraichir(); },
       qok: () => {

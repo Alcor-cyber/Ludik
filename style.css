@@ -573,6 +573,15 @@ body[data-q=q-alarme] .barre{visibility:hidden}
 .theme-diff{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;opacity:1}
 .theme-diff .diff{font-size:14px;padding:5px 10px 5px 9px;border-width:2px}
 .theme-diff .diff i{width:5px;height:12px}
+.signaler{display:block;margin:0 auto;padding:8px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:700 14px/1 Rubik,sans-serif;opacity:.8}
+.signale-ok{margin:0;font-size:14px;font-weight:700;opacity:.8}
+.signal{text-align:left;background:var(--papier);border:3px solid var(--trait);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;width:100%}
+.signal-meta{margin:0;font-size:13px;opacity:.75}
+.signal-q{margin:0;font-weight:800;font-size:17px}
+.signal-rep{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:14px}
+.signal-rep li{padding:4px 8px;border-radius:8px;border:2px solid var(--trait)}
+.signal-rep li.bonne{background:#1fbf5f;color:#fff;border-color:#1fbf5f;font-weight:800}
+.signal-par{margin:0;font-size:13px;opacity:.75}
 .entracte-suite{margin:0;font-weight:800;color:#ffd23f}
 /* Générique d'ouverture du quiz */
 body[data-q=q-intro] .barre{visibility:hidden}
