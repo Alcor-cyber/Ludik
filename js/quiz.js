@@ -112,7 +112,7 @@
     else if (e.phase === 'q-mini-annonce') C().maj({ ...e, phase: 'q-roue', debutRoue: C().maintenant() + 400, fin: C().maintenant() + 400 + ROUE });
     else if (e.phase === 'q-roue') C().maj({ ...e, phase: 'q-mini-intro', fin: C().maintenant() + MINI_OK });
     else if (e.phase === 'q-mini-intro') C().maj(etatMini(s.prive, e.partie, e.manche, e.jeu, e.cible));
-    else if (e.phase === 'q-mini-res' || e.phase === 'q-mini-lots') finMini(e);
+    else if (['q-mini-res', 'q-mini-gratte', 'q-mini-lots'].includes(e.phase)) finMini(e);
     else if (e.phase === 'q-correction') apresCorrection(e);
   }
 
@@ -130,7 +130,7 @@
 
 
   /* ---------- Mini-jeux entre les manches : le gagnant récupère un joker ---------- */
-  const ANNONCE_MINI = 4200, BELLE = 6000, LOTS = 9000, MINI_RES = 9000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
+  const ANNONCE_MINI = 4200, BELLE = 6000, LOTS = 9000, GRATTE = 30000, MINI_RES = 9000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
   const MINIS = {
     chrono: { nom: 'Chrono aveugle', regle: e => `Le chrono disparaît au bout de 3 secondes.<br>Arrêtez-le pile à :<span class="objectif">${e.cible} s</span>` },
     memo: { nom: 'Mémo', regle: () => 'Regardez la suite de couleurs, puis reproduisez-la. Elle s\'allonge à chaque tour : une erreur et c\'est fini.' },
@@ -364,7 +364,7 @@
   /* Jokers gagnés : 1er seul (≤ 5 questions par manche), 2 premiers (≤ 10), sinon 3 premiers.
      Le 1er en reçoit autant qu'il y a de places primées (3 au plus), le suivant un de moins… tirés au hasard. */
   function distribuer(tous, meme) {
-    const par = S().prive?.par || 10, places = par <= 5 ? 1 : par <= 10 ? 2 : 3;
+    const par = S().prive?.par || 10, places = S().prive?.solo || par > 10 ? 3 : par > 5 ? 2 : 1;
     const lots = {};
     for (const x of tous) {
       if (x.v >= 1e9) continue;
@@ -378,7 +378,8 @@
   function finMini(e) {
     if (e.belle) return C().maj({ ...etatMini({ ...S().prive, joueurs: e.gagnants, solo: e.solo }, e.partie, e.manche, 'moutons', null, (e.tour || 0) + 1), reste: e.reste });
     // Après le classement, la page d'annonce des jokers distribués
-    if (e.phase === 'q-mini-res' && e.lots) return C().maj({ ...e, phase: 'q-mini-lots', fin: C().maintenant() + LOTS });
+    if (e.phase === 'q-mini-res' && e.lots) return C().maj({ ...e, phase: 'q-mini-gratte', fin: C().maintenant() + GRATTE });
+    if (e.phase === 'q-mini-gratte') return C().maj({ ...e, phase: 'q-mini-lots', fin: C().maintenant() + LOTS });
     if (e.solo) return C().maj({ phase: 'salon' });
     const extra = {};
     for (const [id, types] of Object.entries(e.lots || {})) {
@@ -405,6 +406,44 @@
         <div class="duel-noms">${noms.map((n, k) => `${k ? '<i>VS</i>' : ''}<span style="--k:${k}">${n}</span>`).join('')}</div>
         <p class="attente">${e.tour ? 'Vous êtes éliminé de la belle. Place au spectacle !' : 'Les joueurs s\'affrontent.'}</p>
       </div>`;
+  }
+
+  /* Cartes à gratter : une couche dorée qu'on efface du doigt */
+  let grattees = { cle: '', faites: new Set() };
+  function brancherGrattage(e) {
+    const cle = `${e.n}:${e.fin}`;
+    if (grattees.cle !== cle) grattees = { cle, faites: new Set() };
+    const mes = e.lots?.[C().moi];
+    if (!mes) return;
+    const fini = () => { if (grattees.faites.size >= mes.length && !S().reponses?.[C().moi]?.gratte) { C().ecrire('reponses/' + C().moi, { gratte: 1 }); } };
+    C().scene.querySelectorAll('.grattage canvas').forEach(cv => {
+      const k = +cv.dataset.k, carte = cv.parentElement;
+      if (grattees.faites.has(k)) { carte.classList.add('grattee'); return; }
+      const w = cv.width = carte.clientWidth * 2, h = cv.height = carte.clientHeight * 2;
+      const x = cv.getContext('2d');
+      const g = x.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#e9b10c'); g.addColorStop(.5, '#fff1a8'); g.addColorStop(1, '#c99700');
+      x.fillStyle = g; x.fillRect(0, 0, w, h);
+      x.fillStyle = 'rgba(10,26,110,.55)'; x.font = `400 ${w / 7}px "Bowlby One", Impact, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText('Grattez', w / 2, h / 2);
+      x.globalCompositeOperation = 'destination-out'; x.lineCap = 'round'; x.lineWidth = w / 5;
+      let avant = null, traits = 0;
+      const pos = ev => { const r = cv.getBoundingClientRect(); return [(ev.clientX - r.left) * w / r.width, (ev.clientY - r.top) * h / r.height]; };
+      const gratte = ev => {
+        if (grattees.faites.has(k)) return;
+        const p = pos(ev);
+        x.beginPath(); x.moveTo(...(avant || p)); x.lineTo(...p); x.stroke(); avant = p;
+        if (++traits % 6) return;
+        K.son(300 + Math.random() * 200, 0.02, 'square', 0.03);
+        const px = x.getImageData(0, 0, w, h).data; let vide = 0;
+        for (let i = 3; i < px.length; i += 64) if (!px[i]) vide++;
+        if (vide / (px.length / 64) > 0.5) { grattees.faites.add(k); carte.classList.add('grattee'); fanfare([[659, 0], [988, 120, .3]]); fini(); }
+      };
+      cv.addEventListener('pointerdown', ev => { avant = null; cv.setPointerCapture(ev.pointerId); gratte(ev); });
+      cv.addEventListener('pointermove', ev => { if (ev.buttons || ev.pointerType === 'touch') gratte(ev); });
+      cv.addEventListener('pointerup', () => { avant = null; });
+    });
+    fini();
   }
 
   /* L'annonce, à tous, des jokers gagnés : cartes regroupées, pastille si plusieurs */
@@ -672,6 +711,11 @@
         const presents = e.joueurs.filter(present);
         if (presents.length && presents.every(id => r[id]?.ok)) setTimeout(() => avancer(e), 600);
       }
+      if (e.phase === 'q-mini-gratte') {
+        const r = S().reponses || {};
+        const attendus = Object.keys(e.lots || {}).filter(present);
+        if (attendus.every(id => r[id]?.gratte)) setTimeout(() => avancer(e), 1500);
+      }
       if (e.phase === 'q-mini') {
         const r = S().reponses || {};
         const presents = e.joueurs.filter(present);
@@ -777,6 +821,23 @@
           ${compteur}`;
       }
 
+      if (e.phase === 'q-mini-gratte') {
+        const mes = e.lots?.[moi];
+        const autres = Object.keys(e.lots || {}).filter(id => id !== moi).map(nom);
+        if (!mes) return `
+          <p class="etiquette">${MINIS[e.jeu].nom}</p>
+          <p class="nom-manche tv-titre">Cartes à gratter</p>
+          <div class="duel"><div class="duel-noms">${autres.map((n, k) => `<span style="--k:${k}">${n}</span>`).join('')}</div>
+          <p class="attente">${autres.length > 1 ? 'grattent leurs cartes' : 'gratte ses cartes'}… Suspense.</p></div>
+          ${compteur}`;
+        return `
+          <p class="etiquette">${MINIS[e.jeu].nom}</p>
+          <p class="nom-manche tv-titre">${mes.length > 1 ? `${mes.length} cartes` : 'Une carte'} à gratter !</p>
+          <p class="attente">Grattez du doigt pour découvrir ${mes.length > 1 ? 'vos jokers' : 'votre joker'}.</p>
+          <div class="grattages">${mes.map((t, k) => `<div class="grattage" style="--k:${k}"><b>${JOKERS.find(x => x.id === t).nom}</b><small>${JOKERS.find(x => x.id === t).aide}</small><canvas data-k="${k}"></canvas></div>`).join('')}</div>
+          ${compteur}`;
+      }
+
       if (e.phase === 'q-mini-lots') return `
           <p class="etiquette">${MINIS[e.jeu].nom}</p>
           <p class="nom-manche tv-titre">Distribution de jokers</p>
@@ -853,9 +914,8 @@
         const notes = e.notes?.[moi] || [];
         const p = s.prive;
         const suivantG = e.g + 1;
-        const vols = e.vols?.length;
-        const label = vols ? 'Révélation du voleur'
-          : suivantG >= p.qs.length ? 'Classement final'
+        // Rien ne trahit un vol avant l'alerte générale
+        const label = suivantG >= p.qs.length ? 'Classement final'
           : suivantG % p.par ? 'Question suivante'
           : Math.floor(suivantG / p.par) % 3 ? 'Manche suivante' : 'Fin de la partie';
         return `
@@ -864,7 +924,6 @@
           <div class="reponses">${e.choix.map((t, k) => `<div class="rep r${k} ${k === e.bonne ? 'bonne' : 'fausse'} ${mine === k ? 'choisi' : ''}"><b>${k === e.bonne ? '✓' : 'ABCD'[k]}</b><span>${K.esc(t)}</span><i>${e.compte?.[k] || 0}</i></div>`).join('')}</div>
           ${e.joueurs.includes(moi) ? `<p class="gain ${g > 0 ? 'ok' : g < 0 ? 'ko' : ''}">${g > 0 ? `+${g}` : g < 0 ? `−${-g}` : mine == null ? 'Pas de réponse' : mine === e.bonne ? '0' : 'Raté'}</p>
             ${notes.length ? `<p class="notes">${notes.map(K.esc).join(' · ')}</p>` : ''}` : ''}
-          ${vols ? `<p class="alerte rodeur">Un voleur rôde… ${vols > 1 ? 'Les révélations' : 'La révélation'} dans un instant.</p>` : ''}
           ${C().classementHtml(cl, 5)}
           ${e.pause ? `<p class="en-pause">Pause</p>` : `<p class="attente">${label} dans <b id="qsec"></b> s</p><div class="jauge"><i id="jauge"></i></div>`}
           ${hote ? `<button class="gros ${e.pause ? '' : 'clair'} large" data-a="qpause" type="button">${e.pause ? 'Reprendre' : 'Pause'}</button>` : e.pause ? attente(`${nom(s.hote)} a mis le jeu en pause.`) : ''}`;
@@ -926,6 +985,7 @@
         if (e.phase === 'q-vol') fanfare([[523, 0], [392, 160], [262, 320, .4]]);
       }
       if (e.phase === 'q-mini') return brancherMini(e);
+      if (e.phase === 'q-mini-gratte') brancherGrattage(e);
       if (e.phase === 'q-roue') {
         // Le cliquetis suit la même courbe que la rotation : un clic par case
         const { tour, pas } = roue(e.jeu);
@@ -939,7 +999,7 @@
         return;
       }
       if (e.phase === 'q-mini-intro') { C().minuteur(() => { if (C().maintenant() >= e.fin) { C().arret(); avancer(e); } }, 500); return; }
-      const minute = { 'q-mini-res': e.belle ? BELLE : MINI_RES, 'q-mini-lots': LOTS, 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION, 'q-alarme': ALARME, 'q-mini-annonce': ANNONCE_MINI }[e.phase];
+      const minute = { 'q-mini-res': e.belle ? BELLE : MINI_RES, 'q-mini-lots': LOTS, 'q-mini-gratte': GRATTE, 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION, 'q-alarme': ALARME, 'q-mini-annonce': ANNONCE_MINI }[e.phase];
       if (minute && e.pause) return;
       if (minute) {
         let bip = -1;

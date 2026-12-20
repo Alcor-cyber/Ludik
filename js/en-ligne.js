@@ -676,6 +676,9 @@
       if (e.phase === 'q-mini-intro' && e.joueurs.includes(b) && !salle.reponses?.[b]) {
         plus(b, entre(800, 2500), () => refSalle.child('reponses/' + b).set({ ok: 1 }));
       }
+      if (e.phase === 'q-mini-gratte' && e.lots?.[b] && !salle.reponses?.[b]) {
+        plus(b, entre(2500, 6000), () => refSalle.child('reponses/' + b).set({ gratte: 1 }));
+      }
       if (e.phase === 'q-mini' && e.joueurs.includes(b) && !salle.reponses?.[b] && Ludik.quizMiniBot) {
         const x = Ludik.quizMiniBot(e);
         plus(b, e.debut - maintenant() + x.delai, () => refSalle.child('reponses/' + b).set({ v: x.v, txt: x.txt, ...(x.temps != null && { temps: x.temps }) }));
