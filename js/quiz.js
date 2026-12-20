@@ -29,7 +29,7 @@
     { id: 'x2', nom: '×2', aide: 'Double les points de votre bonne réponse.' },
   ];
 
-  const ANNONCE = 5000, JOKER = 15000, REVELATION = 7000;
+  const ANNONCE = 5000, JOKER = 15000, REVELATION = 7000, CORRECTION = 8000;
   let cible = null, derniereQ = -1, dernierSon = -1;
 
   /* Le décor de plateau : projecteurs (affichés seulement pendant le quiz) */
@@ -89,10 +89,19 @@
   /* Fin d'un écran minuté, côté hôte */
   function avancer(e) {
     const s = S();
-    if (!C().hote() || s.etat.n !== e.n || s.etat.phase !== e.phase || !C().premiere('av' + e.n)) return;
+    if (!C().hote() || s.etat.n !== e.n || s.etat.phase !== e.phase || s.etat.pause || !C().premiere('av' + e.n)) return;
     if (e.phase === 'q-annonce') C().maj(etatJokers(s.prive, e.g));
     else if (e.phase === 'q-jokers') C().maj(etatQuestion(s.prive, e.g));
     else if (e.phase === 'q-vol') suivant(e);
+    else if (e.phase === 'q-correction') apresCorrection(e);
+  }
+
+  /* Après la correction : révélation du voleur s'il y en a un, sinon la suite */
+  function apresCorrection(e) {
+    if (!e.vols?.length) return suivant(e);
+    const scores = { ...(S().scores || {}) };
+    for (const v of e.vols) if (v.pts) { scores[v.pid] = (scores[v.pid] || 0) + v.pts; scores[v.cible] = (scores[v.cible] || 0) - v.pts; }
+    C().maj({ phase: 'q-vol', g: e.g, i: e.i, par: e.par, manche: e.manche, partie: e.partie, parties: e.parties, joueurs: e.joueurs, vols: e.vols, fin: C().maintenant() + REVELATION }, { scores });
   }
 
   /* ---------- Correction (hôte) ---------- */
@@ -138,7 +147,7 @@
     });
 
     for (const id of e.joueurs) scores[id] += gains[id];
-    C().maj({ ...e, phase: 'q-correction', bonne, compte, gains, notes, choisis, vols }, { scores });
+    C().maj({ ...e, phase: 'q-correction', bonne, compte, gains, notes, choisis, vols, fin: C().maintenant() + CORRECTION }, { scores });
   }
 
   /* ---------- Le jeu ---------- */
@@ -295,10 +304,10 @@
         const p = s.prive;
         const suivantG = e.g + 1;
         const vols = e.vols?.length;
-        const label = vols ? 'Révélation'
+        const label = vols ? 'Révélation du voleur'
           : suivantG >= p.qs.length ? 'Classement final'
           : suivantG % p.par ? 'Question suivante'
-          : Math.floor(suivantG / p.par) % 3 ? 'Manche suivante' : 'Pause';
+          : Math.floor(suivantG / p.par) % 3 ? 'Manche suivante' : 'Fin de la partie';
         return `
           <p class="etiquette">Manche ${e.manche} · ${m.nom} · ${e.i + 1}/${e.par}</p>
           <div class="pupitre"><p class="question">${K.esc(e.q)}</p></div>
@@ -307,7 +316,8 @@
             ${notes.length ? `<p class="notes">${notes.map(K.esc).join(' · ')}</p>` : ''}` : ''}
           ${vols ? `<p class="alerte rodeur">Un voleur rôde… ${vols > 1 ? 'Les révélations' : 'La révélation'} dans un instant.</p>` : ''}
           ${C().classementHtml(cl, 5)}
-          ${hote ? `<button class="gros large" data-a="qsuite" type="button">${label}</button>` : attente(`${nom(s.hote)} passe à la suite.`)}`;
+          ${e.pause ? `<p class="en-pause">Pause</p>` : `<p class="attente">${label} dans <b id="qsec"></b> s</p><div class="jauge"><i id="jauge"></i></div>`}
+          ${hote ? `<button class="gros ${e.pause ? '' : 'clair'} large" data-a="qpause" type="button">${e.pause ? 'Reprendre' : 'Pause'}</button>` : e.pause ? attente(`${nom(s.hote)} a mis le jeu en pause.`) : ''}`;
       }
 
       if (e.phase === 'q-vol') {
@@ -339,7 +349,8 @@
         if (e.phase === 'q-jokers') fanfare([[392, 0], [523, 120, .25]]);
         if (e.phase === 'q-vol') fanfare([[880, 0, .12], [660, 160, .12], [880, 320, .12], [660, 480, .12], [220, 680, .5]]);
       }
-      const minute = { 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION }[e.phase];
+      const minute = { 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION }[e.phase];
+      if (minute && e.pause) return;
       if (minute) {
         let bip = -1;
         C().minuteur(() => {
@@ -409,13 +420,11 @@
         cible = null;
       },
       qannule: () => { cible = null; C().rafraichir(); },
-      qsuite: () => {
+      qpause: () => {
         const e = S().etat;
-        if (e.phase !== 'q-correction') return;
-        if (!e.vols?.length) return suivant(e);
-        const scores = { ...(S().scores || {}) };
-        for (const v of e.vols) if (v.pts) { scores[v.pid] = (scores[v.pid] || 0) + v.pts; scores[v.cible] = (scores[v.cible] || 0) - v.pts; }
-        C().maj({ phase: 'q-vol', g: e.g, i: e.i, par: e.par, manche: e.manche, partie: e.partie, parties: e.parties, joueurs: e.joueurs, vols: e.vols, fin: C().maintenant() + REVELATION }, { scores });
+        if (e.phase !== 'q-correction' || !C().hote()) return;
+        if (e.pause) { C().ecrire('etat/fin', C().maintenant() + 4000); C().ecrire('etat/pause', null); }
+        else C().ecrire('etat/pause', true);
       },
       qreprise: () => {
         const e = S().etat;
