@@ -482,6 +482,11 @@ body[data-q=q-alarme] .barre{visibility:hidden}
 .neuf .duel-noms span{animation:surgit .5s cubic-bezier(.2,1.5,.4,1) calc(var(--k)*150ms) both}
 .duel-noms i{font:400 18px/1 "Bowlby One",Impact,sans-serif;font-style:normal;color:#ff4d6d;text-shadow:0 3px 0 #040b38}
 /* Le Compte est bon */
+.bon-compte{display:flex;flex-direction:column;align-items:center;padding:10px 26px 12px;border-radius:18px;background:#1fbf5f;border:4px solid #fff;box-shadow:0 7px 0 #040b38,0 0 30px rgba(31,191,95,.6);color:#fff}
+.bon-compte small{font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.bon-compte b{font:400 clamp(56px,18vw,80px)/1 "Bowlby One",Impact,sans-serif;text-shadow:0 5px 0 #0b5d2a}
+.bon-compte span{font-weight:800}
+.neuf .bon-compte{animation:surgit .6s cubic-bezier(.2,1.6,.4,1) .2s both}
 .pre{position:relative;width:100%;height:40vh;border-radius:22px;border:4px solid #fff;overflow:hidden;box-shadow:0 8px 0 #040b38;
   background:radial-gradient(120% 60% at 50% 0,#a8e06b,#5fb83a 55%,#3f8f27)}
 .pre span{position:absolute;width:13%;margin:-4% 0 0 -6%;display:block}

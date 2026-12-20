@@ -144,6 +144,8 @@
   const mouton = (d, s) => `<svg viewBox="0 0 44 32" style="transform:scale(${d ? -s : s},${s})"><g fill="#141210"><rect x="12" y="20" width="3.5" height="10" rx="1.5"/><rect x="27" y="20" width="3.5" height="10" rx="1.5"/></g><g fill="#fff" stroke="#c9c2b0" stroke-width="1"><circle cx="12" cy="15" r="7"/><circle cx="20" cy="11" r="8"/><circle cx="28" cy="15" r="7"/><circle cx="18" cy="19" r="7"/><circle cx="26" cy="20" r="6"/></g><ellipse cx="36" cy="13" rx="5.5" ry="6.5" fill="#141210"/><circle cx="37.5" cy="11.5" r="1.2" fill="#fff"/></svg>`;
   const moutonsN = e => 12 + Math.floor(hasard(e.seed + 7)() * 13);
   const VOIR_MOUTONS = 7000, BELLES = 8;
+  // « 14 (+2) », « 10 (−2) » ou « 12 : pile juste ! »
+  const ecartMoutons = (val, N) => val === N ? `${val} : pile juste !` : `${val} (${val > N ? '+' : '−'}${Math.abs(val - N)})`;
 
   const EXT = {
     intrus: {
@@ -282,12 +284,12 @@
       toucher(e, t, ev) {
         const b = ev.target.closest('[data-m]');
         if (!b || t < e.debut + VOIR_MOUTONS) return;
-        if (b.dataset.m === 'ok') { const d = Math.abs(m().val - m().N); return envoyer(d * 1e6 + (t - e.debut), d ? `${m().val} (à ${d} près)` : `${m().val} : pile juste !`); }
+        if (b.dataset.m === 'ok') { const d = Math.abs(m().val - m().N); return envoyer(d * 1e6 + (t - e.debut), ecartMoutons(m().val, m().N)); }
         m().val = Math.max(0, Math.min(60, m().val + +b.dataset.m));
         K.son(700, 0.04);
       },
-      tard: () => envoyer(Math.abs(m().val - m().N) * 1e6 + 3e4, `${m().val}, sans valider`),
-      bot: r => { const d = Math.floor(r(0, 4)), delai = r(10000, 18000); return { delai, v: d * 1e6 + Math.round(delai), txt: d ? `À ${d} près` : 'Pile juste !' }; },
+      tard: () => envoyer(Math.abs(m().val - m().N) * 1e6 + 3e4, `${ecartMoutons(m().val, m().N)}, sans valider`),
+      bot: (r, e) => { const d = Math.floor(r(0, 4)), N = moutonsN(e), val = N + (r(0, 1) < .5 ? -d : d), delai = r(10000, 18000); return { delai, v: d * 1e6 + Math.round(delai), txt: ecartMoutons(val, N) }; },
     },
   };
   const m = () => mj;
@@ -524,7 +526,7 @@
     const r = (a, b) => a + Math.random() * (b - a);
     if (e.jeu === 'buzzer') { const ms = r(220, 650); return { delai: e.vert - e.debut + ms, v: ms, txt: `${Math.round(ms)} ms` }; }
     if (e.jeu === 'chrono') { const ec = r(-2500, 2500); return { delai: e.cible * 1000 + ec, v: Math.abs(ec), temps: Math.round(e.cible * 1000 + ec), txt: `${secondes(e.cible * 1000 + ec)} s (écart ${secondes(Math.abs(ec))} s)` }; }
-    if (EXT[e.jeu]) return EXT[e.jeu].bot(r);
+    if (EXT[e.jeu]) return EXT[e.jeu].bot(r, e);
     if (e.jeu === 'memo') { const k = Math.floor(r(3, 9)); return { delai: r(15000, 40000), v: (100 - k) * 1e6 + 30000, txt: `${k} couleurs retenues` }; }
     const s = r(14000, 30000); return { delai: s, v: s, txt: `20 cibles en ${secondes(s)} s` };
   };
@@ -734,16 +736,16 @@
         const noms = (e.gagnants || []).map(nom);
         if (e.belle) return `
           <p class="etiquette">${MINIS[e.jeu].nom}${e.tour ? ` · belle n° ${e.tour}` : ''}</p>
+          <div class="bon-compte"><small>Le bon compte</small><b>${moutonsN(e)}</b><span>moutons</span></div>
           <p class="nom-manche tv-titre">Égalité !</p>
-          <p class="badge-joker">Il y avait ${moutonsN(e)} moutons.</p>
           <p class="belle-annonce">${noms.slice(0, -1).join(', ')} et ${noms.at(-1)} rejouent.<br><b>Les moutons accélèrent !</b></p>
           <ol class="classement">${e.res.map(x => `<li class="${x.id === moi ? 'moi' : ''}"><span>${nom(x.id)}</span><b>${K.esc(x.txt)}</b></li>`).join('')}</ol>
           ${compteur}`;
         return `
           <p class="etiquette">${MINIS[e.jeu].nom}</p>
           ${e.tour ? `<p class="etiquette">Après ${e.tour > 1 ? `${e.tour} belles` : 'une belle'}</p>` : ''}
+          ${e.jeu === 'moutons' ? `<div class="bon-compte"><small>Le bon compte</small><b>${moutonsN(e)}</b><span>moutons</span></div>` : ''}
           <p class="nom-manche tv-titre">${noms.length ? (noms.length > 1 ? 'Ex aequo !' : `Bravo ${noms[0]} !`) : 'Personne ne gagne'}</p>
-          ${e.jeu === 'moutons' ? `<p class="badge-joker">Il y avait ${moutonsN(e)} moutons.</p>` : ''}
           ${lots(e)}
           <ol class="classement">${e.res.map(x => `<li class="${x.id === moi ? 'moi' : ''}"><span>${nom(x.id)}</span>${x.temps != null ? resChrono(x) : `<b>${K.esc(x.txt)}</b>`}</li>`).join('')}</ol>
           ${compteur}`;
