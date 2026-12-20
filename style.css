@@ -530,6 +530,38 @@ body[data-q=q-alarme] .barre{visibility:hidden}
 .temps-orange{background:#ff8a1f}
 .temps-rouge{background:#c4122f}
 
+/* Générique d'ouverture du quiz */
+body[data-q=q-intro] .barre{visibility:hidden}
+.iv{position:relative;width:100%;min-height:78vh}
+.iv-plan{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;opacity:0;visibility:hidden;
+  animation:ivplan var(--d) linear both}
+@keyframes ivplan{0%{opacity:0;visibility:visible;transform:scale(.96)}6%{opacity:1;transform:none}92%{opacity:1;transform:none}100%{opacity:0;visibility:hidden;transform:scale(1.04)}}
+.iv-plan>*,.iv-plan [style*=animation-delay]{animation:ivsurgit .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes ivsurgit{from{opacity:0;transform:translateY(30px) scale(.6)}}
+.iv-sur{margin:0;font:800 18px/1 Rubik,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#c9d6ff}
+.iv-logo{margin:0;display:flex;flex-direction:column;align-items:center;font:400 clamp(40px,13vw,64px)/1 "Bowlby One",Impact,sans-serif;color:#fff;text-shadow:0 6px 0 #040b38}
+.iv-logo span{font-size:1.6em;color:#ffd23f;text-shadow:0 7px 0 #040b38,0 0 40px rgba(255,210,63,.8)}
+.iv-titre{margin:0;font:400 clamp(34px,11vw,52px)/1 "Bowlby One",Impact,sans-serif;color:#ffd23f;text-shadow:0 5px 0 #040b38,0 0 30px rgba(255,210,63,.6)}
+.iv-manches{display:flex;flex-direction:column;gap:12px;width:100%}
+.iv-manche{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;padding:12px 16px;border-radius:16px;
+  background:linear-gradient(160deg,#1f44d8,#0d2290);border:3px solid #ffd23f;box-shadow:0 6px 0 #040b38}
+.iv-manche b{grid-row:span 2;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#ffd23f;color:#0a1a6e;font:400 26px/1 "Bowlby One",Impact,sans-serif}
+.iv-manche strong{font:400 22px/1.1 "Bowlby One",Impact,sans-serif;color:#fff}
+.iv-manche small{color:#c9d6ff;font-weight:600}
+.iv-themes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.iv-themes span{padding:8px 14px;border-radius:999px;background:#ffd23f;color:#0a1a6e;font-weight:800;box-shadow:0 4px 0 #040b38}
+.iv-themes span:nth-child(even){background:#2d6bff;color:#fff}
+.iv-jokers{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.iv-joker{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:112px;padding:10px;border-radius:14px;background:linear-gradient(#fff,#ffe9a0);color:#0a1a6e;border:3px solid #040b38;box-shadow:0 6px 0 #040b38}
+.iv-plan .iv-joker{animation-name:carte;animation-duration:.8s}
+.iv-joker b{font:400 28px/1 "Bowlby One",Impact,sans-serif}
+.iv-joker small{font:600 13px/1.25 Rubik,sans-serif}
+.iv-minis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.iv-minis span{display:block;filter:drop-shadow(0 5px 0 rgba(4,11,56,.8))}
+.iv-minis svg{width:100%;height:auto;display:block}
+.iv-sous{margin:0;font:400 clamp(20px,6vw,26px)/1.2 "Bowlby One",Impact,sans-serif;color:#fff;text-shadow:0 4px 0 #040b38}
+.iv-fin{margin:0;font:400 clamp(40px,13vw,62px)/1.05 "Bowlby One",Impact,sans-serif;color:#ffd23f;text-shadow:0 6px 0 #040b38,0 0 40px rgba(255,210,63,.8)}
+.iv-passer{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;color:#fff;opacity:.75}
 /* Annonce « Mini-jeu ! » */
 body[data-q=q-mini-annonce] .barre{visibility:hidden}
 .mini-annonce{position:relative;width:100%;min-height:74vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden}

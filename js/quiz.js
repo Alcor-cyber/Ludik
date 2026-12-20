@@ -109,6 +109,7 @@
     else if (e.phase === 'q-vol') suivant(e);
     else if (e.phase === 'q-alarme') reveler(e);
     else if (e.phase === 'q-mini') miniResultat(e);
+    else if (e.phase === 'q-intro') C().maj(etatManche(s.prive, 1, 1));
     else if (e.phase === 'q-mini-annonce') C().maj({ ...e, phase: 'q-roue', debutRoue: C().maintenant() + 400, fin: C().maintenant() + 400 + ROUE });
     else if (e.phase === 'q-roue') C().maj({ ...e, phase: 'q-mini-intro', fin: C().maintenant() + MINI_OK });
     else if (e.phase === 'q-mini-intro') C().maj(etatMini(s.prive, e.partie, e.manche, e.jeu, e.cible));
@@ -130,6 +131,8 @@
 
 
   /* ---------- Mini-jeux entre les manches : le gagnant récupère un joker ---------- */
+  /* Générique d'ouverture : [durée en ms] de chaque plan */
+  const PLANS = [3200, 6000, 4800, 6000, 4800, 2600], INTRO = PLANS.reduce((a, b) => a + b, 0);
   const ANNONCE_MINI = 4200, BELLE = 6000, LOTS = 9000, GRATTE = 30000, MINI_RES = 9000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
   const MINIS = {
     chrono: { nom: 'Chrono aveugle', regle: e => `Le chrono disparaît au bout de 3 secondes.<br>Arrêtez-le pile à :<span class="objectif">${e.cible} s</span>` },
@@ -700,7 +703,7 @@
         return { q: q.q, c: q.c, d: q.d, choix: ordre.map(i => q.r[i]), bonne: ordre.indexOf(0) };
       });
       const prive = { qs, temps: TEMPS[reg.temps], joueurs: liste, par, parties: reg.parties, minis: reg.mini ? K.melanger(Object.keys(MINIS)) : null };
-      C().maj(etatManche(prive, 1, 1), { scores: null, cumul: null, jokers: null, bonus: null, prive });
+      C().maj({ phase: 'q-intro', parties: prive.parties, joueurs: prive.joueurs, fin: C().maintenant() + INTRO + 300, debutIntro: C().maintenant() + 300 }, { scores: null, cumul: null, jokers: null, bonus: null, prive });
     },
 
     /* L'hôte : tout le monde a répondu, ou bonne réponse en manche 2 */
@@ -756,6 +759,32 @@
       }
 
       if (e.phase === 'q-mini') return vueMini(e);
+
+      if (e.phase === 'q-intro') {
+        // Chaque plan est une animation CSS calée sur l'horloge commune : tout le monde voit la même image
+        const ecoule = C().maintenant() - e.debutIntro;
+        let t0 = 0;
+        const plan = (k, html) => { const d = PLANS[k], debut = t0; t0 += d; return `<section class="iv-plan" style="--d:${d}ms;animation-delay:${debut - ecoule}ms;--t0:${debut - ecoule}ms">${html}</section>`; };
+        const delai = ms => `style="animation-delay:calc(var(--t0) + ${ms}ms)"`;
+        const themes = CATS().slice(1);
+        const ids = Object.keys(MINIS);
+        return `
+          <div class="iv">
+            <div class="eclats"></div>
+            ${plan(0, `<p class="iv-sur" ${delai(200)}>Mesdames et messieurs…</p><h2 class="iv-logo" ${delai(900)}>Le Quiz<span>Ludik</span></h2>`)}
+            ${plan(1, `<p class="iv-titre" ${delai(100)}>3 manches</p>
+              <div class="iv-manches">${MANCHES.map((m, k) => `<div class="iv-manche" ${delai(500 + k * 700)}><b>${k + 1}</b><strong>${m.nom}</strong><small>${['Les plus rapides marquent', 'Un seul gagnant par question', 'Rapide… et gare au malus'][k]}</small></div>`).join('')}</div>`)}
+            ${plan(2, `<p class="iv-titre" ${delai(100)}>${themes.length} thèmes</p>
+              <div class="iv-themes">${themes.map((c, k) => `<span ${delai(300 + k * 110)}>${K.esc(c)}</span>`).join('')}</div>`)}
+            ${plan(3, `<p class="iv-titre" ${delai(100)}>4 jokers</p>
+              <div class="iv-jokers">${JOKERS.map((j, k) => `<div class="iv-joker" ${delai(500 + k * 600)}><b>${j.nom}</b><small>${j.aide.split(/[.…]/)[0]}</small></div>`).join('')}</div>`)}
+            ${plan(4, `<p class="iv-titre" ${delai(100)}>Et entre les manches…</p>
+              <div class="iv-minis">${ids.map((id, k) => `<span ${delai(300 + k * 220)}>${Ludik.MINI_ILLUS?.[id] || ''}</span>`).join('')}</div>
+              <p class="iv-sous" ${delai(2400)}>${ids.length} mini-jeux pour regagner des jokers</p>`)}
+            ${plan(5, `<h2 class="iv-fin" ${delai(100)}>Que le meilleur gagne !</h2>`)}
+          </div>
+          ${hote ? '<button class="lien-btn iv-passer" data-a="qpasser" type="button">Passer l\'intro</button>' : ''}`;
+      }
 
       if (e.phase === 'q-mini-annonce') {
         const lettres = [...'MINI-JEU'].map((l, k) => `<span style="--k:${k}">${l}</span>`).join('');
@@ -979,6 +1008,7 @@
         if (e.phase === 'q-annonce') fanfare([[523, 0], [659, 140], [784, 280], [1047, 420, .35]]);
         if (e.phase === 'q-jokers') fanfare([[392, 0], [523, 120, .25]]);
         if (e.phase === 'q-alarme') fanfare([0, 1, 2, 3, 4, 5, 6, 7].map(k => [k % 2 ? 660 : 880, k * 380, .34]));
+        if (e.phase === 'q-intro') fanfare([[392, 0], [523, 160], [659, 320], [784, 480], [1047, 700, .6], [784, 3300], [1047, 3450, .3], [784, 9300], [1047, 9450, .3], [784, 14100], [1047, 14250, .3], [784, 20100], [1047, 20250, .3], [523, 24900], [659, 25050], [784, 25200], [1047, 25350, .7]]);
         if (e.phase === 'q-mini-annonce') fanfare([[392, 0], [523, 110], [659, 220], [784, 330], [659, 480], [784, 590], [1047, 700, .5]]);
         if (e.phase === 'q-vol') fanfare([[523, 0], [392, 160], [262, 320, .4]]);
       }
@@ -997,7 +1027,7 @@
         return;
       }
       if (e.phase === 'q-mini-intro') { C().minuteur(() => { if (C().maintenant() >= e.fin) { C().arret(); avancer(e); } }, 500); return; }
-      const minute = { 'q-mini-res': e.belle ? BELLE : MINI_RES, 'q-mini-lots': LOTS, 'q-mini-gratte': GRATTE, 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION, 'q-alarme': ALARME, 'q-mini-annonce': ANNONCE_MINI }[e.phase];
+      const minute = { 'q-mini-res': e.belle ? BELLE : MINI_RES, 'q-mini-lots': LOTS, 'q-mini-gratte': GRATTE, 'q-annonce': ANNONCE, 'q-jokers': JOKER, 'q-vol': REVELATION, 'q-correction': CORRECTION, 'q-alarme': ALARME, 'q-mini-annonce': ANNONCE_MINI, 'q-intro': INTRO }[e.phase];
       if (minute && e.pause) return;
       if (minute) {
         let bip = -1;
@@ -1043,6 +1073,7 @@
         if (S().etat.phase !== 'q-mini-intro') return;
         C().ecrire('reponses/' + C().moi, { ok: 1 });
       },
+      qpasser: () => { const e = S().etat; if (e.phase === 'q-intro' && C().hote()) avancer(e); },
       qmini: () => { reg.mini = !reg.mini; C().rafraichir(); },
       qcat: () => { reg.cat = (reg.cat + 1) % CATS().length; C().rafraichir(); },
       qgo: () => {
