@@ -466,6 +466,13 @@ body[data-q=q-alarme] .barre{visibility:hidden}
 .stop-tape{font:400 clamp(36px,12vw,56px)/1 "Bowlby One",Impact,sans-serif;color:#ffd23f;text-shadow:0 4px 0 #040b38}
 .stop.dedans{border-color:#1fbf5f;box-shadow:0 8px 0 #040b38,0 0 30px #1fbf5f}
 .stop.dehors{border-color:#ff4d6d}
+/* Jokers gagnés aux mini-jeux */
+.lots{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.lot{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800}
+.lot small{font-weight:600;opacity:.8}
+.lot-carte{display:grid;place-items:center;min-width:76px;height:96px;padding:0 10px;border-radius:12px;background:linear-gradient(#fff,#ffe9a0);color:#0a1a6e;
+  border:3px solid #040b38;box-shadow:0 6px 0 #040b38,0 0 26px rgba(255,210,63,.7);font:400 22px/1 "Bowlby One",Impact,sans-serif}
+.neuf .lot-carte{animation:carte .8s cubic-bezier(.2,1.5,.4,1) calc(.4s + var(--k)*.25s) both}
 /* Spectateurs d'un mini-jeu */
 .duel{min-height:40vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
 .duel-noms{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
