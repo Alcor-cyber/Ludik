@@ -142,15 +142,16 @@
 
   /* --- Local / en ligne --- */
   function mode(m) {
-    $('#m-local').setAttribute('aria-pressed', m === 'local');
-    $('#m-ligne').setAttribute('aria-pressed', m === 'ligne');
+    $('#vue-mode').hidden = m !== 'mode';
     $('#vue-local').hidden = m !== 'local';
     $('#vue-ligne').hidden = m !== 'ligne';
-    try { localStorage.setItem('ludik.mode', m); } catch {}
+    $('#nav-retour').hidden = m === 'mode';
+    scrollTo(0, 0);
     if (m === 'ligne') window.Ludik.enLigne?.();
   }
   $('#m-local').addEventListener('click', () => mode('local'));
   $('#m-ligne').addEventListener('click', () => mode('ligne'));
+  $('#nav-retour').addEventListener('click', () => mode('mode'));
 
   /* --- API publique pour les jeux --- */
   window.Ludik = {
@@ -171,7 +172,7 @@
 
   /* --- Mise à jour automatique ---
      À chaque modification publiée : augmenter VERSION ici ET dans version.json. */
-  const VERSION = 12;
+  const VERSION = 13;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   async function verifierMaj() {
     try {
@@ -194,9 +195,7 @@
     dessinerJoueurs();
     dessinerJeux();
     if (!data?.vu) ouverture(); else $('#intro').hidden = true;
-    let m = 'local';
-    try { m = localStorage.getItem('ludik.mode') || 'local'; } catch {}
-    if (/^#[A-Z]{4}$/.test(location.hash)) m = 'ligne';
+    const m = /^#[A-Z]{4}$/.test(location.hash) ? 'ligne' : 'mode';
     setTimeout(() => mode(m)); // laisse les scripts des jeux se charger
   }
 

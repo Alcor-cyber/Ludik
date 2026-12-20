@@ -348,7 +348,7 @@
     const e = salle.etat || { phase: 'salon' };
     const jeu = JEUX[salle.jeu] || JEUX.infiltre;
     const liste = ids();
-    const fermer = `<button class="gros clair" data-a="salon" type="button">Retour au salon</button>`;
+    const fermer = `<div class="duo"><button class="gros" data-a="rejouer" type="button">Rejouer</button><button class="gros clair" data-a="salon" type="button">Changer de jeu</button></div>`;
 
     switch (e.phase) {
       case 'salon': {
@@ -575,6 +575,7 @@
     clore: () => reagir(true),
     juge: b => JEUX[salle.jeu].apresDevine(b.dataset.ok === '1'),
     continuer: () => JEUX[salle.jeu].continuer(),
+    rejouer: () => { refTraits.remove(); ACTIONS.lancer(); },
     salon: () => { refTraits.remove(); maj({ phase: 'salon' }, { secrets: null, prive: null }); },
   };
 
