@@ -9,7 +9,7 @@
 {
   const K = Ludik.kit;
   const C = () => Ludik.salleCtx;
-  const TEMPS = [10, 15, 20, 30];
+  const TEMPS = [15, 20, 30, 45, 60];
   const CATS = () => ['Toutes', ...new Set(Ludik.QUIZ.map(q => q.c))];
   const RANG = [1000, 800, 650, 550, 450, 400, 350];
   const ptsRang = r => RANG[r] ?? 300;
