@@ -433,7 +433,7 @@
     if (e.jeu === 'chrono') {
       mj.stop = t;
       const ecart = Math.abs(t - e.debut - e.cible * 1000);
-      return envoyer(ecart, `Écart : ${secondes(ecart)} s`);
+      return envoyer(ecart, `${secondes(t - e.debut)} s (écart ${secondes(ecart)} s)`);
     }
     if (e.jeu === 'memo') {
       const b = ev.target.closest('.pad');
@@ -457,7 +457,7 @@
   Ludik.quizMiniBot = e => {
     const r = (a, b) => a + Math.random() * (b - a);
     if (e.jeu === 'buzzer') { const ms = r(220, 650); return { delai: e.vert - e.debut + ms, v: ms, txt: `${Math.round(ms)} ms` }; }
-    if (e.jeu === 'chrono') { const ec = r(100, 2500); return { delai: e.cible * 1000 + r(-2000, 2000), v: ec, txt: `Écart : ${secondes(ec)} s` }; }
+    if (e.jeu === 'chrono') { const ec = r(-2500, 2500); return { delai: e.cible * 1000 + ec, v: Math.abs(ec), txt: `${secondes(e.cible * 1000 + ec)} s (écart ${secondes(Math.abs(ec))} s)` }; }
     if (EXT[e.jeu]) return EXT[e.jeu].bot(r);
     if (e.jeu === 'memo') { const k = Math.floor(r(3, 9)); return { delai: r(15000, 40000), v: (100 - k) * 1e6 + 30000, txt: `${k} couleurs retenues` }; }
     const s = r(14000, 30000); return { delai: s, v: s, txt: `20 cibles en ${secondes(s)} s` };
