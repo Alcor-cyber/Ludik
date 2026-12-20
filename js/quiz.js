@@ -194,6 +194,8 @@
         const parPartie = par * 3;
         choisies = Array.from({ length: reg.parties }, (_, i) => choisies.slice(i * parPartie, (i + 1) * parPartie).sort((a, b) => a.d - b.d)).flat();
       }
+      // Salle TEST : toujours la même question factice, pour ne rien dévoiler de la vraie banque
+      if (S().test) choisies = choisies.map((_, k) => ({ c: 'Test', d: [1, 2, 3][k % 3], q: `Question test n° ${k + 1} : choisissez « Bonne réponse ».`, r: ['Bonne réponse', 'Mauvaise réponse', 'Autre erreur', 'Toujours faux'] }));
       const qs = choisies.map(q => {
         const ordre = K.melanger([0, 1, 2, 3]);
         return { q: q.q, c: q.c, d: q.d, choix: ordre.map(i => q.r[i]), bonne: ordre.indexOf(0) };
