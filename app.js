@@ -65,16 +65,12 @@
   /* --- Ouverture --- */
   function ouverture() {
     const intro = $('#intro');
-    intro.classList.remove('fin');
-    intro.hidden = false;
-    // relance les animations
-    intro.querySelectorAll('*').forEach(e => { e.style.animation = 'none'; e.offsetHeight; e.style.animation = ''; });
     let fini = false;
     const finir = () => {
       if (fini) return;
       fini = true;
       intro.classList.add('fin');
-      setTimeout(() => { intro.hidden = true; }, 560);
+      setTimeout(() => { intro.hidden = true; }, 480);
     };
     const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const t = setTimeout(finir, reduit ? 600 : 2900);

@@ -25,7 +25,8 @@ button{cursor:pointer}
 /* ---------- Ouverture ---------- */
 #intro{position:fixed;inset:0;z-index:50;background:var(--fond);display:grid;place-items:center;overflow:hidden;cursor:pointer;
   background-image:radial-gradient(circle at 50% 45%,light-dark(#ffe27a,#2a2213) 0,transparent 60%)}
-#intro.fin{animation:leve .55s cubic-bezier(.7,0,.3,1) forwards}
+#intro{animation:leve .55s cubic-bezier(.7,0,.3,1) 2.9s forwards}
+#intro.fin{animation:leve .45s cubic-bezier(.7,0,.3,1) forwards}
 @keyframes leve{to{transform:translateY(-100%)}}
 .tapis{position:relative;width:min(92vw,560px);aspect-ratio:1.25;display:grid;place-items:center}
 .tuiles{display:flex;gap:clamp(6px,1.6vw,12px);position:relative;z-index:3}
