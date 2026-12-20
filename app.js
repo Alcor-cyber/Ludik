@@ -28,7 +28,6 @@
     $('#joueurs').innerHTML = joueurs.length
       ? joueurs.map((j, i) => `<li>${esc(j)}<button type="button" data-i="${i}" aria-label="Retirer ${esc(j)}">×</button></li>`).join('')
       : '<li class="vide">Personne à table. Ambiance feutrée.</li>';
-    $('#compte').textContent = pluriel(joueurs.length, 'joueur');
   }
 
   function dessinerJeux() {
@@ -115,7 +114,7 @@
 
   /* --- Mise à jour automatique ---
      À chaque modification publiée : augmenter VERSION ici ET dans version.json. */
-  const VERSION = 6;
+  const VERSION = 7;
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   async function verifierMaj() {
     try {
