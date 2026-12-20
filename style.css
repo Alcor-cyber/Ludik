@@ -479,6 +479,16 @@ body[data-q=q-alarme] .barre{visibility:hidden}
 .compteur-mouton b{min-width:2.2em;font:400 48px/1 "Bowlby One",Impact,sans-serif;color:#ffd23f}
 .compteur-mouton .gros{flex-basis:100%;max-width:260px}
 
+/* Chrono aveugle : résultats */
+.res-chrono{flex:none!important;display:flex;flex-direction:column;align-items:flex-end;line-height:1.1}
+.res-chrono b{font:400 22px/1 "Bowlby One",Impact,sans-serif;padding:5px 10px;border-radius:9px;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.res-chrono small{font-size:12px;font-weight:700;opacity:.8;margin-top:3px}
+.temps-or{background:linear-gradient(135deg,#fff1a8,#ffc400 45%,#c99700);color:#3a2a00!important;text-shadow:none!important;box-shadow:inset 0 0 0 2px #8a6500,0 0 14px rgba(255,210,63,.8)}
+.temps-vert-clair{background:#5fd98b}
+.temps-vert{background:#13843f}
+.temps-orange{background:#ff8a1f}
+.temps-rouge{background:#c4122f}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}
 }

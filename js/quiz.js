@@ -296,9 +296,15 @@
     return e;
   }
 
+  /* Chrono aveugle : le temps obtenu en grand, coloré selon l'écart */
+  function resChrono(x) {
+    const niv = x.v <= 100 ? 'or' : x.v <= 200 ? 'vert-clair' : x.v <= 500 ? 'vert' : x.v <= 1000 ? 'orange' : 'rouge';
+    return `<span class="res-chrono"><b class="temps-${niv}">${secondes(x.temps)} s</b><small>écart ${secondes(x.v)} s</small></span>`;
+  }
+
   function miniResultat(e) {
     const r = S().reponses || {};
-    const res = e.joueurs.map(id => ({ id, v: r[id]?.v ?? 2e9, txt: r[id]?.txt || 'Pas de participation' })).sort((a, b) => a.v - b.v);
+    const res = e.joueurs.map(id => ({ id, v: r[id]?.v ?? 2e9, txt: r[id]?.txt || 'Pas de participation', ...(r[id]?.temps != null && { temps: r[id].temps }) })).sort((a, b) => a.v - b.v);
     const gagnants = res[0] && res[0].v < 1e9 ? res.filter(x => x.v === res[0].v).map(x => x.id) : [];
     C().maj({ ...e, phase: 'q-mini-res', res, gagnants, fin: C().maintenant() + MINI_RES });
   }
@@ -316,10 +322,10 @@
 
   /* Ce que joue chaque téléphone, en local */
   let mj = {};
-  function envoyer(v, txt) {
+  function envoyer(v, txt, extra = {}) {
     if (mj.fini) return;
     mj.fini = true; mj.txt = txt;
-    C().ecrire('reponses/' + C().moi, { v, txt });
+    C().ecrire('reponses/' + C().moi, { v, txt, ...extra });
   }
 
   function vueMini(e) {
@@ -433,7 +439,7 @@
     if (e.jeu === 'chrono') {
       mj.stop = t;
       const ecart = Math.abs(t - e.debut - e.cible * 1000);
-      return envoyer(ecart, `${secondes(t - e.debut)} s (écart ${secondes(ecart)} s)`);
+      return envoyer(ecart, `${secondes(t - e.debut)} s (écart ${secondes(ecart)} s)`, { temps: Math.round(t - e.debut) });
     }
     if (e.jeu === 'memo') {
       const b = ev.target.closest('.pad');
@@ -457,7 +463,7 @@
   Ludik.quizMiniBot = e => {
     const r = (a, b) => a + Math.random() * (b - a);
     if (e.jeu === 'buzzer') { const ms = r(220, 650); return { delai: e.vert - e.debut + ms, v: ms, txt: `${Math.round(ms)} ms` }; }
-    if (e.jeu === 'chrono') { const ec = r(-2500, 2500); return { delai: e.cible * 1000 + ec, v: Math.abs(ec), txt: `${secondes(e.cible * 1000 + ec)} s (écart ${secondes(Math.abs(ec))} s)` }; }
+    if (e.jeu === 'chrono') { const ec = r(-2500, 2500); return { delai: e.cible * 1000 + ec, v: Math.abs(ec), temps: Math.round(e.cible * 1000 + ec), txt: `${secondes(e.cible * 1000 + ec)} s (écart ${secondes(Math.abs(ec))} s)` }; }
     if (EXT[e.jeu]) return EXT[e.jeu].bot(r);
     if (e.jeu === 'memo') { const k = Math.floor(r(3, 9)); return { delai: r(15000, 40000), v: (100 - k) * 1e6 + 30000, txt: `${k} couleurs retenues` }; }
     const s = r(14000, 30000); return { delai: s, v: s, txt: `20 cibles en ${secondes(s)} s` };
@@ -632,7 +638,7 @@
           ${e.jeu === 'moutons' ? `<p class="badge-joker">Il y avait ${moutonsN(e)} moutons.</p>` : ''}
           ${e.solo ? '' : noms.length > 1 ? `<p>${noms.join(' et ')} récupèrent chacun un joker.</p>` : noms.length ? `<p>${noms[0]} récupère un joker.</p>` : ''}
           ${choix}
-          <ol class="classement">${e.res.map(x => `<li class="${x.id === moi ? 'moi' : ''}"><span>${nom(x.id)}</span><b>${K.esc(x.txt)}</b></li>`).join('')}</ol>
+          <ol class="classement">${e.res.map(x => `<li class="${x.id === moi ? 'moi' : ''}"><span>${nom(x.id)}</span>${x.temps != null ? resChrono(x) : `<b>${K.esc(x.txt)}</b>`}</li>`).join('')}</ol>
           ${(e.gagnants || []).filter(id => id !== moi && r[id]?.rech).map(id => attente(`${nom(id)} récupère son joker ${JOKERS.find(j => j.id === r[id].rech).nom}.`)).join('')}
           ${compteur}`;
       }
