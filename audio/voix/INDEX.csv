@@ -1049,13 +1049,13 @@ r/q15l3k0t;audio/voix/r/q15l3k0t.mp3;réponse;Culture générale;3;La bonne rép
 q/q188t49j;audio/voix/q/q188t49j.mp3;question;Culture générale;3;Quelle est la devise de la ville de Paris ?;non
 r/q188t49j;audio/voix/r/q188t49j.mp3;réponse;Culture générale;3;La bonne réponse était : Fluctuat nec mergitur !;non
 q/q18vnd2r;audio/voix/q/q18vnd2r.mp3;question;Culture générale;2;Quelle pierre précieuse est la plus dure ?;oui
-r/q18vnd2r;audio/voix/r/q18vnd2r.mp3;réponse;Culture générale;2;La bonne réponse était : Le diamant !;non
+r/q18vnd2r;audio/voix/r/q18vnd2r.mp3;réponse;Culture générale;2;La bonne réponse était : Le diamant !;oui
 q/q19f4xod;audio/voix/q/q19f4xod.mp3;question;Culture générale;2;Combien de cartes compte un jeu de belote ?;oui
 r/q19f4xod;audio/voix/r/q19f4xod.mp3;réponse;Culture générale;2;La bonne réponse était : 32 !;oui
 q/q19smqyi;audio/voix/q/q19smqyi.mp3;question;Culture générale;1;Combien de mois ont 31 jours dans l'année ?;non
 r/q19smqyi;audio/voix/r/q19smqyi.mp3;réponse;Culture générale;1;La bonne réponse était : 7 !;non
 q/q19u6kr7;audio/voix/q/q19u6kr7.mp3;question;Culture générale;2;Quel jour de la semaine porte le nom de la planète Mars ?;oui
-r/q19u6kr7;audio/voix/r/q19u6kr7.mp3;réponse;Culture générale;2;La bonne réponse était : Mardi !;non
+r/q19u6kr7;audio/voix/r/q19u6kr7.mp3;réponse;Culture générale;2;La bonne réponse était : Mardi !;oui
 q/q1a3y5zt;audio/voix/q/q1a3y5zt.mp3;question;Culture générale;1;Combien Paris compte-t-il d'arrondissements ?;oui
 r/q1a3y5zt;audio/voix/r/q1a3y5zt.mp3;réponse;Culture générale;1;La bonne réponse était : 20 !;oui
 q/q1bqg8ow;audio/voix/q/q1bqg8ow.mp3;question;Culture générale;2;Quel mois compte le moins de jours ?;non
@@ -1164,7 +1164,7 @@ q/qhleqlk;audio/voix/q/qhleqlk.mp3;question;Culture générale;1;Combien de rois
 r/qhleqlk;audio/voix/r/qhleqlk.mp3;réponse;Culture générale;1;La bonne réponse était : 4 !;non
 q/qi651br;audio/voix/q/qi651br.mp3;question;Culture générale;1;Combien d'années dure le mandat du président de la République française ?;oui
 r/qi651br;audio/voix/r/qi651br.mp3;réponse;Culture générale;1;La bonne réponse était : 5 ans !;oui
-q/qiamd1k;audio/voix/q/qiamd1k.mp3;question;Culture générale;3;Combien de lettres compte l'alphabet grec ?;non
+q/qiamd1k;audio/voix/q/qiamd1k.mp3;question;Culture générale;3;Combien de lettres compte l'alphabet grec ?;oui
 r/qiamd1k;audio/voix/r/qiamd1k.mp3;réponse;Culture générale;3;La bonne réponse était : 24 !;oui
 q/qills3e;audio/voix/q/qills3e.mp3;question;Culture générale;1;Combien de jours compte une année bissextile ?;oui
 r/qills3e;audio/voix/r/qills3e.mp3;réponse;Culture générale;1;La bonne réponse était : 366 !;oui
@@ -1368,22 +1368,22 @@ q/q10doj5p;audio/voix/q/q10doj5p.mp3;question;Géographie;2;Dans quelle région 
 r/q10doj5p;audio/voix/r/q10doj5p.mp3;réponse;Géographie;2;La bonne réponse était : La Normandie !;non
 q/q11pc6x7;audio/voix/q/q11pc6x7.mp3;question;Géographie;3;Quelle île est la plus grande du monde ?;non
 r/q11pc6x7;audio/voix/r/q11pc6x7.mp3;réponse;Géographie;3;La bonne réponse était : Le Groenland !;non
-q/q125yw1g;audio/voix/q/q125yw1g.mp3;question;Géographie;2;Combien de départements compte la France métropolitaine ?;non
-r/q125yw1g;audio/voix/r/q125yw1g.mp3;réponse;Géographie;2;La bonne réponse était : 96 !;non
-q/q12vjezz;audio/voix/q/q12vjezz.mp3;question;Géographie;2;Quelle est la capitale du Canada ?;non
-r/q12vjezz;audio/voix/r/q12vjezz.mp3;réponse;Géographie;2;La bonne réponse était : Ottawa !;non
+q/q125yw1g;audio/voix/q/q125yw1g.mp3;question;Géographie;2;Combien de départements compte la France métropolitaine ?;oui
+r/q125yw1g;audio/voix/r/q125yw1g.mp3;réponse;Géographie;2;La bonne réponse était : 96 !;oui
+q/q12vjezz;audio/voix/q/q12vjezz.mp3;question;Géographie;2;Quelle est la capitale du Canada ?;oui
+r/q12vjezz;audio/voix/r/q12vjezz.mp3;réponse;Géographie;2;La bonne réponse était : Ottawa !;oui
 q/q13irahp;audio/voix/q/q13irahp.mp3;question;Géographie;3;Quel est le point culminant de l'Amérique du Sud ?;non
 r/q13irahp;audio/voix/r/q13irahp.mp3;réponse;Géographie;3;La bonne réponse était : L'Aconcagua !;non
-q/q14hw5k8;audio/voix/q/q14hw5k8.mp3;question;Géographie;2;Dans quelle ville se trouve la Sagrada Família ?;non
-r/q14hw5k8;audio/voix/r/q14hw5k8.mp3;réponse;Géographie;2;La bonne réponse était : Barcelone !;non
+q/q14hw5k8;audio/voix/q/q14hw5k8.mp3;question;Géographie;2;Dans quelle ville se trouve la Sagrada Família ?;oui
+r/q14hw5k8;audio/voix/r/q14hw5k8.mp3;réponse;Géographie;2;La bonne réponse était : Barcelone !;oui
 q/q14i6cu5;audio/voix/q/q14i6cu5.mp3;question;Géographie;2;Quel est le plus grand lac naturel de France métropolitaine, partagé avec la Suisse ?;non
 r/q14i6cu5;audio/voix/r/q14i6cu5.mp3;réponse;Géographie;2;La bonne réponse était : Le lac Léman !;non
 q/q14iahi6;audio/voix/q/q14iahi6.mp3;question;Géographie;3;Quel est le plus long fleuve d'Europe ?;non
 r/q14iahi6;audio/voix/r/q14iahi6.mp3;réponse;Géographie;3;La bonne réponse était : La Volga !;non
-q/q14s48e7;audio/voix/q/q14s48e7.mp3;question;Géographie;2;Quel est le pays le plus peuplé d'Afrique ?;non
-r/q14s48e7;audio/voix/r/q14s48e7.mp3;réponse;Géographie;2;La bonne réponse était : Le Nigeria !;non
-q/q15ha9xu;audio/voix/q/q15ha9xu.mp3;question;Géographie;1;Quel est le plus grand océan ?;non
-r/q15ha9xu;audio/voix/r/q15ha9xu.mp3;réponse;Géographie;1;La bonne réponse était : Le Pacifique !;non
+q/q14s48e7;audio/voix/q/q14s48e7.mp3;question;Géographie;2;Quel est le pays le plus peuplé d'Afrique ?;oui
+r/q14s48e7;audio/voix/r/q14s48e7.mp3;réponse;Géographie;2;La bonne réponse était : Le Nigeria !;oui
+q/q15ha9xu;audio/voix/q/q15ha9xu.mp3;question;Géographie;1;Quel est le plus grand océan ?;oui
+r/q15ha9xu;audio/voix/r/q15ha9xu.mp3;réponse;Géographie;1;La bonne réponse était : Le Pacifique !;oui
 q/q169zumn;audio/voix/q/q169zumn.mp3;question;Géographie;3;Quelle ville française est la plus peuplée après Paris, Marseille et Lyon ?;non
 r/q169zumn;audio/voix/r/q169zumn.mp3;réponse;Géographie;3;La bonne réponse était : Toulouse !;non
 q/q16jspt6;audio/voix/q/q16jspt6.mp3;question;Géographie;2;Quelle est la capitale de la Hongrie ?;non
@@ -1392,40 +1392,40 @@ q/q19g7zlw;audio/voix/q/q19g7zlw.mp3;question;Géographie;2;Quelle est la capita
 r/q19g7zlw;audio/voix/r/q19g7zlw.mp3;réponse;Géographie;2;La bonne réponse était : Reykjavik !;non
 q/q19s4izw;audio/voix/q/q19s4izw.mp3;question;Géographie;3;Quelle est la capitale du Bhoutan ?;non
 r/q19s4izw;audio/voix/r/q19s4izw.mp3;réponse;Géographie;3;La bonne réponse était : Thimphou !;non
-q/q19yj261;audio/voix/q/q19yj261.mp3;question;Géographie;1;Quel est le plus long fleuve de France ?;non
+q/q19yj261;audio/voix/q/q19yj261.mp3;question;Géographie;1;Quel est le plus long fleuve de France ?;oui
 r/q19yj261;audio/voix/r/q19yj261.mp3;réponse;Géographie;1;La bonne réponse était : La Loire !;oui
 q/q1a8v75h;audio/voix/q/q1a8v75h.mp3;question;Géographie;3;Quelle est la capitale du Maroc ?;non
 r/q1a8v75h;audio/voix/r/q1a8v75h.mp3;réponse;Géographie;3;La bonne réponse était : Rabat !;non
 q/q1ao2b5q;audio/voix/q/q1ao2b5q.mp3;question;Géographie;3;Quelle est la capitale de la Mongolie ?;non
 r/q1ao2b5q;audio/voix/r/q1ao2b5q.mp3;réponse;Géographie;3;La bonne réponse était : Oulan-Bator !;non
-q/q1cky6ad;audio/voix/q/q1cky6ad.mp3;question;Géographie;2;Quelle est la capitale de la Norvège ?;non
-r/q1cky6ad;audio/voix/r/q1cky6ad.mp3;réponse;Géographie;2;La bonne réponse était : Oslo !;non
+q/q1cky6ad;audio/voix/q/q1cky6ad.mp3;question;Géographie;2;Quelle est la capitale de la Norvège ?;oui
+r/q1cky6ad;audio/voix/r/q1cky6ad.mp3;réponse;Géographie;2;La bonne réponse était : Oslo !;oui
 q/q1ek2a7w;audio/voix/q/q1ek2a7w.mp3;question;Géographie;2;Quelle est la capitale de l'Écosse ?;non
-r/q1ek2a7w;audio/voix/r/q1ek2a7w.mp3;réponse;Géographie;2;La bonne réponse était : Édimbourg !;non
-q/q1euul45;audio/voix/q/q1euul45.mp3;question;Géographie;1;Dans quel pays se trouve Marrakech ?;non
-r/q1euul45;audio/voix/r/q1euul45.mp3;réponse;Géographie;1;La bonne réponse était : Le Maroc !;non
+r/q1ek2a7w;audio/voix/r/q1ek2a7w.mp3;réponse;Géographie;2;La bonne réponse était : Édimbourg !;oui
+q/q1euul45;audio/voix/q/q1euul45.mp3;question;Géographie;1;Dans quel pays se trouve Marrakech ?;oui
+r/q1euul45;audio/voix/r/q1euul45.mp3;réponse;Géographie;1;La bonne réponse était : Le Maroc !;oui
 q/q1grl8o0;audio/voix/q/q1grl8o0.mp3;question;Géographie;3;Dans quel département se trouve le mont Saint-Michel ?;non
 r/q1grl8o0;audio/voix/r/q1grl8o0.mp3;réponse;Géographie;3;La bonne réponse était : La Manche !;non
 q/q1gx0sgi;audio/voix/q/q1gx0sgi.mp3;question;Géographie;3;Quel est le plus haut sommet des Pyrénées ?;non
 r/q1gx0sgi;audio/voix/r/q1gx0sgi.mp3;réponse;Géographie;3;La bonne réponse était : L'Aneto !;non
 q/q1gxsjyn;audio/voix/q/q1gxsjyn.mp3;question;Géographie;3;Quelle est la capitale du Paraguay ?;non
 r/q1gxsjyn;audio/voix/r/q1gxsjyn.mp3;réponse;Géographie;3;La bonne réponse était : Asunción !;non
-q/q1h3y79v;audio/voix/q/q1h3y79v.mp3;question;Géographie;1;Quelle ville est surnommée « la Ville rose » ?;non
-r/q1h3y79v;audio/voix/r/q1h3y79v.mp3;réponse;Géographie;1;La bonne réponse était : Toulouse !;non
-q/q1i081lp;audio/voix/q/q1i081lp.mp3;question;Géographie;2;Quel est le plus haut sommet d'Afrique ?;non
-r/q1i081lp;audio/voix/r/q1i081lp.mp3;réponse;Géographie;2;La bonne réponse était : Le Kilimandjaro !;non
+q/q1h3y79v;audio/voix/q/q1h3y79v.mp3;question;Géographie;1;Quelle ville est surnommée « la Ville rose » ?;oui
+r/q1h3y79v;audio/voix/r/q1h3y79v.mp3;réponse;Géographie;1;La bonne réponse était : Toulouse !;oui
+q/q1i081lp;audio/voix/q/q1i081lp.mp3;question;Géographie;2;Quel est le plus haut sommet d'Afrique ?;oui
+r/q1i081lp;audio/voix/r/q1i081lp.mp3;réponse;Géographie;2;La bonne réponse était : Le Kilimandjaro !;oui
 q/q1i95zkf;audio/voix/q/q1i95zkf.mp3;question;Géographie;3;Quel est le plus grand désert froid du monde ?;non
 r/q1i95zkf;audio/voix/r/q1i95zkf.mp3;réponse;Géographie;3;La bonne réponse était : L'Antarctique !;non
 q/q1idjd5t;audio/voix/q/q1idjd5t.mp3;question;Géographie;3;Quelle mer borde la ville d'Odessa ?;non
 r/q1idjd5t;audio/voix/r/q1idjd5t.mp3;réponse;Géographie;3;La bonne réponse était : La mer Noire !;non
-q/q1ioel4m;audio/voix/q/q1ioel4m.mp3;question;Géographie;2;Combien de régions compte la France métropolitaine depuis 2016 ?;non
-r/q1ioel4m;audio/voix/r/q1ioel4m.mp3;réponse;Géographie;2;La bonne réponse était : 13 !;non
-q/q1iuv4cv;audio/voix/q/q1iuv4cv.mp3;question;Géographie;1;Quel est le plus grand pays du monde par sa superficie ?;non
-r/q1iuv4cv;audio/voix/r/q1iuv4cv.mp3;réponse;Géographie;1;La bonne réponse était : La Russie !;non
+q/q1ioel4m;audio/voix/q/q1ioel4m.mp3;question;Géographie;2;Combien de régions compte la France métropolitaine depuis 2016 ?;oui
+r/q1ioel4m;audio/voix/r/q1ioel4m.mp3;réponse;Géographie;2;La bonne réponse était : 13 !;oui
+q/q1iuv4cv;audio/voix/q/q1iuv4cv.mp3;question;Géographie;1;Quel est le plus grand pays du monde par sa superficie ?;oui
+r/q1iuv4cv;audio/voix/r/q1iuv4cv.mp3;réponse;Géographie;1;La bonne réponse était : La Russie !;oui
 q/q1j0nzow;audio/voix/q/q1j0nzow.mp3;question;Géographie;3;Combien de pays membres compte l'Union européenne depuis 2020 ?;non
 r/q1j0nzow;audio/voix/r/q1j0nzow.mp3;réponse;Géographie;3;La bonne réponse était : 27 !;non
-q/q1k0lf72;audio/voix/q/q1k0lf72.mp3;question;Géographie;3;Dans quel pays se trouve Tombouctou ?;non
-r/q1k0lf72;audio/voix/r/q1k0lf72.mp3;réponse;Géographie;3;La bonne réponse était : Le Mali !;non
+q/q1k0lf72;audio/voix/q/q1k0lf72.mp3;question;Géographie;3;Dans quel pays se trouve Tombouctou ?;oui
+r/q1k0lf72;audio/voix/r/q1k0lf72.mp3;réponse;Géographie;3;La bonne réponse était : Le Mali !;oui
 q/q1ksiio;audio/voix/q/q1ksiio.mp3;question;Géographie;3;Quelle est la capitale de la Bolivie, siège du gouvernement ?;non
 r/q1ksiio;audio/voix/r/q1ksiio.mp3;réponse;Géographie;3;La bonne réponse était : La Paz !;non
 q/q1kv9te3;audio/voix/q/q1kv9te3.mp3;question;Géographie;3;Quelle ville est traversée par le Bosphore ?;non
@@ -1436,54 +1436,54 @@ q/q1lqf5yj;audio/voix/q/q1lqf5yj.mp3;question;Géographie;3;Quel fleuve traverse
 r/q1lqf5yj;audio/voix/r/q1lqf5yj.mp3;réponse;Géographie;3;La bonne réponse était : Le Tigre !;non
 q/q1mldat9;audio/voix/q/q1mldat9.mp3;question;Géographie;3;Quel archipel français se trouve au large de Terre-Neuve ?;non
 r/q1mldat9;audio/voix/r/q1mldat9.mp3;réponse;Géographie;3;La bonne réponse était : Saint-Pierre-et-Miquelon !;non
-q/q1n1xduq;audio/voix/q/q1n1xduq.mp3;question;Géographie;1;Quel est le plus grand désert chaud du monde ?;non
-r/q1n1xduq;audio/voix/r/q1n1xduq.mp3;réponse;Géographie;1;La bonne réponse était : Le Sahara !;non
-q/q1nmrj8f;audio/voix/q/q1nmrj8f.mp3;question;Géographie;1;Quel est le plus haut sommet du monde ?;non
-r/q1nmrj8f;audio/voix/r/q1nmrj8f.mp3;réponse;Géographie;1;La bonne réponse était : L'Everest !;non
+q/q1n1xduq;audio/voix/q/q1n1xduq.mp3;question;Géographie;1;Quel est le plus grand désert chaud du monde ?;oui
+r/q1n1xduq;audio/voix/r/q1n1xduq.mp3;réponse;Géographie;1;La bonne réponse était : Le Sahara !;oui
+q/q1nmrj8f;audio/voix/q/q1nmrj8f.mp3;question;Géographie;1;Quel est le plus haut sommet du monde ?;oui
+r/q1nmrj8f;audio/voix/r/q1nmrj8f.mp3;réponse;Géographie;1;La bonne réponse était : L'Everest !;oui
 q/q1qiznny;audio/voix/q/q1qiznny.mp3;question;Géographie;2;Quel fleuve forme une grande partie de la frontière entre la France et l'Allemagne ?;non
 r/q1qiznny;audio/voix/r/q1qiznny.mp3;réponse;Géographie;2;La bonne réponse était : Le Rhin !;non
-q/q1toz2eb;audio/voix/q/q1toz2eb.mp3;question;Géographie;2;Sur quelle île se trouve le piton de la Fournaise ?;non
-r/q1toz2eb;audio/voix/r/q1toz2eb.mp3;réponse;Géographie;2;La bonne réponse était : La Réunion !;non
+q/q1toz2eb;audio/voix/q/q1toz2eb.mp3;question;Géographie;2;Sur quelle île se trouve le piton de la Fournaise ?;oui
+r/q1toz2eb;audio/voix/r/q1toz2eb.mp3;réponse;Géographie;2;La bonne réponse était : La Réunion !;oui
 q/q1ucdrn;audio/voix/q/q1ucdrn.mp3;question;Géographie;3;Quelle est la capitale de l'Éthiopie ?;non
 r/q1ucdrn;audio/voix/r/q1ucdrn.mp3;réponse;Géographie;3;La bonne réponse était : Addis-Abeba !;non
-q/q1vjije9;audio/voix/q/q1vjije9.mp3;question;Géographie;3;Quel pays compte le plus d'îles au monde ?;non
-r/q1vjije9;audio/voix/r/q1vjije9.mp3;réponse;Géographie;3;La bonne réponse était : La Suède !;non
+q/q1vjije9;audio/voix/q/q1vjije9.mp3;question;Géographie;3;Quel pays compte le plus d'îles au monde ?;oui
+r/q1vjije9;audio/voix/r/q1vjije9.mp3;réponse;Géographie;3;La bonne réponse était : La Suède !;oui
 q/q1vmzz48;audio/voix/q/q1vmzz48.mp3;question;Géographie;1;Dans quel pays se trouve la ville de New York ?;non
 r/q1vmzz48;audio/voix/r/q1vmzz48.mp3;réponse;Géographie;1;La bonne réponse était : Les États-Unis !;non
 q/q1wfyo3u;audio/voix/q/q1wfyo3u.mp3;question;Géographie;2;Quelle est la capitale de l'Égypte ?;non
 r/q1wfyo3u;audio/voix/r/q1wfyo3u.mp3;réponse;Géographie;2;La bonne réponse était : Le Caire !;non
 q/q1wuat16;audio/voix/q/q1wuat16.mp3;question;Géographie;1;Quel est le plus haut sommet des Alpes ?;oui
-r/q1wuat16;audio/voix/r/q1wuat16.mp3;réponse;Géographie;1;La bonne réponse était : Le mont Blanc !;non
-q/q1wv77h4;audio/voix/q/q1wv77h4.mp3;question;Géographie;1;Quel pays est surnommé « le pays du Soleil-Levant » ?;non
-r/q1wv77h4;audio/voix/r/q1wv77h4.mp3;réponse;Géographie;1;La bonne réponse était : Le Japon !;non
+r/q1wuat16;audio/voix/r/q1wuat16.mp3;réponse;Géographie;1;La bonne réponse était : Le mont Blanc !;oui
+q/q1wv77h4;audio/voix/q/q1wv77h4.mp3;question;Géographie;1;Quel pays est surnommé « le pays du Soleil-Levant » ?;oui
+r/q1wv77h4;audio/voix/r/q1wv77h4.mp3;réponse;Géographie;1;La bonne réponse était : Le Japon !;oui
 q/q1ymog6v;audio/voix/q/q1ymog6v.mp3;question;Géographie;2;Quel fleuve traverse Paris ?;non
 r/q1ymog6v;audio/voix/r/q1ymog6v.mp3;réponse;Géographie;2;La bonne réponse était : La Seine !;non
 q/q1yp4yfe;audio/voix/q/q1yp4yfe.mp3;question;Géographie;2;Quelle est la capitale de la Pologne ?;non
 r/q1yp4yfe;audio/voix/r/q1yp4yfe.mp3;réponse;Géographie;2;La bonne réponse était : Varsovie !;non
-q/q2tfdat;audio/voix/q/q2tfdat.mp3;question;Géographie;1;Dans quelle mer flotte-t-on sans effort tant elle est salée ?;non
-r/q2tfdat;audio/voix/r/q2tfdat.mp3;réponse;Géographie;1;La bonne réponse était : La mer Morte !;non
-q/q4ea3do;audio/voix/q/q4ea3do.mp3;question;Géographie;1;Combien d'États composent les États-Unis ?;non
-r/q4ea3do;audio/voix/r/q4ea3do.mp3;réponse;Géographie;1;La bonne réponse était : 50 !;non
-q/q4tcdii;audio/voix/q/q4tcdii.mp3;question;Géographie;1;Quelle ville est traversée par le Grand Canal ?;non
-r/q4tcdii;audio/voix/r/q4tcdii.mp3;réponse;Géographie;1;La bonne réponse était : Venise !;non
+q/q2tfdat;audio/voix/q/q2tfdat.mp3;question;Géographie;1;Dans quelle mer flotte-t-on sans effort tant elle est salée ?;oui
+r/q2tfdat;audio/voix/r/q2tfdat.mp3;réponse;Géographie;1;La bonne réponse était : La mer Morte !;oui
+q/q4ea3do;audio/voix/q/q4ea3do.mp3;question;Géographie;1;Combien d'États composent les États-Unis ?;oui
+r/q4ea3do;audio/voix/r/q4ea3do.mp3;réponse;Géographie;1;La bonne réponse était : 50 !;oui
+q/q4tcdii;audio/voix/q/q4tcdii.mp3;question;Géographie;1;Quelle ville est traversée par le Grand Canal ?;oui
+r/q4tcdii;audio/voix/r/q4tcdii.mp3;réponse;Géographie;1;La bonne réponse était : Venise !;oui
 q/q4tdebx;audio/voix/q/q4tdebx.mp3;question;Géographie;2;Quel est le plus grand pays d'Afrique par sa superficie ?;non
 r/q4tdebx;audio/voix/r/q4tdebx.mp3;réponse;Géographie;2;La bonne réponse était : L'Algérie !;non
 q/q5o3fko;audio/voix/q/q5o3fko.mp3;question;Géographie;3;Quelle est la capitale de la Tanzanie ?;non
 r/q5o3fko;audio/voix/r/q5o3fko.mp3;réponse;Géographie;3;La bonne réponse était : Dodoma !;non
-q/q602bht;audio/voix/q/q602bht.mp3;question;Géographie;2;Quel détroit sépare l'Espagne du Maroc ?;non
-r/q602bht;audio/voix/r/q602bht.mp3;réponse;Géographie;2;La bonne réponse était : Le détroit de Gibraltar !;non
+q/q602bht;audio/voix/q/q602bht.mp3;question;Géographie;2;Quel détroit sépare l'Espagne du Maroc ?;oui
+r/q602bht;audio/voix/r/q602bht.mp3;réponse;Géographie;2;La bonne réponse était : Le détroit de Gibraltar !;oui
 q/q68vf9f;audio/voix/q/q68vf9f.mp3;question;Géographie;2;Entre quels deux pays se trouve Andorre ?;non
 r/q68vf9f;audio/voix/r/q68vf9f.mp3;réponse;Géographie;2;La bonne réponse était : La France et l'Espagne !;non
-q/q6np8d7;audio/voix/q/q6np8d7.mp3;question;Géographie;1;Quelle chaîne de montagnes sépare la France de l'Espagne ?;non
-r/q6np8d7;audio/voix/r/q6np8d7.mp3;réponse;Géographie;1;La bonne réponse était : Les Pyrénées !;non
+q/q6np8d7;audio/voix/q/q6np8d7.mp3;question;Géographie;1;Quelle chaîne de montagnes sépare la France de l'Espagne ?;oui
+r/q6np8d7;audio/voix/r/q6np8d7.mp3;réponse;Géographie;1;La bonne réponse était : Les Pyrénées !;oui
 q/q83cj14;audio/voix/q/q83cj14.mp3;question;Géographie;1;Quelle est la capitale de l'Allemagne ?;non
 r/q83cj14;audio/voix/r/q83cj14.mp3;réponse;Géographie;1;La bonne réponse était : Berlin !;non
 q/q89vzru;audio/voix/q/q89vzru.mp3;question;Géographie;2;Dans quelle ville se rejoignent le Rhône et la Saône ?;non
 r/q89vzru;audio/voix/r/q89vzru.mp3;réponse;Géographie;2;La bonne réponse était : Lyon !;non
-q/q9zfm65;audio/voix/q/q9zfm65.mp3;question;Géographie;2;Quel est le plus petit pays du monde ?;non
-r/q9zfm65;audio/voix/r/q9zfm65.mp3;réponse;Géographie;2;La bonne réponse était : Le Vatican !;non
-q/qaevd31;audio/voix/q/qaevd31.mp3;question;Géographie;1;Quelle est la capitale du Japon ?;non
-r/qaevd31;audio/voix/r/qaevd31.mp3;réponse;Géographie;1;La bonne réponse était : Tokyo !;non
+q/q9zfm65;audio/voix/q/q9zfm65.mp3;question;Géographie;2;Quel est le plus petit pays du monde ?;oui
+r/q9zfm65;audio/voix/r/q9zfm65.mp3;réponse;Géographie;2;La bonne réponse était : Le Vatican !;oui
+q/qaevd31;audio/voix/q/qaevd31.mp3;question;Géographie;1;Quelle est la capitale du Japon ?;oui
+r/qaevd31;audio/voix/r/qaevd31.mp3;réponse;Géographie;1;La bonne réponse était : Tokyo !;oui
 q/qc2s0eq;audio/voix/q/qc2s0eq.mp3;question;Géographie;3;Quel pays est enclavé entièrement dans l'Afrique du Sud ?;non
 r/qc2s0eq;audio/voix/r/qc2s0eq.mp3;réponse;Géographie;3;La bonne réponse était : Le Lesotho !;non
 q/qd52f5f;audio/voix/q/qd52f5f.mp3;question;Géographie;1;Quel fleuve traverse l'Égypte ?;non
@@ -1494,14 +1494,14 @@ q/qdhwvan;audio/voix/q/qdhwvan.mp3;question;Géographie;2;Quel département port
 r/qdhwvan;audio/voix/r/qdhwvan.mp3;réponse;Géographie;2;La bonne réponse était : Paris !;non
 q/qdn1vti;audio/voix/q/qdn1vti.mp3;question;Géographie;3;Quel est le point le plus bas de la surface terrestre émergée ?;non
 r/qdn1vti;audio/voix/r/qdn1vti.mp3;réponse;Géographie;3;La bonne réponse était : Les rives de la mer Morte !;non
-q/qe7taro;audio/voix/q/qe7taro.mp3;question;Géographie;3;Quelle est la capitale de la Nouvelle-Zélande ?;non
-r/qe7taro;audio/voix/r/qe7taro.mp3;réponse;Géographie;3;La bonne réponse était : Wellington !;non
-q/qee8bye;audio/voix/q/qee8bye.mp3;question;Géographie;1;Quel pays a la forme d'une botte ?;non
-r/qee8bye;audio/voix/r/qee8bye.mp3;réponse;Géographie;1;La bonne réponse était : L'Italie !;non
+q/qe7taro;audio/voix/q/qe7taro.mp3;question;Géographie;3;Quelle est la capitale de la Nouvelle-Zélande ?;oui
+r/qe7taro;audio/voix/r/qe7taro.mp3;réponse;Géographie;3;La bonne réponse était : Wellington !;oui
+q/qee8bye;audio/voix/q/qee8bye.mp3;question;Géographie;1;Quel pays a la forme d'une botte ?;oui
+r/qee8bye;audio/voix/r/qee8bye.mp3;réponse;Géographie;1;La bonne réponse était : L'Italie !;oui
 q/qfobfud;audio/voix/q/qfobfud.mp3;question;Géographie;2;Quelle est la capitale de l'Argentine ?;non
 r/qfobfud;audio/voix/r/qfobfud.mp3;réponse;Géographie;2;La bonne réponse était : Buenos Aires !;non
-q/qg66wco;audio/voix/q/qg66wco.mp3;question;Géographie;2;Quelle est la capitale du Brésil ?;non
-r/qg66wco;audio/voix/r/qg66wco.mp3;réponse;Géographie;2;La bonne réponse était : Brasília !;non
+q/qg66wco;audio/voix/q/qg66wco.mp3;question;Géographie;2;Quelle est la capitale du Brésil ?;oui
+r/qg66wco;audio/voix/r/qg66wco.mp3;réponse;Géographie;2;La bonne réponse était : Brasília !;oui
 q/qggo7xs;audio/voix/q/qggo7xs.mp3;question;Géographie;2;Quelle est la capitale de la Suisse ?;non
 r/qggo7xs;audio/voix/r/qggo7xs.mp3;réponse;Géographie;2;La bonne réponse était : Berne !;non
 q/qgogybg;audio/voix/q/qgogybg.mp3;question;Géographie;2;Quelle est la capitale de l'Australie ?;oui
@@ -1513,15 +1513,15 @@ r/qh6b13r;audio/voix/r/qh6b13r.mp3;réponse;Géographie;3;La bonne réponse éta
 q/qj16kyg;audio/voix/q/qj16kyg.mp3;question;Géographie;3;Quelle est la capitale du Nigeria ?;non
 r/qj16kyg;audio/voix/r/qj16kyg.mp3;réponse;Géographie;3;La bonne réponse était : Abuja !;non
 q/qkw70ox;audio/voix/q/qkw70ox.mp3;question;Géographie;2;Quelle est la capitale du Portugal ?;non
-r/qkw70ox;audio/voix/r/qkw70ox.mp3;réponse;Géographie;2;La bonne réponse était : Lisbonne !;non
+r/qkw70ox;audio/voix/r/qkw70ox.mp3;réponse;Géographie;2;La bonne réponse était : Lisbonne !;oui
 q/ql8sbyl;audio/voix/q/ql8sbyl.mp3;question;Géographie;2;Quelle ville française est traversée par la Garonne ?;non
 r/ql8sbyl;audio/voix/r/ql8sbyl.mp3;réponse;Géographie;2;La bonne réponse était : Bordeaux !;non
-q/qmciuxv;audio/voix/q/qmciuxv.mp3;question;Géographie;1;Quel fleuve traverse Londres ?;non
-r/qmciuxv;audio/voix/r/qmciuxv.mp3;réponse;Géographie;1;La bonne réponse était : La Tamise !;non
+q/qmciuxv;audio/voix/q/qmciuxv.mp3;question;Géographie;1;Quel fleuve traverse Londres ?;oui
+r/qmciuxv;audio/voix/r/qmciuxv.mp3;réponse;Géographie;1;La bonne réponse était : La Tamise !;oui
 q/qnh9c98;audio/voix/q/qnh9c98.mp3;question;Géographie;2;Quel est le plus grand pays d'Amérique du Sud ?;non
 r/qnh9c98;audio/voix/r/qnh9c98.mp3;réponse;Géographie;2;La bonne réponse était : Le Brésil !;non
-q/qpo780x;audio/voix/q/qpo780x.mp3;question;Géographie;2;Quelle est la capitale de la Turquie ?;non
-r/qpo780x;audio/voix/r/qpo780x.mp3;réponse;Géographie;2;La bonne réponse était : Ankara !;non
+q/qpo780x;audio/voix/q/qpo780x.mp3;question;Géographie;2;Quelle est la capitale de la Turquie ?;oui
+r/qpo780x;audio/voix/r/qpo780x.mp3;réponse;Géographie;2;La bonne réponse était : Ankara !;oui
 q/qqcskny;audio/voix/q/qqcskny.mp3;question;Géographie;3;Quelle est la capitale de la Lettonie ?;non
 r/qqcskny;audio/voix/r/qqcskny.mp3;réponse;Géographie;3;La bonne réponse était : Riga !;non
 q/qqxpud0;audio/voix/q/qqxpud0.mp3;question;Géographie;2;Quel pays est le plus peuplé du monde ?;oui
@@ -1538,14 +1538,14 @@ q/qsyw9bn;audio/voix/q/qsyw9bn.mp3;question;Géographie;3;Quelle est la capitale
 r/qsyw9bn;audio/voix/r/qsyw9bn.mp3;réponse;Géographie;3;La bonne réponse était : Sri Jayawardenepura Kotte !;non
 q/qtxklpe;audio/voix/q/qtxklpe.mp3;question;Géographie;3;Quel pays a deux capitales officielles, Amsterdam et La Haye, pour le siège du gouvernement ?;non
 r/qtxklpe;audio/voix/r/qtxklpe.mp3;réponse;Géographie;3;La bonne réponse était : Les Pays-Bas !;non
-q/qv2g7z1;audio/voix/q/qv2g7z1.mp3;question;Géographie;3;Quelle est la capitale du Kazakhstan ?;non
-r/qv2g7z1;audio/voix/r/qv2g7z1.mp3;réponse;Géographie;3;La bonne réponse était : Astana !;non
+q/qv2g7z1;audio/voix/q/qv2g7z1.mp3;question;Géographie;3;Quelle est la capitale du Kazakhstan ?;oui
+r/qv2g7z1;audio/voix/r/qv2g7z1.mp3;réponse;Géographie;3;La bonne réponse était : Astana !;oui
 q/qva4sdc;audio/voix/q/qva4sdc.mp3;question;Géographie;3;Dans quel pays se trouve le désert d'Atacama ?;non
 r/qva4sdc;audio/voix/r/qva4sdc.mp3;réponse;Géographie;3;La bonne réponse était : Le Chili !;non
-q/qvbgsct;audio/voix/q/qvbgsct.mp3;question;Géographie;3;Avec combien de pays la France métropolitaine partage-t-elle une frontière terrestre ?;non
-r/qvbgsct;audio/voix/r/qvbgsct.mp3;réponse;Géographie;3;La bonne réponse était : 8 !;non
-q/qvp5cpf;audio/voix/q/qvp5cpf.mp3;question;Géographie;3;Quel est le lac le plus profond du monde ?;non
-r/qvp5cpf;audio/voix/r/qvp5cpf.mp3;réponse;Géographie;3;La bonne réponse était : Le lac Baïkal !;non
+q/qvbgsct;audio/voix/q/qvbgsct.mp3;question;Géographie;3;Avec combien de pays la France métropolitaine partage-t-elle une frontière terrestre ?;oui
+r/qvbgsct;audio/voix/r/qvbgsct.mp3;réponse;Géographie;3;La bonne réponse était : 8 !;oui
+q/qvp5cpf;audio/voix/q/qvp5cpf.mp3;question;Géographie;3;Quel est le lac le plus profond du monde ?;oui
+r/qvp5cpf;audio/voix/r/qvp5cpf.mp3;réponse;Géographie;3;La bonne réponse était : Le lac Baïkal !;oui
 q/qwuo8be;audio/voix/q/qwuo8be.mp3;question;Géographie;3;Quel pays a la plus longue côte du monde ?;non
 r/qwuo8be;audio/voix/r/qwuo8be.mp3;réponse;Géographie;3;La bonne réponse était : Le Canada !;non
 q/qwvhnjc;audio/voix/q/qwvhnjc.mp3;question;Géographie;2;Quel département français porte le numéro 13 ?;non
@@ -1554,12 +1554,12 @@ q/qxz8giz;audio/voix/q/qxz8giz.mp3;question;Géographie;3;Quelle mer borde à la
 r/qxz8giz;audio/voix/r/qxz8giz.mp3;réponse;Géographie;3;La bonne réponse était : La mer Rouge !;non
 q/q102egd1;audio/voix/q/q102egd1.mp3;question;Histoire;3;Quel roi a révoqué l'édit de Nantes en 1685 ?;non
 r/q102egd1;audio/voix/r/q102egd1.mp3;réponse;Histoire;3;La bonne réponse était : Louis XIV !;non
-q/q10aej5n;audio/voix/q/q10aej5n.mp3;question;Histoire;3;Lequel de ces personnages n'a jamais été empereur romain ?;non
-r/q10aej5n;audio/voix/r/q10aej5n.mp3;réponse;Histoire;3;La bonne réponse était : Jules César !;non
+q/q10aej5n;audio/voix/q/q10aej5n.mp3;question;Histoire;3;Lequel de ces personnages n'a jamais été empereur romain ?;oui
+r/q10aej5n;audio/voix/r/q10aej5n.mp3;réponse;Histoire;3;La bonne réponse était : Jules César !;oui
 q/q11jhj3j;audio/voix/q/q11jhj3j.mp3;question;Histoire;2;Quel navigateur portugais a ouvert la route maritime vers l'Inde en 1498 ?;non
 r/q11jhj3j;audio/voix/r/q11jhj3j.mp3;réponse;Histoire;2;La bonne réponse était : Vasco de Gama !;non
-q/q11ki9qs;audio/voix/q/q11ki9qs.mp3;question;Histoire;1;Qui a été le premier homme à marcher sur la Lune ?;non
-r/q11ki9qs;audio/voix/r/q11ki9qs.mp3;réponse;Histoire;1;La bonne réponse était : Neil Armstrong !;non
+q/q11ki9qs;audio/voix/q/q11ki9qs.mp3;question;Histoire;1;Qui a été le premier homme à marcher sur la Lune ?;oui
+r/q11ki9qs;audio/voix/r/q11ki9qs.mp3;réponse;Histoire;1;La bonne réponse était : Neil Armstrong !;oui
 q/q11kr0te;audio/voix/q/q11kr0te.mp3;question;Histoire;3;Qui était le ministre principal de Louis XIII ?;non
 r/q11kr0te;audio/voix/r/q11kr0te.mp3;réponse;Histoire;3;La bonne réponse était : Le cardinal de Richelieu !;non
 q/q12v5khb;audio/voix/q/q12v5khb.mp3;question;Histoire;2;Quel jour célèbre-t-on l'armistice de 1918 ?;non
@@ -1626,8 +1626,8 @@ q/q1tvg1ly;audio/voix/q/q1tvg1ly.mp3;question;Histoire;2;Quelle ville japonaise 
 r/q1tvg1ly;audio/voix/r/q1tvg1ly.mp3;réponse;Histoire;2;La bonne réponse était : Hiroshima !;non
 q/q1u3jyjw;audio/voix/q/q1u3jyjw.mp3;question;Histoire;3;Quelle guerre a opposé la France et l'Angleterre de 1337 à 1453 ?;non
 r/q1u3jyjw;audio/voix/r/q1u3jyjw.mp3;réponse;Histoire;3;La bonne réponse était : La guerre de Cent Ans !;non
-q/q1v348xs;audio/voix/q/q1v348xs.mp3;question;Histoire;1;Qui fut le premier président de la Ve République ?;non
-r/q1v348xs;audio/voix/r/q1v348xs.mp3;réponse;Histoire;1;La bonne réponse était : Charles de Gaulle !;non
+q/q1v348xs;audio/voix/q/q1v348xs.mp3;question;Histoire;1;Qui fut le premier président de la Ve République ?;oui
+r/q1v348xs;audio/voix/r/q1v348xs.mp3;réponse;Histoire;1;La bonne réponse était : Charles de Gaulle !;oui
 q/q1x596k3;audio/voix/q/q1x596k3.mp3;question;Histoire;2;En quelle année l'URSS a-t-elle été dissoute ?;non
 r/q1x596k3;audio/voix/r/q1x596k3.mp3;réponse;Histoire;2;La bonne réponse était : 1991 !;non
 q/q1x8t81i;audio/voix/q/q1x8t81i.mp3;question;Histoire;2;Qui fut la première femme à recevoir un prix Nobel ?;non
@@ -1648,20 +1648,20 @@ q/q3x8xj5;audio/voix/q/q3x8xj5.mp3;question;Histoire;3;En quelle année a été 
 r/q3x8xj5;audio/voix/r/q3x8xj5.mp3;réponse;Histoire;3;La bonne réponse était : 1905 !;non
 q/q43s2uz;audio/voix/q/q43s2uz.mp3;question;Histoire;2;En quelle année est tombé le mur de Berlin ?;non
 r/q43s2uz;audio/voix/r/q43s2uz.mp3;réponse;Histoire;2;La bonne réponse était : 1989 !;non
-q/q6869i2;audio/voix/q/q6869i2.mp3;question;Histoire;3;Combien d'années a réellement duré la guerre de Cent Ans ?;non
-r/q6869i2;audio/voix/r/q6869i2.mp3;réponse;Histoire;3;La bonne réponse était : 116 !;non
+q/q6869i2;audio/voix/q/q6869i2.mp3;question;Histoire;3;Combien d'années a réellement duré la guerre de Cent Ans ?;oui
+r/q6869i2;audio/voix/r/q6869i2.mp3;réponse;Histoire;3;La bonne réponse était : 116 !;oui
 q/q867nwu;audio/voix/q/q867nwu.mp3;question;Histoire;3;En quelle année a eu lieu la crise des missiles de Cuba ?;non
 r/q867nwu;audio/voix/r/q867nwu.mp3;réponse;Histoire;3;La bonne réponse était : 1962 !;non
 q/q97ywdz;audio/voix/q/q97ywdz.mp3;question;Histoire;3;En quelle année a eu lieu la bataille d'Alésia ?;non
 r/q97ywdz;audio/voix/r/q97ywdz.mp3;réponse;Histoire;3;La bonne réponse était : 52 av. J.-C. !;non
-q/q9e2npl;audio/voix/q/q9e2npl.mp3;question;Histoire;1;Quelle ville romaine a été ensevelie par le Vésuve en 79 ?;non
-r/q9e2npl;audio/voix/r/q9e2npl.mp3;réponse;Histoire;1;La bonne réponse était : Pompéi !;non
+q/q9e2npl;audio/voix/q/q9e2npl.mp3;question;Histoire;1;Quelle ville romaine a été ensevelie par le Vésuve en 79 ?;oui
+r/q9e2npl;audio/voix/r/q9e2npl.mp3;réponse;Histoire;1;La bonne réponse était : Pompéi !;oui
 q/q9v5m38;audio/voix/q/q9v5m38.mp3;question;Histoire;2;Quel pays a offert la statue de la Liberté aux États-Unis ?;non
 r/q9v5m38;audio/voix/r/q9v5m38.mp3;réponse;Histoire;2;La bonne réponse était : La France !;non
 q/q9xip2s;audio/voix/q/q9xip2s.mp3;question;Histoire;3;Quelle ordonnance de 1539 a imposé le français dans les actes officiels ?;non
 r/q9xip2s;audio/voix/r/q9xip2s.mp3;réponse;Histoire;3;La bonne réponse était : Villers-Cotterêts !;non
-q/qbrknwl;audio/voix/q/qbrknwl.mp3;question;Histoire;1;Quel jour a eu lieu le débarquement en Normandie ?;non
-r/qbrknwl;audio/voix/r/qbrknwl.mp3;réponse;Histoire;1;La bonne réponse était : Le 6 juin 1944 !;non
+q/qbrknwl;audio/voix/q/qbrknwl.mp3;question;Histoire;1;Quel jour a eu lieu le débarquement en Normandie ?;oui
+r/qbrknwl;audio/voix/r/qbrknwl.mp3;réponse;Histoire;1;La bonne réponse était : Le 6 juin 1944 !;oui
 q/qci4mrd;audio/voix/q/qci4mrd.mp3;question;Histoire;2;Qui a été le premier homme à aller dans l'espace ?;non
 r/qci4mrd;audio/voix/r/qci4mrd.mp3;réponse;Histoire;2;La bonne réponse était : Youri Gagarine !;non
 q/qd895oj;audio/voix/q/qd895oj.mp3;question;Histoire;3;Quel pays a été dirigé par le Shogunat Tokugawa ?;non
@@ -1670,8 +1670,8 @@ q/qe4mdtr;audio/voix/q/qe4mdtr.mp3;question;Histoire;3;Où fut signé en 1919 le
 r/qe4mdtr;audio/voix/r/qe4mdtr.mp3;réponse;Histoire;3;La bonne réponse était : Versailles !;non
 q/qeegsvi;audio/voix/q/qeegsvi.mp3;question;Histoire;3;Quel roi de France a été surnommé « le Bien-Aimé » ?;non
 r/qeegsvi;audio/voix/r/qeegsvi.mp3;réponse;Histoire;3;La bonne réponse était : Louis XV !;non
-q/qeesywn;audio/voix/q/qeesywn.mp3;question;Histoire;2;De quel pharaon a-t-on découvert la tombe intacte en 1922 ?;non
-r/qeesywn;audio/voix/r/qeesywn.mp3;réponse;Histoire;2;La bonne réponse était : Toutânkhamon !;non
+q/qeesywn;audio/voix/q/qeesywn.mp3;question;Histoire;2;De quel pharaon a-t-on découvert la tombe intacte en 1922 ?;oui
+r/qeesywn;audio/voix/r/qeesywn.mp3;réponse;Histoire;2;La bonne réponse était : Toutânkhamon !;oui
 q/qefzfck;audio/voix/q/qefzfck.mp3;question;Histoire;1;Quelle bataille de 1815 marque la défaite finale de Napoléon ?;non
 r/qefzfck;audio/voix/r/qefzfck.mp3;réponse;Histoire;1;La bonne réponse était : Waterloo !;non
 q/qfnsp2n;audio/voix/q/qfnsp2n.mp3;question;Histoire;3;Quel traité de 1957 fonde la Communauté économique européenne ?;non
@@ -1694,15 +1694,15 @@ q/qka8j9f;audio/voix/q/qka8j9f.mp3;question;Histoire;2;Quelle civilisation a bâ
 r/qka8j9f;audio/voix/r/qka8j9f.mp3;réponse;Histoire;2;La bonne réponse était : Les Incas !;non
 q/ql0vnz2;audio/voix/q/ql0vnz2.mp3;question;Histoire;1;Quel roi était surnommé le Roi-Soleil ?;non
 r/ql0vnz2;audio/voix/r/ql0vnz2.mp3;réponse;Histoire;1;La bonne réponse était : Louis XIV !;non
-q/qlh18au;audio/voix/q/qlh18au.mp3;question;Histoire;3;En quelle année les Françaises ont-elles voté pour la première fois ?;non
+q/qlh18au;audio/voix/q/qlh18au.mp3;question;Histoire;3;En quelle année les Françaises ont-elles voté pour la première fois ?;oui
 r/qlh18au;audio/voix/r/qlh18au.mp3;réponse;Histoire;3;La bonne réponse était : 1945 !;non
-q/qlmek10;audio/voix/q/qlmek10.mp3;question;Histoire;3;Qui est le principal rédacteur de la Déclaration d'indépendance américaine ?;non
-r/qlmek10;audio/voix/r/qlmek10.mp3;réponse;Histoire;3;La bonne réponse était : Thomas Jefferson !;non
+q/qlmek10;audio/voix/q/qlmek10.mp3;question;Histoire;3;Qui est le principal rédacteur de la Déclaration d'indépendance américaine ?;oui
+r/qlmek10;audio/voix/r/qlmek10.mp3;réponse;Histoire;3;La bonne réponse était : Thomas Jefferson !;oui
 q/qmtxn75;audio/voix/q/qmtxn75.mp3;question;Histoire;3;Quel président américain a aboli l'esclavage par le 13e amendement ?;non
 r/qmtxn75;audio/voix/r/qmtxn75.mp3;réponse;Histoire;3;La bonne réponse était : Abraham Lincoln !;non
 q/qn5a5ji;audio/voix/q/qn5a5ji.mp3;question;Histoire;2;Quelle reine de France a été guillotinée en 1793 ?;non
 r/qn5a5ji;audio/voix/r/qn5a5ji.mp3;réponse;Histoire;2;La bonne réponse était : Marie-Antoinette !;non
-q/qn89lwo;audio/voix/q/qn89lwo.mp3;question;Histoire;1;En quelle année a eu lieu la prise de la Bastille ?;non
+q/qn89lwo;audio/voix/q/qn89lwo.mp3;question;Histoire;1;En quelle année a eu lieu la prise de la Bastille ?;oui
 r/qn89lwo;audio/voix/r/qn89lwo.mp3;réponse;Histoire;1;La bonne réponse était : 1789 !;non
 q/qnd6m1u;audio/voix/q/qnd6m1u.mp3;question;Histoire;3;Quel roi capétien a été surnommé « Philippe Auguste » ?;non
 r/qnd6m1u;audio/voix/r/qnd6m1u.mp3;réponse;Histoire;3;La bonne réponse était : Philippe II !;non
@@ -1714,7 +1714,7 @@ q/qof8jyb;audio/voix/q/qof8jyb.mp3;question;Histoire;2;Quel empereur a été sac
 r/qof8jyb;audio/voix/r/qof8jyb.mp3;réponse;Histoire;2;La bonne réponse était : Napoléon Ier !;non
 q/qonqb9p;audio/voix/q/qonqb9p.mp3;question;Histoire;2;En quelle année Charlemagne a-t-il été couronné empereur ?;non
 r/qonqb9p;audio/voix/r/qonqb9p.mp3;réponse;Histoire;2;La bonne réponse était : 800 !;non
-q/qoyftpo;audio/voix/q/qoyftpo.mp3;question;Histoire;2;En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?;non
+q/qoyftpo;audio/voix/q/qoyftpo.mp3;question;Histoire;2;En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?;oui
 r/qoyftpo;audio/voix/r/qoyftpo.mp3;réponse;Histoire;2;La bonne réponse était : 1969 !;non
 q/qp4x3zt;audio/voix/q/qp4x3zt.mp3;question;Histoire;3;Quel empereur romain a fait construire un mur en Bretagne romaine (actuelle Angleterre) ?;non
 r/qp4x3zt;audio/voix/r/qp4x3zt.mp3;réponse;Histoire;3;La bonne réponse était : Hadrien !;non
@@ -1728,14 +1728,14 @@ q/qq4mxky;audio/voix/q/qq4mxky.mp3;question;Histoire;3;Quel édit, signé en 159
 r/qq4mxky;audio/voix/r/qq4mxky.mp3;réponse;Histoire;3;La bonne réponse était : L'édit de Nantes !;non
 q/qqtfg6;audio/voix/q/qqtfg6.mp3;question;Histoire;1;Quel monument parisien a été gravement endommagé par un incendie en 2019 ?;non
 r/qqtfg6;audio/voix/r/qqtfg6.mp3;réponse;Histoire;1;La bonne réponse était : Notre-Dame de Paris !;non
-q/qslg8s5;audio/voix/q/qslg8s5.mp3;question;Histoire;2;En quelle année les pièces et billets en euros sont-ils entrés en circulation ?;non
-r/qslg8s5;audio/voix/r/qslg8s5.mp3;réponse;Histoire;2;La bonne réponse était : 2002 !;non
+q/qslg8s5;audio/voix/q/qslg8s5.mp3;question;Histoire;2;En quelle année les pièces et billets en euros sont-ils entrés en circulation ?;oui
+r/qslg8s5;audio/voix/r/qslg8s5.mp3;réponse;Histoire;2;La bonne réponse était : 2002 !;oui
 q/qt1rowu;audio/voix/q/qt1rowu.mp3;question;Histoire;2;Quelle ville était la capitale de l'Empire byzantin ?;non
 r/qt1rowu;audio/voix/r/qt1rowu.mp3;réponse;Histoire;2;La bonne réponse était : Constantinople !;non
 q/qtanolc;audio/voix/q/qtanolc.mp3;question;Histoire;3;Quel navigateur a réalisé le premier tour du monde (expédition achevée en 1522) ?;non
 r/qtanolc;audio/voix/r/qtanolc.mp3;réponse;Histoire;3;La bonne réponse était : L'expédition de Magellan !;non
-q/qtrdq6y;audio/voix/q/qtrdq6y.mp3;question;Histoire;3;Quel mur romain traverse le nord de l'Angleterre ?;non
-r/qtrdq6y;audio/voix/r/qtrdq6y.mp3;réponse;Histoire;3;La bonne réponse était : Le mur d'Hadrien !;non
+q/qtrdq6y;audio/voix/q/qtrdq6y.mp3;question;Histoire;3;Quel mur romain traverse le nord de l'Angleterre ?;oui
+r/qtrdq6y;audio/voix/r/qtrdq6y.mp3;réponse;Histoire;3;La bonne réponse était : Le mur d'Hadrien !;oui
 q/qtydfdk;audio/voix/q/qtydfdk.mp3;question;Histoire;1;Quelle fête nationale célèbre la France le 14 juillet ?;non
 r/qtydfdk;audio/voix/r/qtydfdk.mp3;réponse;Histoire;1;La bonne réponse était : La prise de la Bastille et la fête de la Fédération !;non
 q/qu3a4yv;audio/voix/q/qu3a4yv.mp3;question;Histoire;3;Quel traité a mis fin à la Première Guerre mondiale avec l'Allemagne ?;non
@@ -1752,8 +1752,8 @@ q/qy4dnxz;audio/voix/q/qy4dnxz.mp3;question;Histoire;3;En quelle année a eu lie
 r/qy4dnxz;audio/voix/r/qy4dnxz.mp3;réponse;Histoire;3;La bonne réponse était : 1066 !;non
 q/qyfygke;audio/voix/q/qyfygke.mp3;question;Histoire;3;Qui fut le dernier président de la IVe République ?;non
 r/qyfygke;audio/voix/r/qyfygke.mp3;réponse;Histoire;3;La bonne réponse était : René Coty !;non
-q/qz2a9z5;audio/voix/q/qz2a9z5.mp3;question;Histoire;2;Qui a mis au point l'imprimerie à caractères mobiles en Europe ?;non
-r/qz2a9z5;audio/voix/r/qz2a9z5.mp3;réponse;Histoire;2;La bonne réponse était : Gutenberg !;non
+q/qz2a9z5;audio/voix/q/qz2a9z5.mp3;question;Histoire;2;Qui a mis au point l'imprimerie à caractères mobiles en Europe ?;oui
+r/qz2a9z5;audio/voix/r/qz2a9z5.mp3;réponse;Histoire;2;La bonne réponse était : Gutenberg !;oui
 q/q145fytv;audio/voix/q/q145fytv.mp3;question;Jeux vidéo;3;Quelle entreprise a créé le personnage de Sonic ?;non
 r/q145fytv;audio/voix/r/q145fytv.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Sega !;non
 q/q14bj9m7;audio/voix/q/q14bj9m7.mp3;question;Jeux vidéo;1;Dans « Minecraft », quel monstre vert explose ?;non

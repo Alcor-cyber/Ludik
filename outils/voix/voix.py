@@ -100,6 +100,53 @@ def decouper(wav, n):
     return None
 
 
+def apparier(wav, lot):
+    """Associe les morceaux de l'enregistrement aux phrases, même si la voix en a sauté ou fusionné une.
+    Programmation dynamique sur les durées : seule une phrase reconnue sans ambiguïté est gardée ;
+    les autres sont rendues pour un prochain lot."""
+    import math
+    total = duree(wav)
+    s = [x for x in silences(wav, 0.7) if x[0] > 0.05 and x[1] < total - 0.05]
+    segs, prec = [], 0.0
+    for a, z in s: segs.append((prec, a + 0.05)); prec = max(0, z - 0.08)
+    segs.append((prec, total))
+    n, m = len(segs), len(lot)
+    d = [z - a for a, z in segs]
+    car = [len(p['t']) for p in lot]
+    # Débit de la voix (s par caractère) : médiane des morceaux, robuste si la voix s'arrête en route
+    import statistics
+    vit = statistics.median(d[k] / car[k] for k in range(min(n, m)))
+    att = [c * vit for c in car]
+    ec = lambda dur, exp: math.log(max(0.05, dur) / exp) ** 2
+    INF = float('inf')
+    D = [[INF] * (m + 1) for _ in range(n + 1)]; B = [[None] * (m + 1) for _ in range(n + 1)]
+    D[0][0] = 0
+    for i in range(n + 1):
+        for j in range(m + 1):
+            c = D[i][j]
+            if c == INF: continue
+            opts = []
+            if i < n and j < m: opts.append((i + 1, j + 1, c + ec(d[i], att[j]), 'un'))
+            if i < n and j + 1 < m: opts.append((i + 1, j + 2, c + ec(d[i], att[j] + att[j + 1]) + 0.4, 'fusion'))
+            if i + 1 < n and j < m: opts.append((i + 2, j + 1, c + ec(segs[i + 1][1] - segs[i][0], att[j]) + 0.4, 'coupe'))
+            if j < m: opts.append((i, j + 1, c + 1.0, 'saute'))
+            if i < n: opts.append((i + 1, j, c + 1.0, 'trop'))
+            for a, b, v, k in opts:
+                if v < D[a][b]: D[a][b] = v; B[a][b] = (i, j, k)
+    # Fin libre : si la voix s'est arrêtée en route, les phrases non lues ne coûtent presque rien
+    j = min(range(m + 1), key=lambda x: D[n][x] + 0.05 * (m - x))
+    i, chemin = n, []
+    while (i, j) != (0, 0):
+        pi, pj, k = B[i][j]; chemin.append((pi, pj, k)); i, j = pi, pj
+    chemin.reverse()
+    # Par prudence, on écarte aussi les deux phrases de part et d'autre d'un accroc (décalage possible)
+    douteux = {pj + o for pi, pj, k in chemin if k != 'un' for o in (-2, -1, 0, 1, 2)}
+    gardes = [(segs[pi][0], segs[pi][1], lot[pj]) for pi, pj, k in chemin
+              if k == 'un' and pj not in douteux and ec(d[pi], att[pj]) < 0.2]
+    ok = {g[2]['id'] for g in gardes}
+    return gardes, [p for p in lot if p['id'] not in ok]
+
+
 def fichier(id_): return os.path.join(OUT, id_ + '.mp3')
 
 
@@ -161,23 +208,20 @@ def lots(taille=35, max_req=95):
         pcm = requete(consigne + '\n\n'.join(p['t'] for p in lot)); req += 1
         if pcm is None: ratees += lot; continue
         wav = os.path.join(TMP, 'lot.wav'); pcm_vers_wav(pcm, wav)
-        b = decouper(wav, len(lot))
-        # Garde-fou : chaque morceau doit avoir une durée plausible pour son texte
-        if b and not all(6 <= len(p['t']) / max(0.1, z - a) <= 40 for (a, z), p in zip(b, lot)): b = None
-        if not b:
-            print('découpe ratée, lot remis à plus tard :', lot[0]['id'], flush=True); ratees += lot; continue
-        for (a, z), p in zip(b, lot): exporter(wav, fichier(p['id']), a, z)
-        print(f'lot ok ({len(lot)} phrases) — requête {req}', flush=True)
+        gardes, reste = apparier(wav, lot)
+        for a, z, p in gardes: exporter(wav, fichier(p['id']), a, z)
+        ratees += reste
+        print(f'lot : {len(gardes)}/{len(lot)} phrases gardées — requête {req}', flush=True)
     # Les lots ratés repassent en petits paquets s'il reste du quota
     while ratees and req < max_req:
-        lot, ratees = ratees[:5], ratees[5:]
+        lot, ratees = ratees[:10], ratees[10:]
         pcm = requete(consigne + '\n\n'.join(p['t'] for p in lot)); req += 1
         if pcm is None: continue
         wav = os.path.join(TMP, 'lot.wav'); pcm_vers_wav(pcm, wav)
-        b = decouper(wav, len(lot))
-        if b and all(6 <= len(p['t']) / max(0.1, z - a) <= 40 for (a, z), p in zip(b, lot)):
-            for (a, z), p in zip(b, lot): exporter(wav, fichier(p['id']), a, z)
-            print(f'petit lot ok — requête {req}', flush=True)
+        gardes, reste = apparier(wav, lot)
+        for a, z, p in gardes: exporter(wav, fichier(p['id']), a, z)
+        ratees += reste
+        print(f'petit lot : {len(gardes)}/{len(lot)} — requête {req}', flush=True)
     index()
 
 
