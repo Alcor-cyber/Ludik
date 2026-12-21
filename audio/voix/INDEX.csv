@@ -644,14 +644,14 @@ q/q1fzkdat;audio/voix/q/q1fzkdat.mp3;question;Bouffe et gastronomie;3;Quelle cui
 r/q1fzkdat;audio/voix/r/q1fzkdat.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Maïté !;non
 q/q1i6q66h;audio/voix/q/q1i6q66h.mp3;question;Bouffe et gastronomie;1;De quelle ville italienne vient la pizza ?;non
 r/q1i6q66h;audio/voix/r/q1i6q66h.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Naples !;non
-q/q1ia5tgu;audio/voix/q/q1ia5tgu.mp3;question;Bouffe et gastronomie;3;Quel fromage AOP est fabriqué dans le Jura avec du lait de vache et affiné longuement ?;non
+q/q1ia5tgu;audio/voix/q/q1ia5tgu.mp3;question;Bouffe et gastronomie;3;Quel fromage AOP est fabriqué dans le Jura avec du lait de vache et affiné longuement ?;oui
 r/q1ia5tgu;audio/voix/r/q1ia5tgu.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le comté !;non
 q/q1j39wva;audio/voix/q/q1j39wva.mp3;question;Bouffe et gastronomie;2;Quelle émission de M6 présentée par Cyril Lignac voit des amateurs pâtisser sous une tente ?;oui
 r/q1j39wva;audio/voix/r/q1j39wva.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le Meilleur Pâtissier !;oui
 q/q1j4kcav;audio/voix/q/q1j4kcav.mp3;question;Bouffe et gastronomie;3;Quel vin blanc liquoreux vient du Bordelais, autour de la Garonne et du Ciron ?;non
 r/q1j4kcav;audio/voix/r/q1j4kcav.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le sauternes !;non
-q/q1j8ltt0;audio/voix/q/q1j8ltt0.mp3;question;Bouffe et gastronomie;3;Quelle sauce émulsionnée est à base de jaunes d'œufs, de beurre et d'estragon ?;non
-r/q1j8ltt0;audio/voix/r/q1j8ltt0.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La béarnaise !;non
+q/q1j8ltt0;audio/voix/q/q1j8ltt0.mp3;question;Bouffe et gastronomie;3;Quelle sauce émulsionnée est à base de jaunes d'œufs, de beurre et d'estragon ?;oui
+r/q1j8ltt0;audio/voix/r/q1j8ltt0.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La béarnaise !;oui
 q/q1jgxd42;audio/voix/q/q1jgxd42.mp3;question;Bouffe et gastronomie;2;Quelle jurée du « Meilleur Pâtissier » est connue pour son exigence et son pseudonyme ?;non
 r/q1jgxd42;audio/voix/r/q1jgxd42.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Mercotte !;non
 q/q1jhqcnh;audio/voix/q/q1jhqcnh.mp3;question;Bouffe et gastronomie;3;Quel alcool est obtenu par distillation de l'agave bleu ?;non
@@ -670,7 +670,7 @@ q/q1pf2j7k;audio/voix/q/q1pf2j7k.mp3;question;Bouffe et gastronomie;3;Quel vin e
 r/q1pf2j7k;audio/voix/r/q1pf2j7k.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Un bordeaux rouge !;non
 q/q1r7007p;audio/voix/q/q1r7007p.mp3;question;Bouffe et gastronomie;2;Quelle ville est célèbre pour ses calissons ?;non
 r/q1r7007p;audio/voix/r/q1r7007p.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Aix-en-Provence !;non
-q/q1soyxs1;audio/voix/q/q1soyxs1.mp3;question;Bouffe et gastronomie;3;De quelle fleur le safran est-il issu ?;non
+q/q1soyxs1;audio/voix/q/q1soyxs1.mp3;question;Bouffe et gastronomie;3;De quelle fleur le safran est-il issu ?;oui
 r/q1soyxs1;audio/voix/r/q1soyxs1.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : D'un crocus !;non
 q/q1sqne82;audio/voix/q/q1sqne82.mp3;question;Bouffe et gastronomie;3;Quel cépage donne le beaujolais rouge ?;oui
 r/q1sqne82;audio/voix/r/q1sqne82.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le gamay !;oui
@@ -710,8 +710,8 @@ q/q58n27p;audio/voix/q/q58n27p.mp3;question;Bouffe et gastronomie;1;De quel pays
 r/q58n27p;audio/voix/r/q58n27p.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Le Japon !;non
 q/q6m8w1l;audio/voix/q/q6m8w1l.mp3;question;Bouffe et gastronomie;2;De quel pays vient le tajine ?;oui
 r/q6m8w1l;audio/voix/r/q6m8w1l.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le Maroc !;non
-q/q6tftxn;audio/voix/q/q6tftxn.mp3;question;Bouffe et gastronomie;3;Quelle sauce mère est à base de roux et de lait ?;non
-r/q6tftxn;audio/voix/r/q6tftxn.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La béchamel !;non
+q/q6tftxn;audio/voix/q/q6tftxn.mp3;question;Bouffe et gastronomie;3;Quelle sauce mère est à base de roux et de lait ?;oui
+r/q6tftxn;audio/voix/r/q6tftxn.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La béchamel !;oui
 q/q74ro46;audio/voix/q/q74ro46.mp3;question;Bouffe et gastronomie;2;Quel fromage entre dans la recette du tiramisu ?;non
 r/q74ro46;audio/voix/r/q74ro46.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le mascarpone !;non
 q/q8bvo3c;audio/voix/q/q8bvo3c.mp3;question;Bouffe et gastronomie;2;De quelle région vient le champagne ?;oui
@@ -1274,8 +1274,8 @@ q/qz936ih;audio/voix/q/qz936ih.mp3;question;Dessins animés;2;Quel oiseau rapide
 r/qz936ih;audio/voix/r/qz936ih.mp3;réponse;Dessins animés;2;La bonne réponse était : Bip Bip !;non
 q/qzxdqwt;audio/voix/q/qzxdqwt.mp3;question;Dessins animés;2;Dans « Dragons », comment s'appelle le dragon d'Harold ?;oui
 r/qzxdqwt;audio/voix/r/qzxdqwt.mp3;réponse;Dessins animés;2;La bonne réponse était : Krokmou !;oui
-q/q14itnwp;audio/voix/q/q14itnwp.mp3;question;Espace;3;Quelle est la plus grande lune de Saturne ?;non
-r/q14itnwp;audio/voix/r/q14itnwp.mp3;réponse;Espace;3;La bonne réponse était : Titan !;non
+q/q14itnwp;audio/voix/q/q14itnwp.mp3;question;Espace;3;Quelle est la plus grande lune de Saturne ?;oui
+r/q14itnwp;audio/voix/r/q14itnwp.mp3;réponse;Espace;3;La bonne réponse était : Titan !;oui
 q/q16czqfu;audio/voix/q/q16czqfu.mp3;question;Espace;3;Quelle planète tourne « couchée » sur le côté ?;non
 r/q16czqfu;audio/voix/r/q16czqfu.mp3;réponse;Espace;3;La bonne réponse était : Uranus !;non
 q/q19ki902;audio/voix/q/q19ki902.mp3;question;Espace;3;Quel est le nom du deuxième homme à avoir marché sur la Lune ?;non
@@ -1286,22 +1286,22 @@ q/q1auywdt;audio/voix/q/q1auywdt.mp3;question;Espace;2;Quelle mission a posé le
 r/q1auywdt;audio/voix/r/q1auywdt.mp3;réponse;Espace;2;La bonne réponse était : Apollo 11 !;non
 q/q1brwp04;audio/voix/q/q1brwp04.mp3;question;Espace;2;Quel est le nom de la grande tache rouge observée sur Jupiter ?;non
 r/q1brwp04;audio/voix/r/q1brwp04.mp3;réponse;Espace;2;La bonne réponse était : Une tempête géante !;non
-q/q1ddhn95;audio/voix/q/q1ddhn95.mp3;question;Espace;3;Combien d'astronautes ont marché sur la Lune ?;non
-r/q1ddhn95;audio/voix/r/q1ddhn95.mp3;réponse;Espace;3;La bonne réponse était : 12 !;non
-q/q1e0qbcr;audio/voix/q/q1e0qbcr.mp3;question;Espace;3;Quel est l'âge estimé de l'Univers ?;non
-r/q1e0qbcr;audio/voix/r/q1e0qbcr.mp3;réponse;Espace;3;La bonne réponse était : Environ 13,8 milliards d'années !;non
+q/q1ddhn95;audio/voix/q/q1ddhn95.mp3;question;Espace;3;Combien d'astronautes ont marché sur la Lune ?;oui
+r/q1ddhn95;audio/voix/r/q1ddhn95.mp3;réponse;Espace;3;La bonne réponse était : 12 !;oui
+q/q1e0qbcr;audio/voix/q/q1e0qbcr.mp3;question;Espace;3;Quel est l'âge estimé de l'Univers ?;oui
+r/q1e0qbcr;audio/voix/r/q1e0qbcr.mp3;réponse;Espace;3;La bonne réponse était : Environ 13,8 milliards d'années !;oui
 q/q1ecke3f;audio/voix/q/q1ecke3f.mp3;question;Espace;3;Combien de lunes connues Mars possède-t-elle ?;non
 r/q1ecke3f;audio/voix/r/q1ecke3f.mp3;réponse;Espace;3;La bonne réponse était : 2 !;non
-q/q1enpr2u;audio/voix/q/q1enpr2u.mp3;question;Espace;3;Quelle étoile est la plus brillante du ciel nocturne ?;non
-r/q1enpr2u;audio/voix/r/q1enpr2u.mp3;réponse;Espace;3;La bonne réponse était : Sirius !;non
+q/q1enpr2u;audio/voix/q/q1enpr2u.mp3;question;Espace;3;Quelle étoile est la plus brillante du ciel nocturne ?;oui
+r/q1enpr2u;audio/voix/r/q1enpr2u.mp3;réponse;Espace;3;La bonne réponse était : Sirius !;oui
 q/q1evv883;audio/voix/q/q1evv883.mp3;question;Espace;1;Comment s'appelle le satellite naturel de la Terre ?;non
 r/q1evv883;audio/voix/r/q1evv883.mp3;réponse;Espace;1;La bonne réponse était : La Lune !;non
-q/q1hw2kb3;audio/voix/q/q1hw2kb3.mp3;question;Espace;3;Sur quelle comète la sonde Rosetta a-t-elle déposé le robot Philae ?;non
-r/q1hw2kb3;audio/voix/r/q1hw2kb3.mp3;réponse;Espace;3;La bonne réponse était : Tchourioumov-Guérassimenko !;non
+q/q1hw2kb3;audio/voix/q/q1hw2kb3.mp3;question;Espace;3;Sur quelle comète la sonde Rosetta a-t-elle déposé le robot Philae ?;oui
+r/q1hw2kb3;audio/voix/r/q1hw2kb3.mp3;réponse;Espace;3;La bonne réponse était : Tchourioumov-Guérassimenko !;oui
 q/q1iw5cs0;audio/voix/q/q1iw5cs0.mp3;question;Espace;2;Quelle est l'étoile la plus proche après le Soleil ?;non
 r/q1iw5cs0;audio/voix/r/q1iw5cs0.mp3;réponse;Espace;2;La bonne réponse était : Proxima du Centaure !;non
-q/q1lh7a3t;audio/voix/q/q1lh7a3t.mp3;question;Espace;3;Quel est l'âge estimé de la Terre ?;non
-r/q1lh7a3t;audio/voix/r/q1lh7a3t.mp3;réponse;Espace;3;La bonne réponse était : Environ 4,5 milliards d'années !;non
+q/q1lh7a3t;audio/voix/q/q1lh7a3t.mp3;question;Espace;3;Quel est l'âge estimé de la Terre ?;oui
+r/q1lh7a3t;audio/voix/r/q1lh7a3t.mp3;réponse;Espace;3;La bonne réponse était : Environ 4,5 milliards d'années !;oui
 q/q1lqj4qk;audio/voix/q/q1lqj4qk.mp3;question;Espace;2;Quelle fut la première femme dans l'espace ?;non
 r/q1lqj4qk;audio/voix/r/q1lqj4qk.mp3;réponse;Espace;2;La bonne réponse était : Valentina Terechkova !;non
 q/q1q0llk6;audio/voix/q/q1q0llk6.mp3;question;Espace;2;Quelle planète est la plus éloignée du Soleil ?;non
@@ -1316,44 +1316,44 @@ q/q1wf1okr;audio/voix/q/q1wf1okr.mp3;question;Espace;2;Quel était le nom du pre
 r/q1wf1okr;audio/voix/r/q1wf1okr.mp3;réponse;Espace;2;La bonne réponse était : Spoutnik !;non
 q/q1wohiav;audio/voix/q/q1wohiav.mp3;question;Espace;2;Combien de temps la Lune met-elle pour faire le tour de la Terre ?;non
 r/q1wohiav;audio/voix/r/q1wohiav.mp3;réponse;Espace;2;La bonne réponse était : Environ 27 jours !;non
-q/q4af2ki;audio/voix/q/q4af2ki.mp3;question;Espace;3;Quelle unité correspond à la distance moyenne Terre-Soleil ?;non
-r/q4af2ki;audio/voix/r/q4af2ki.mp3;réponse;Espace;3;La bonne réponse était : L'unité astronomique !;non
+q/q4af2ki;audio/voix/q/q4af2ki.mp3;question;Espace;3;Quelle unité correspond à la distance moyenne Terre-Soleil ?;oui
+r/q4af2ki;audio/voix/r/q4af2ki.mp3;réponse;Espace;3;La bonne réponse était : L'unité astronomique !;oui
 q/q7d7982;audio/voix/q/q7d7982.mp3;question;Espace;2;Depuis 2006, quel astre n'est plus considéré comme une planète ?;non
 r/q7d7982;audio/voix/r/q7d7982.mp3;réponse;Espace;2;La bonne réponse était : Pluton !;non
 q/q8t6w04;audio/voix/q/q8t6w04.mp3;question;Espace;2;Comment s'appelle le volcan de Mars, le plus haut du Système solaire ?;non
 r/q8t6w04;audio/voix/r/q8t6w04.mp3;réponse;Espace;2;La bonne réponse était : Olympus Mons !;non
 q/q8wks3h;audio/voix/q/q8wks3h.mp3;question;Espace;3;Qui fut le premier Français dans l'espace, en 1982 ?;non
 r/q8wks3h;audio/voix/r/q8wks3h.mp3;réponse;Espace;3;La bonne réponse était : Jean-Loup Chrétien !;non
-q/qa0rpzx;audio/voix/q/qa0rpzx.mp3;question;Espace;3;Comment s'appellent les deux lunes de Mars ?;non
-r/qa0rpzx;audio/voix/r/qa0rpzx.mp3;réponse;Espace;3;La bonne réponse était : Phobos et Déimos !;non
-q/qc0j5ws;audio/voix/q/qc0j5ws.mp3;question;Espace;3;Dans quelle constellation se trouve l'étoile Bételgeuse ?;non
-r/qc0j5ws;audio/voix/r/qc0j5ws.mp3;réponse;Espace;3;La bonne réponse était : Orion !;non
-q/qdi411u;audio/voix/q/qdi411u.mp3;question;Espace;3;Comment s'appelle la plus grande lune de Neptune ?;non
-r/qdi411u;audio/voix/r/qdi411u.mp3;réponse;Espace;3;La bonne réponse était : Triton !;non
+q/qa0rpzx;audio/voix/q/qa0rpzx.mp3;question;Espace;3;Comment s'appellent les deux lunes de Mars ?;oui
+r/qa0rpzx;audio/voix/r/qa0rpzx.mp3;réponse;Espace;3;La bonne réponse était : Phobos et Déimos !;oui
+q/qc0j5ws;audio/voix/q/qc0j5ws.mp3;question;Espace;3;Dans quelle constellation se trouve l'étoile Bételgeuse ?;oui
+r/qc0j5ws;audio/voix/r/qc0j5ws.mp3;réponse;Espace;3;La bonne réponse était : Orion !;oui
+q/qdi411u;audio/voix/q/qdi411u.mp3;question;Espace;3;Comment s'appelle la plus grande lune de Neptune ?;oui
+r/qdi411u;audio/voix/r/qdi411u.mp3;réponse;Espace;3;La bonne réponse était : Triton !;oui
 q/qduan1f;audio/voix/q/qduan1f.mp3;question;Espace;2;Quel télescope spatial lancé en 2021 succède à Hubble ?;non
 r/qduan1f;audio/voix/r/qduan1f.mp3;réponse;Espace;2;La bonne réponse était : James-Webb !;non
-q/qeo0bxx;audio/voix/q/qeo0bxx.mp3;question;Espace;3;Quelle sonde a survolé Pluton en 2015 ?;non
-r/qeo0bxx;audio/voix/r/qeo0bxx.mp3;réponse;Espace;3;La bonne réponse était : New Horizons !;non
+q/qeo0bxx;audio/voix/q/qeo0bxx.mp3;question;Espace;3;Quelle sonde a survolé Pluton en 2015 ?;oui
+r/qeo0bxx;audio/voix/r/qeo0bxx.mp3;réponse;Espace;3;La bonne réponse était : New Horizons !;oui
 q/qfzi8uq;audio/voix/q/qfzi8uq.mp3;question;Espace;3;Quel est le nom de la station spatiale soviétique puis russe en orbite de 1986 à 2001 ?;non
 r/qfzi8uq;audio/voix/r/qfzi8uq.mp3;réponse;Espace;3;La bonne réponse était : Mir !;non
 q/qio6pa6;audio/voix/q/qio6pa6.mp3;question;Espace;1;Quelle forme a la trajectoire de la Terre autour du Soleil ?;non
 r/qio6pa6;audio/voix/r/qio6pa6.mp3;réponse;Espace;1;La bonne réponse était : Une ellipse !;non
-q/qksfso5;audio/voix/q/qksfso5.mp3;question;Espace;3;Quelles sont les quatre lunes de Jupiter découvertes par Galilée ?;non
-r/qksfso5;audio/voix/r/qksfso5.mp3;réponse;Espace;3;La bonne réponse était : Io, Europe, Ganymède, Callisto !;non
+q/qksfso5;audio/voix/q/qksfso5.mp3;question;Espace;3;Quelles sont les quatre lunes de Jupiter découvertes par Galilée ?;oui
+r/qksfso5;audio/voix/r/qksfso5.mp3;réponse;Espace;3;La bonne réponse était : Io, Europe, Ganymède, Callisto !;oui
 q/qpis4qp;audio/voix/q/qpis4qp.mp3;question;Espace;3;Quelle est la plus grande galaxie voisine de la Voie lactée ?;non
 r/qpis4qp;audio/voix/r/qpis4qp.mp3;réponse;Espace;3;La bonne réponse était : Andromède !;non
 q/qq6l6zm;audio/voix/q/qq6l6zm.mp3;question;Espace;1;Quelle étoile est la plus proche de la Terre ?;non
 r/qq6l6zm;audio/voix/r/qq6l6zm.mp3;réponse;Espace;1;La bonne réponse était : Le Soleil !;non
 q/qqhb9ng;audio/voix/q/qqhb9ng.mp3;question;Espace;3;Comment s'appelle le premier satellite artificiel, lancé en 1957 ?;non
 r/qqhb9ng;audio/voix/r/qqhb9ng.mp3;réponse;Espace;3;La bonne réponse était : Spoutnik 1 !;non
-q/qriyrpy;audio/voix/q/qriyrpy.mp3;question;Espace;3;Quelle a été la dernière mission Apollo à se poser sur la Lune ?;non
-r/qriyrpy;audio/voix/r/qriyrpy.mp3;réponse;Espace;3;La bonne réponse était : Apollo 17 !;non
+q/qriyrpy;audio/voix/q/qriyrpy.mp3;question;Espace;3;Quelle a été la dernière mission Apollo à se poser sur la Lune ?;oui
+r/qriyrpy;audio/voix/r/qriyrpy.mp3;réponse;Espace;3;La bonne réponse était : Apollo 17 !;oui
 q/qrjoaqj;audio/voix/q/qrjoaqj.mp3;question;Espace;2;Où se trouve le centre spatial d'où décollent les fusées Ariane ?;non
 r/qrjoaqj;audio/voix/r/qrjoaqj.mp3;réponse;Espace;2;La bonne réponse était : En Guyane !;non
 q/qs5n9gi;audio/voix/q/qs5n9gi.mp3;question;Espace;3;Quel astronaute français a vécu à bord de l'ISS lors de la mission Proxima ?;non
 r/qs5n9gi;audio/voix/r/qs5n9gi.mp3;réponse;Espace;3;La bonne réponse était : Thomas Pesquet !;non
-q/qt2oqrh;audio/voix/q/qt2oqrh.mp3;question;Espace;3;Quelle distance parcourt la lumière en une année, environ ?;non
-r/qt2oqrh;audio/voix/r/qt2oqrh.mp3;réponse;Espace;3;La bonne réponse était : 9 500 milliards de km !;non
+q/qt2oqrh;audio/voix/q/qt2oqrh.mp3;question;Espace;3;Quelle distance parcourt la lumière en une année, environ ?;oui
+r/qt2oqrh;audio/voix/r/qt2oqrh.mp3;réponse;Espace;3;La bonne réponse était : 9 500 milliards de km !;oui
 q/qv1oprh;audio/voix/q/qv1oprh.mp3;question;Espace;3;Quelle comète revient près de la Terre environ tous les 76 ans ?;non
 r/qv1oprh;audio/voix/r/qv1oprh.mp3;réponse;Espace;3;La bonne réponse était : La comète de Halley !;non
 q/qz8sa4p;audio/voix/q/qz8sa4p.mp3;question;Espace;3;Quel robot de la NASA explore Mars depuis 2021 ?;non
