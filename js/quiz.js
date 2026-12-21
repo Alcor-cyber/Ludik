@@ -214,8 +214,7 @@
       },
       dessiner(e, t, z, txt) {
         if (m().rendu !== m().manche && m().manche < 5) { m().rendu = m().manche; z.innerHTML = m().grilles[m().manche]; }
-        if (!m().fini) txt.textContent = `Grille ${m().manche + 1}/5 · ${secondes(t - e.debut + m().penal)} s${m().penal ? ` (dont ${m().penal / 1000} s de pénalité)` : ''}`;
-        else txt.textContent = m().txt;
+        txt.textContent = m().fini ? 'Terminé !' : `Grille ${m().manche + 1}/5`;
       },
       toucher(e, t, ev) {
         const b = ev.target.closest('[data-i]');
@@ -257,7 +256,7 @@
           z.querySelector('#mini-op').textContent = `${o.txt} = ?`;
           z.querySelector('#mini-choix').innerHTML = o.ordre.map(v => `<button type="button" data-v="${v}">${v}</button>`).join('');
         }
-        txt.textContent = m0.fini ? m0.txt : `Opération ${m0.q + 1}/5 · ${secondes(t - e.debut + m0.penal)} s`;
+        txt.textContent = m0.fini ? 'Terminé !' : `Opération ${m0.q + 1}/5`;
       },
       toucher(e, t, ev) {
         const b = ev.target.closest('[data-v]');
@@ -285,7 +284,7 @@
         const or = z.querySelector('#mini-or'), cur = z.querySelector('#mini-cur');
         or.style.left = o.g + '%'; or.style.width = o.w + '%';
         if (!m0.fini && t >= m0.pause) { cur.style.left = EXT.stop.pos(t) + '%'; z.classList.remove('dedans', 'dehors'); }
-        txt.textContent = m0.fini ? m0.txt : `Essai ${m0.tour + 1}/5 · ${m0.touches} dans la zone`;
+        txt.textContent = m0.fini ? 'Terminé !' : `Essai ${m0.tour + 1}/5`;
       },
       toucher(e, t, ev) {
         const m0 = m();
@@ -573,7 +572,7 @@
       const info = document.getElementById('mini-info');
       if (info && joue) {
         // Rien sur les autres joueurs : la surprise est au classement
-        info.textContent = mj.fini && !['moutons', 'cible', 'buzzer'].includes(e.jeu) ? `${mj.txt || 'Envoyé'} · Verdict au classement…` : mj.fini && e.jeu === 'buzzer' ? 'Verdict au classement…' : '';
+        info.textContent = mj.fini && !['moutons', 'cible'].includes(e.jeu) ? 'Verdict au classement…' : '';
       }
       if (!avant && joue) dessiner(e, t, p => { if (p !== dernierPad) { dernierPad = p; if (p >= 0) K.son([392, 523, 659, 784][p], 0.18, 'triangle', 0.15); } });
       if (t > e.fin && joue && !mj.fini) {
@@ -600,10 +599,10 @@
     }
     if (e.jeu === 'chrono') {
       const ecoule = (mj.stop ?? t) - e.debut;
-      txt.textContent = mj.fini ? secondes(ecoule) : ecoule < 3000 ? secondes(ecoule) : '? ? ?';
+      txt.textContent = !mj.fini && ecoule < 3000 ? secondes(ecoule) : '? ? ?';
       zone.classList.toggle('fini', mj.fini);
       const sous = document.getElementById('mini-sous');
-      if (sous) sous.textContent = mj.fini ? mj.txt : 'Touchez pour arrêter';
+      if (sous) sous.textContent = mj.fini ? 'Arrêté !' : 'Touchez pour arrêter';
     }
     if (e.jeu === 'memo') {
       let allume = -1;
@@ -619,7 +618,7 @@
       zone.querySelectorAll('.pad').forEach((b, k) => b.classList.toggle('allume', k === allume));
       zone.classList.toggle('a-vous', mj.mode === 'jouer' && !mj.fini);
       padSon(mj.mode === 'voir' ? allume : -1);
-      txt.textContent = mj.fini ? mj.txt : mj.mode === 'voir' ? `Regardez… (${mj.k} couleur${mj.k > 1 ? 's' : ''})` : `À vous : ${mj.idx}/${mj.k}`;
+      txt.textContent = mj.fini ? 'Terminé !' : mj.mode === 'voir' ? `Regardez… (${mj.k} couleur${mj.k > 1 ? 's' : ''})` : `À vous : ${mj.idx}/${mj.k}`;
     }
     if (e.jeu === 'cible') {
       const c = document.getElementById('mini-cible');
