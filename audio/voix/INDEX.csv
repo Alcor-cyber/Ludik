@@ -2018,8 +2018,8 @@ q/q1jcs3za;audio/voix/q/q1jcs3za.mp3;question;Marques et logos;2;Quel personnage
 r/q1jcs3za;audio/voix/r/q1jcs3za.mp3;réponse;Marques et logos;2;La bonne réponse était : Le colonel Sanders !;non
 q/q1jqvfu0;audio/voix/q/q1jqvfu0.mp3;question;Marques et logos;2;Quelle marque automobile a pour logo deux chevrons ?;non
 r/q1jqvfu0;audio/voix/r/q1jqvfu0.mp3;réponse;Marques et logos;2;La bonne réponse était : Citroën !;non
-q/q1jwd40c;audio/voix/q/q1jwd40c.mp3;question;Marques et logos;3;Combien d'anneaux figurent sur le logo d'Audi ?;non
-r/q1jwd40c;audio/voix/r/q1jwd40c.mp3;réponse;Marques et logos;3;La bonne réponse était : 4 !;non
+q/q1jwd40c;audio/voix/q/q1jwd40c.mp3;question;Marques et logos;3;Combien d'anneaux figurent sur le logo d'Audi ?;oui
+r/q1jwd40c;audio/voix/r/q1jwd40c.mp3;réponse;Marques et logos;3;La bonne réponse était : 4 !;oui
 q/q1k47vtp;audio/voix/q/q1k47vtp.mp3;question;Marques et logos;3;Quelle marque de luxe a pour emblème un carré de soie et une calèche ?;non
 r/q1k47vtp;audio/voix/r/q1k47vtp.mp3;réponse;Marques et logos;3;La bonne réponse était : Hermès !;non
 q/q1l1ogof;audio/voix/q/q1l1ogof.mp3;question;Marques et logos;3;Quel était le premier nom de Google ?;non
@@ -2028,18 +2028,18 @@ q/q1nscyif;audio/voix/q/q1nscyif.mp3;question;Marques et logos;2;Quelle marque d
 r/q1nscyif;audio/voix/r/q1nscyif.mp3;réponse;Marques et logos;2;La bonne réponse était : Puma !;non
 q/q1ra8y1q;audio/voix/q/q1ra8y1q.mp3;question;Marques et logos;1;Quelle marque a pour slogan « Just Do It » ?;non
 r/q1ra8y1q;audio/voix/r/q1ra8y1q.mp3;réponse;Marques et logos;1;La bonne réponse était : Nike !;non
-q/q1x8bvd;audio/voix/q/q1x8bvd.mp3;question;Marques et logos;2;De quel pays vient la marque IKEA ?;non
-r/q1x8bvd;audio/voix/r/q1x8bvd.mp3;réponse;Marques et logos;2;La bonne réponse était : La Suède !;non
+q/q1x8bvd;audio/voix/q/q1x8bvd.mp3;question;Marques et logos;2;De quel pays vient la marque IKEA ?;oui
+r/q1x8bvd;audio/voix/r/q1x8bvd.mp3;réponse;Marques et logos;2;La bonne réponse était : La Suède !;oui
 q/q1xa2k1e;audio/voix/q/q1xa2k1e.mp3;question;Marques et logos;2;Quel animal figure sur le logo de Lamborghini ?;non
-r/q1xa2k1e;audio/voix/r/q1xa2k1e.mp3;réponse;Marques et logos;2;La bonne réponse était : Un taureau !;non
+r/q1xa2k1e;audio/voix/r/q1xa2k1e.mp3;réponse;Marques et logos;2;La bonne réponse était : Un taureau !;oui
 q/q39vvgv;audio/voix/q/q39vvgv.mp3;question;Marques et logos;2;Quel animal figure sur le logo de Lacoste ?;non
 r/q39vvgv;audio/voix/r/q39vvgv.mp3;réponse;Marques et logos;2;La bonne réponse était : Un crocodile !;non
 q/q3a4g60;audio/voix/q/q3a4g60.mp3;question;Marques et logos;2;Quelle couleur domine le logo de McDonald's ?;non
 r/q3a4g60;audio/voix/r/q3a4g60.mp3;réponse;Marques et logos;2;La bonne réponse était : Jaune !;non
 q/q3v7jy6;audio/voix/q/q3v7jy6.mp3;question;Marques et logos;2;De quel pays vient la marque LEGO ?;non
 r/q3v7jy6;audio/voix/r/q3v7jy6.mp3;réponse;Marques et logos;2;La bonne réponse était : Le Danemark !;non
-q/qddc633;audio/voix/q/qddc633.mp3;question;Marques et logos;2;De quel pays vient la marque Samsung ?;non
-r/qddc633;audio/voix/r/qddc633.mp3;réponse;Marques et logos;2;La bonne réponse était : La Corée du Sud !;non
+q/qddc633;audio/voix/q/qddc633.mp3;question;Marques et logos;2;De quel pays vient la marque Samsung ?;oui
+r/qddc633;audio/voix/r/qddc633.mp3;réponse;Marques et logos;2;La bonne réponse était : La Corée du Sud !;oui
 q/qf0lae9;audio/voix/q/qf0lae9.mp3;question;Marques et logos;3;Quelle entreprise a créé le Walkman ?;non
 r/qf0lae9;audio/voix/r/qf0lae9.mp3;réponse;Marques et logos;3;La bonne réponse était : Sony !;non
 q/qgmayv8;audio/voix/q/qgmayv8.mp3;question;Marques et logos;2;Quel animal figurait sur le logo de Twitter avant qu'il devienne X ?;non
@@ -2062,8 +2062,8 @@ q/qxl11pj;audio/voix/q/qxl11pj.mp3;question;Marques et logos;2;Quelle marque fra
 r/qxl11pj;audio/voix/r/qxl11pj.mp3;réponse;Marques et logos;2;La bonne réponse était : Chanel !;non
 q/qyct8pa;audio/voix/q/qyct8pa.mp3;question;Marques et logos;3;Quelle marque automobile a pour logo quatre anneaux entrelacés ?;non
 r/qyct8pa;audio/voix/r/qyct8pa.mp3;réponse;Marques et logos;3;La bonne réponse était : Audi !;non
-q/qyj7o8l;audio/voix/q/qyj7o8l.mp3;question;Marques et logos;2;Quel animal figure sur le logo de Peugeot ?;non
-r/qyj7o8l;audio/voix/r/qyj7o8l.mp3;réponse;Marques et logos;2;La bonne réponse était : Un lion !;non
+q/qyj7o8l;audio/voix/q/qyj7o8l.mp3;question;Marques et logos;2;Quel animal figure sur le logo de Peugeot ?;oui
+r/qyj7o8l;audio/voix/r/qyj7o8l.mp3;réponse;Marques et logos;2;La bonne réponse était : Un lion !;oui
 q/q1023xw4;audio/voix/q/q1023xw4.mp3;question;Musique;2;Quel rappeur marseillais est connu pour son « Ovni » et son style « JuL » ?;non
 r/q1023xw4;audio/voix/r/q1023xw4.mp3;réponse;Musique;2;La bonne réponse était : Jul !;non
 q/q10dj7b7;audio/voix/q/q10dj7b7.mp3;question;Musique;2;Dans quel pays le reggae est-il né ?;oui
