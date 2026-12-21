@@ -193,7 +193,7 @@
 
   const EXT = {
     intrus: {
-      nom: 'L\'Intrus', regle: () => 'Cinq grilles, un seul intrus à chaque fois : une nuance, un pétale, une nuance, une flèche, une nuance. Une erreur coûte 3 secondes.', duree: 110000,
+      nom: 'L\'Intrus', regle: () => 'Cinq grilles, un seul intrus à chaque fois : une nuance, un pétale, une nuance, une flèche qui pointe ailleurs, une nuance. Une erreur coûte 3 secondes.', duree: 110000,
       zone: '<div class="intrus" id="mini-zone"></div><p class="etiquette" id="mini-txt"></p>',
       init(m, rnd) {
         m.manche = 0; m.penal = 0;
@@ -201,11 +201,11 @@
         // Ordre : nuancier, pétales, nuancier, flèches, nuancier
         m.grilles = [0, 2, 0, 1, 0].map(k => {
           const i = Math.floor(rnd() * 49), h = Math.floor(rnd() * 360), rot = Array.from({ length: 49 }, () => rnd());
-          const sens = rnd() < .5 ? -1 : 1;
+          const dir = Math.floor(rnd() * 4) * 90, autre = (1 + Math.floor(rnd() * 3)) * 90;
           const g = Array.from({ length: 49 }, (_, c) => {
             const x = c === i;
             if (k === 0) return `<span class="carre" style="background:hsl(${h} 72% ${x ? 60 : 54}%)"></span>`;
-            if (k === 1) return fleche(Math.floor(rot[c] * 4) * 90 + (x ? sens * 8 : 0));
+            if (k === 1) return fleche(dir + (x ? autre : 0)); // toutes dans le même sens, sauf une
             return fleur(Math.floor(rot[c] * 360), x ? 5 : 6);
           }).map((html, c) => `<button type="button" data-i="${c}">${html}</button>`).join('');
           m.intrus.push(i);
