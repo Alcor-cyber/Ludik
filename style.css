@@ -511,7 +511,7 @@ body[data-q=q-alarme] .barre{visibility:hidden}
 .stop{width:100%;min-height:40vh;display:flex;flex-direction:column;justify-content:center;gap:24px;border:4px solid #fff;border-radius:24px;background:linear-gradient(180deg,#1636c4,#0b1f86);padding:20px;box-shadow:0 8px 0 #040b38;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
 .piste{position:relative;height:56px;border-radius:14px;background:#040b38;border:3px solid #fff;overflow:hidden}
 .zone-or{position:absolute;top:0;bottom:0;background:linear-gradient(180deg,#ffe58a,#ffd23f);box-shadow:0 0 20px #ffd23f}
-.curseur{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;background:#ff4d6d;border-radius:3px;box-shadow:0 0 10px #ff4d6d}
+.curseur{position:absolute;left:0;top:-4px;bottom:-4px;width:6px;margin-left:-3px;will-change:transform;background:#ff4d6d;border-radius:3px;box-shadow:0 0 10px #ff4d6d}
 .stop-tape{font:400 clamp(36px,12vw,56px)/1 "Bowlby One",Impact,sans-serif;color:#ffd23f;text-shadow:0 4px 0 #040b38}
 .stop.dedans{border-color:#1fbf5f;box-shadow:0 8px 0 #040b38,0 0 30px #1fbf5f}
 .stop.dehors{border-color:#ff4d6d}

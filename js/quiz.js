@@ -278,12 +278,15 @@
         m.tours = L.map((w, k) => ({ w, g: rnd() * (100 - w), periode: [1500, 1250, 1050, 880, 760][k] }));
         m.tour = 0; m.t0 = e.debut; m.touches = 0; m.dist = 0; m.pause = 0;
       },
+      // Le curseur glisse image par image (transform : fluide même sur un vieux téléphone)
+      placer(p) { const c = document.getElementById('mini-cur'); if (c) c.style.transform = `translateX(${p / 100 * c.parentNode.clientWidth}px)`; },
+      anim(e, t) { const m0 = m(); if (!m0.fini && t >= m0.pause) EXT.stop.placer(EXT.stop.pos(t)); },
       pos(t) { const o = m().tours[m().tour]; const x = ((t - m().t0) / o.periode) % 2; return (x < 1 ? x : 2 - x) * 100; },
       dessiner(e, t, z, txt) {
         const m0 = m(), o = m0.tours[Math.min(m0.tour, 4)];
-        const or = z.querySelector('#mini-or'), cur = z.querySelector('#mini-cur');
+        const or = z.querySelector('#mini-or');
         or.style.left = o.g + '%'; or.style.width = o.w + '%';
-        if (!m0.fini && t >= m0.pause) { cur.style.left = EXT.stop.pos(t) + '%'; z.classList.remove('dedans', 'dehors'); }
+        if (!m0.fini && t >= m0.pause) z.classList.remove('dedans', 'dehors');
         txt.textContent = m0.fini ? 'Terminé !' : `Essai ${m0.tour + 1}/5`;
       },
       toucher(e, t, ev) {
@@ -292,7 +295,7 @@
         const o = m0.tours[m0.tour], p = EXT.stop.pos(t);
         const dedans = p >= o.g && p <= o.g + o.w;
         m0.touches += dedans; m0.dist += Math.abs(p - (o.g + o.w / 2));
-        document.getElementById('mini-cur').style.left = p + '%';
+        EXT.stop.placer(p);
         document.getElementById('mini-zone').classList.add(dedans ? 'dedans' : 'dehors');
         K.son(dedans ? 1000 : 160, 0.2, dedans ? 'triangle' : 'sawtooth');
         m0.pause = t + 900;
@@ -584,6 +587,12 @@
       }
       if (t > e.fin + 1500) { C().arret(); avancer(e); }
     }, 40);
+    // Animations continues, au rythme de l'écran
+    cancelAnimationFrame(mj.raf);
+    if (EXT[e.jeu]?.anim && joue) {
+      const boucle = () => { if (!document.getElementById('mini-zone') || S().etat.n !== e.n) return; const t = C().maintenant(); if (t >= e.debut) EXT[e.jeu].anim(e, t); mj.raf = requestAnimationFrame(boucle); };
+      mj.raf = requestAnimationFrame(boucle);
+    }
   }
 
   function dessiner(e, t, padSon) {
