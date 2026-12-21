@@ -169,7 +169,9 @@ def norm(s):
 
 
 def chercher(texte):
-    return [p for p in phrases() if p['id'] == texte or norm(texte) in norm(p['t'])]
+    P = phrases()
+    exact = [p for p in P if p['id'] == texte]
+    return exact or [p for p in P if norm(texte) in norm(p['t'])]
 
 
 def refaire(qui, nouveau=None, ton=None):
