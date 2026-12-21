@@ -449,10 +449,24 @@ body[data-q=q-alarme] .barre{visibility:hidden}
 .mini-scene.attend #mini-zone{pointer-events:none}
 .buzzer,.chrono-aveugle{width:100%;min-height:46vh;border:4px solid #fff;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
   touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer;box-shadow:0 8px 0 #040b38}
-.buzzer{background:#d6002f}
-.buzzer span{font:400 clamp(34px,11vw,56px)/1 "Bowlby One",Impact,sans-serif;color:#fff}
-.buzzer.vert{background:#1fbf5f}
-.buzzer.fini{background:#122a9c}
+.buzzer{background:radial-gradient(ellipse at 50% 0%,#2a3d9e 0%,#0b1660 60%,#060c3c 100%);gap:14px;padding:18px 0 26px;position:relative}
+.buzzer span{font:400 clamp(30px,10vw,50px)/1 "Bowlby One",Impact,sans-serif;color:#fff;text-shadow:0 3px 0 #040b38}
+.buzzer.vert span{color:#7dffb0}
+/* Lampe de plateau : rouge tant qu'il faut attendre, verte au signal */
+.bz-lampe{width:64px;height:64px;border-radius:50%;border:5px solid #c9ced8;background:radial-gradient(circle at 35% 30%,#ff9aa8,#d6002f 55%,#7a0019);box-shadow:0 0 18px #ff2a4d,inset 0 -6px 10px rgba(0,0,0,.35)}
+.buzzer.vert .bz-lampe{background:radial-gradient(circle at 35% 30%,#d6ffe5,#1fbf5f 55%,#0c6b33);box-shadow:0 0 40px 10px #39ff8a,inset 0 -6px 10px rgba(0,0,0,.3);animation:bz-flash .35s ease-in-out infinite alternate}
+.buzzer.fini .bz-lampe{background:radial-gradient(circle at 35% 30%,#9fb3ff,#2d6bff 55%,#12307a);box-shadow:0 0 14px #2d6bff;animation:none}
+@keyframes bz-flash{to{box-shadow:0 0 14px 2px #39ff8a,inset 0 -6px 10px rgba(0,0,0,.3)}}
+/* Le buzzer : socle chromé, dôme rouge qui s'enfonce */
+.bz-socle{width:min(64vw,250px);aspect-ratio:1.55;border-radius:50%;position:relative;
+  background:radial-gradient(ellipse at 50% 30%,#f4f6fa,#9aa3b5 45%,#3c4352 80%);box-shadow:0 14px 0 #1b2030,0 22px 24px rgba(0,0,0,.55)}
+.bz-socle::before{content:"";position:absolute;inset:9% 8% 12%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#2a2f3b,#0d1018)}
+.bz-bouton{position:absolute;left:16%;right:16%;top:-6%;bottom:22%;border-radius:50% 50% 46% 46%/62% 62% 38% 38%;
+  background:radial-gradient(ellipse at 38% 28%,#ffb3bd 0%,#ff2a4d 28%,#c4001f 62%,#6e0012 100%);
+  box-shadow:0 12px 0 #7a0014,0 14px 8px rgba(0,0,0,.45),inset 0 -8px 14px rgba(0,0,0,.25);transition:transform .06s,box-shadow .06s}
+.bz-bouton::after{content:"";position:absolute;left:20%;top:10%;width:34%;height:22%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(2px);transform:rotate(-14deg)}
+.buzzer.appuye .bz-bouton{transform:translateY(10px);box-shadow:0 2px 0 #7a0014,0 3px 4px rgba(0,0,0,.45),inset 0 -4px 10px rgba(0,0,0,.3)}
+.buzzer.fini .bz-bouton{filter:saturate(.5) brightness(.85)}
 .chrono-aveugle{background:linear-gradient(180deg,#1636c4,#0b1f86)}
 .chrono-aveugle b{font:400 clamp(64px,22vw,110px)/1 "Bowlby One",Impact,sans-serif;color:#ffd23f;font-variant-numeric:tabular-nums}
 .chrono-aveugle span{font-weight:800;font-size:18px}

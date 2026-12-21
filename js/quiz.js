@@ -165,6 +165,12 @@
   };
   const PLANS = [5000, 900 + 3 * PAS_MANCHE + 1200, 7000, 900 + 4 * PAS_JOKER + 1200, 7500, 4000], INTRO = PLANS.reduce((a, b) => a + b, 0);
   const ENTRACTE = 60000, ANNONCE_MINI = 4200, BELLE = 6000, LOTS = 9000, GRATTE = 30000, MINI_RES = 11000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
+  // Le « BZZZ » d'un buzzer de plateau : deux ondes carrées grinçantes et un souffle
+  const buzz = bon => {
+    const f = bon ? 196 : 98, d = bon ? 0.55 : 0.35;
+    K.son(f, d, 'square', 0.22); K.son(f * 1.5 + 3, d, 'sawtooth', 0.12); K.son(f / 2, d, 'square', 0.12);
+    K.bruit?.(d * 0.8, 0.08, 900, 0.7);
+  };
   const MINIS = {
     chrono: { nom: 'Chrono aveugle', regle: e => `Le chrono disparaît au bout de 3 secondes.<br>Arrêtez-le pile à :<span class="objectif">${e.cible} s</span>` },
     memo: { nom: 'Mémo', regle: () => 'Regardez la suite de couleurs, puis reproduisez-la. Elle s\'allonge à chaque tour : une erreur et c\'est fini.' },
@@ -530,7 +536,7 @@
     const def = MINIS[e.jeu];
     const joue = e.joueurs.includes(C().moi);
     let jeu = '';
-    if (e.jeu === 'buzzer') jeu = '<div class="buzzer" id="mini-zone"><span id="mini-txt"></span></div>';
+    if (e.jeu === 'buzzer') jeu = '<div class="buzzer" id="mini-zone"><div class="bz-lampe"></div><span id="mini-txt"></span><div class="bz-socle"><div class="bz-bouton"></div></div></div>';
     if (e.jeu === 'chrono') jeu = `<div class="chrono-aveugle" id="mini-zone"><b id="mini-txt">0,00</b><span>Objectif : ${e.cible} s</span><i id="mini-sous">Touchez pour arrêter</i></div>`;
     if (e.jeu === 'memo') jeu = `<div class="memo" id="mini-zone">${COULEURS.map((c, k) => `<button type="button" class="pad" data-pad="${k}" style="--c:${c}" aria-label="Couleur ${k + 1}"></button>`).join('')}</div><p class="etiquette" id="mini-txt"></p>`;
     if (EXT[e.jeu]) jeu = EXT[e.jeu].zone;
@@ -589,7 +595,7 @@
       zone.classList.toggle('vert', vert && !mj.fini);
       zone.classList.toggle('fini', mj.fini);
       if (vert && !mj.bip) { mj.bip = true; K.son(1200, 0.15); }
-      txt.textContent = mj.fini ? mj.txt : vert ? 'TAPEZ !' : 'Attendez…';
+      txt.textContent = mj.fini ? mj.txt : vert ? 'BUZZEZ !' : 'Attendez…';
     }
     if (e.jeu === 'chrono') {
       const ecoule = (mj.stop ?? t) - e.debut;
@@ -628,6 +634,10 @@
     if (mj.fini || t < e.debut || S().etat.n !== e.n) return;
     if (EXT[e.jeu]) return EXT[e.jeu].toucher(e, t, ev);
     if (e.jeu === 'buzzer') {
+      // Le dôme s'enfonce et le buzzer retentit
+      const z = document.getElementById('mini-zone');
+      z?.classList.add('appuye'); setTimeout(() => z?.classList.remove('appuye'), 180);
+      buzz(t >= e.vert);
       if (t < e.vert) { K.son(140, 0.4, 'sawtooth'); return envoyer(1e9, 'Faux départ'); }
       return envoyer(t - e.vert, `${Math.round(t - e.vert)} ms`);
     }
