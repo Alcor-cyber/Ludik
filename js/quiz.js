@@ -372,7 +372,7 @@
     const debut = C().maintenant() + MINI_INTRO;
     const e = { phase: 'q-mini', jeu, partie, manche, parties: p.parties, joueurs: p.joueurs, debut, seed: Math.floor(Math.random() * 1e9) };
     if (jeu === 'chrono') { e.cible = cible || 5 + Math.floor(Math.random() * 16); e.fin = debut + e.cible * 1000 + 8000; }
-    if (jeu === 'buzzer') { e.vert = debut + 1500 + Math.floor(Math.random() * 4500); e.fin = e.vert + 4000; }
+    if (jeu === 'buzzer') { e.vert = debut + 4000 + Math.floor(Math.random() * 8000); e.fin = e.vert + 4000; }
     if (jeu === 'memo') e.fin = debut + 90000;
     if (jeu === 'cible') e.fin = debut + 60000;
     if (EXT[jeu]) e.fin = debut + EXT[jeu].duree;
