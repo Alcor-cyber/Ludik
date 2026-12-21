@@ -19,7 +19,7 @@
 
   /* Questions signalées par les joueurs, et questions retirées de la banque (partagées via Firebase) */
   const cleQ = q => { let h = 5381; for (const ch of q) h = (h * 33 ^ ch.charCodeAt(0)) >>> 0; return 'q' + h.toString(36); };
-  let signalements = {}, retirees = {}, ecoute = false;
+  let signalements = {}, retirees = {}, ecoute = false, ongletSignal = -1;
   const ecouter = () => {
     if (ecoute || !C()?.base?.()) return;
     ecoute = true;
@@ -512,11 +512,13 @@
     const ret = Object.entries(retirees);
     const carte = ([k, x], retiree) => `<div class="signal">
         <p class="signal-meta">${K.esc(x.c || '')}${x.d ? ` · ${['', 'Facile', 'Moyenne', 'Difficile'][x.d]}` : ''}${retiree ? '' : ` · <b>${Object.keys(x.par || {}).length} signalement${Object.keys(x.par || {}).length > 1 ? 's' : ''}</b>`}</p>
+        ${retiree ? '' : `<p class="signal-types">${x.types?.voix ? '<span class="type-voix">🔊 Voix</span>' : ''}${x.types?.question || !x.types ? '<span class="type-question">❓ Question</span>' : ''}</p>`}
         <p class="signal-q">${K.esc(x.q)}</p>
+        ${x.types?.voix && !retiree ? `<div class="duo"><button type="button" class="gros clair" data-a="qecouter" data-f="q/${k}">▶ Question</button><button type="button" class="gros clair" data-a="qecouter" data-f="r/${k}">▶ Réponse</button></div>` : ''}
         ${x.choix ? `<ul class="signal-rep">${x.choix.map(t => `<li class="${t === x.bonne ? 'bonne' : ''}">${t === x.bonne ? '✓ ' : ''}${K.esc(t)}</li>`).join('')}</ul>` : ''}
         ${retiree ? `<div class="duo"><button type="button" class="gros clair" data-a="qrestaurer" data-k="${k}">Remettre en service</button></div>`
           : `<p class="signal-par">Par ${Object.values(x.par || {}).map(K.esc).join(', ')}</p>
-        <div class="duo"><button type="button" class="gros clair" data-a="qgarder" data-k="${k}">Remettre en service</button><button type="button" class="gros" data-a="qretirer" data-k="${k}">Supprimer</button></div>`}
+        <div class="duo"><button type="button" class="gros clair" data-a="qgarder" data-k="${k}">${x.types?.voix && !x.types?.question ? 'Réglé' : 'Remettre en service'}</button><button type="button" class="gros" data-a="qretirer" data-k="${k}">Supprimer</button></div>`}
       </div>`;
     return `<p class="etiquette">Questions signalées (${sig.length})</p>
       ${sig.length ? sig.map(x => carte(x, false)).join('') : '<p class="attente">Aucune question signalée. Le public est conquis.</p>'}
@@ -1039,7 +1041,11 @@
           ${e.joueurs.includes(moi) ? `<p class="gain ${g > 0 ? 'ok' : g < 0 ? 'ko' : ''}">${g > 0 ? `+${g}` : g < 0 ? `−${-g}` : mine == null ? 'Pas de réponse' : mine === e.bonne ? '0' : 'Raté'}</p>
             ${notes.length ? `<p class="notes">${notes.map(K.esc).join(' · ')}</p>` : ''}` : ''}
           ${C().classementHtml(cl, 5, e.gains || {})}
-          ${dejaSignale.has(cleQ(e.q)) ? '<p class="signale-ok">⚠️ Question signalée, merci.</p>' : '<button type="button" class="signaler" data-a="qsignal">⚠️ Signaler la question</button>'}
+          ${dejaSignale.has(cleQ(e.q)) ? '<p class="signale-ok">⚠️ Signalement envoyé, merci.</p>'
+            : ongletSignal === e.n ? `<div class="onglet-signal"><p>Quel problème ?</p>
+                <div class="duo"><button type="button" class="gros clair" data-a="qsignaler" data-t="question">❓ Question</button><button type="button" class="gros clair" data-a="qsignaler" data-t="voix">🔊 Voix</button></div>
+                <button type="button" class="signaler" data-a="qsignal">Annuler</button></div>`
+            : '<button type="button" class="signaler" data-a="qsignal">⚠️ Signaler un problème</button>'}
           ${e.pause ? `<p class="en-pause">Pause</p>` : ''}
           ${hote ? `<button class="gros ${e.pause ? '' : 'clair'} large" data-a="qpause" type="button">${e.pause ? 'Reprendre' : 'Pause'}</button>` : e.pause ? attente(`${nom(s.hote)} a mis le jeu en pause.`) : ''}`;
       }
@@ -1192,16 +1198,19 @@
         C().rafraichir();
       },
       qniv: () => { reg.niv = (reg.niv + 1) % NIVEAUX.length; C().rafraichir(); },
-      qsignal: () => {
-        const e = S().etat;
+      // Ouvre (ou referme) l'onglet : problème de question ou de voix
+      qsignal: () => { const e = S().etat; ongletSignal = ongletSignal === e.n ? -1 : e.n; C().rafraichir(); },
+      qsignaler: b => {
+        const e = S().etat, type = b.dataset.t;
         if (e.phase !== 'q-correction' || !C().base?.()) return;
         const k = cleQ(e.q);
         if (dejaSignale.has(k)) return;
         dejaSignale.add(k);
-        C().base().ref('signalements/' + k).update({ q: e.q, c: e.c, d: e.d || 0, bonne: e.choix[e.bonne], choix: e.choix, t: firebase.database.ServerValue.TIMESTAMP, ['par/' + C().moi]: C().nomBrut(C().moi) })
-          .then(() => Ludik.toast('Merci, la question est signalée.'), () => { dejaSignale.delete(k); Ludik.toast('Signalement impossible pour le moment.'); C().rafraichir(); });
+        C().base().ref('signalements/' + k).update({ q: e.q, c: e.c, d: e.d || 0, bonne: e.choix[e.bonne], choix: e.choix, t: firebase.database.ServerValue.TIMESTAMP, ['par/' + C().moi]: C().nomBrut(C().moi), ['types/' + type]: true })
+          .then(() => Ludik.toast(type === 'voix' ? 'Merci, la voix est signalée.' : 'Merci, la question est signalée.'), () => { dejaSignale.delete(k); Ludik.toast('Signalement impossible pour le moment.'); C().rafraichir(); });
         C().rafraichir();
       },
+      qecouter: b => { const a = new Audio(`audio/voix/${b.dataset.f}.mp3`); a.play().catch(() => Ludik.toast('Pas encore d\'enregistrement pour cette phrase.')); },
       qgarder: b => { C().base().ref('signalements/' + b.dataset.k).remove(); },
       qretirer: b => {
         const x = signalements[b.dataset.k]; if (!x) return;
