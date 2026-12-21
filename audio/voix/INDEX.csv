@@ -56,8 +56,8 @@ q/q148st0p;audio/voix/q/q148st0p.mp3;question;Animaux;3;Quel animal a la morsure
 r/q148st0p;audio/voix/r/q148st0p.mp3;réponse;Animaux;3;La bonne réponse était : Le crocodile marin !;non
 q/q1492afv;audio/voix/q/q1492afv.mp3;question;Animaux;2;Comment appelle-t-on le cri du loup ?;non
 r/q1492afv;audio/voix/r/q1492afv.mp3;réponse;Animaux;2;La bonne réponse était : Le hurlement !;non
-q/q14rwxe0;audio/voix/q/q14rwxe0.mp3;question;Animaux;3;Quel insecte produit la soie ?;non
-r/q14rwxe0;audio/voix/r/q14rwxe0.mp3;réponse;Animaux;3;La bonne réponse était : Le bombyx du mûrier !;non
+q/q14rwxe0;audio/voix/q/q14rwxe0.mp3;question;Animaux;3;Quel insecte produit la soie ?;oui
+r/q14rwxe0;audio/voix/r/q14rwxe0.mp3;réponse;Animaux;3;La bonne réponse était : Le bombyx du mûrier !;oui
 q/q14xeddd;audio/voix/q/q14xeddd.mp3;question;Animaux;2;Combien de bras a une étoile de mer, le plus souvent ?;non
 r/q14xeddd;audio/voix/r/q14xeddd.mp3;réponse;Animaux;2;La bonne réponse était : 5 !;non
 q/q16ch154;audio/voix/q/q16ch154.mp3;question;Animaux;3;Comment appelle-t-on un groupe de loups ?;non
@@ -66,15 +66,15 @@ q/q16f89xk;audio/voix/q/q16f89xk.mp3;question;Animaux;1;Comment s'appelle le pet
 r/q16f89xk;audio/voix/r/q16f89xk.mp3;réponse;Animaux;1;La bonne réponse était : Le poulain !;non
 q/q17uke1d;audio/voix/q/q17uke1d.mp3;question;Animaux;2;Comment s'appelle le petit du sanglier ?;non
 r/q17uke1d;audio/voix/r/q17uke1d.mp3;réponse;Animaux;2;La bonne réponse était : Le marcassin !;non
-q/q183yntg;audio/voix/q/q183yntg.mp3;question;Animaux;3;Comment s'appelle le petit du lièvre ?;non
-r/q183yntg;audio/voix/r/q183yntg.mp3;réponse;Animaux;3;La bonne réponse était : Le levraut !;non
+q/q183yntg;audio/voix/q/q183yntg.mp3;question;Animaux;3;Comment s'appelle le petit du lièvre ?;oui
+r/q183yntg;audio/voix/r/q183yntg.mp3;réponse;Animaux;3;La bonne réponse était : Le levraut !;oui
 q/q19cwkyb;audio/voix/q/q19cwkyb.mp3;question;Animaux;3;Combien de vertèbres a le cou d'une girafe ?;non
 r/q19cwkyb;audio/voix/r/q19cwkyb.mp3;réponse;Animaux;3;La bonne réponse était : 7 !;non
 q/q19zokyb;audio/voix/q/q19zokyb.mp3;question;Animaux;3;Quel animal a les yeux les plus gros du règne animal ?;non
 r/q19zokyb;audio/voix/r/q19zokyb.mp3;réponse;Animaux;3;La bonne réponse était : Le calmar colossal !;non
 q/q1akll83;audio/voix/q/q1akll83.mp3;question;Animaux;3;Quel est le plus grand poisson du monde ?;non
 r/q1akll83;audio/voix/r/q1akll83.mp3;réponse;Animaux;3;La bonne réponse était : Le requin-baleine !;non
-q/q1ba91hd;audio/voix/q/q1ba91hd.mp3;question;Animaux;3;De quelle couleur est la langue de la girafe ?;non
+q/q1ba91hd;audio/voix/q/q1ba91hd.mp3;question;Animaux;3;De quelle couleur est la langue de la girafe ?;oui
 r/q1ba91hd;audio/voix/r/q1ba91hd.mp3;réponse;Animaux;3;La bonne réponse était : Bleu-noir !;non
 q/q1dxyqbr;audio/voix/q/q1dxyqbr.mp3;question;Animaux;3;Comment s'appelle la femelle du sanglier ?;non
 r/q1dxyqbr;audio/voix/r/q1dxyqbr.mp3;réponse;Animaux;3;La bonne réponse était : La laie !;non
@@ -144,8 +144,8 @@ q/qizvcbo;audio/voix/q/qizvcbo.mp3;question;Animaux;3;Quel animal est le plus ra
 r/qizvcbo;audio/voix/r/qizvcbo.mp3;réponse;Animaux;3;La bonne réponse était : Le faucon pèlerin !;non
 q/qmrxsmh;audio/voix/q/qmrxsmh.mp3;question;Animaux;2;Quel animal fabrique des barrages sur les rivières ?;non
 r/qmrxsmh;audio/voix/r/qmrxsmh.mp3;réponse;Animaux;2;La bonne réponse était : Le castor !;non
-q/qp7awqo;audio/voix/q/qp7awqo.mp3;question;Animaux;3;Quel poisson est capable de changer de sexe au cours de sa vie ?;non
-r/qp7awqo;audio/voix/r/qp7awqo.mp3;réponse;Animaux;3;La bonne réponse était : Le poisson-clown !;non
+q/qp7awqo;audio/voix/q/qp7awqo.mp3;question;Animaux;3;Quel poisson est capable de changer de sexe au cours de sa vie ?;oui
+r/qp7awqo;audio/voix/r/qp7awqo.mp3;réponse;Animaux;3;La bonne réponse était : Le poisson-clown !;oui
 q/qp8vyq9;audio/voix/q/qp8vyq9.mp3;question;Animaux;2;Quel animal migre le plus loin chaque année, d'un pôle à l'autre ?;non
 r/qp8vyq9;audio/voix/r/qp8vyq9.mp3;réponse;Animaux;2;La bonne réponse était : La sterne arctique !;non
 q/qpyucy3;audio/voix/q/qpyucy3.mp3;question;Animaux;1;Quel est le cri du chat ?;non
@@ -156,9 +156,9 @@ q/qrbne3j;audio/voix/q/qrbne3j.mp3;question;Animaux;3;Quel insecte peut porter j
 r/qrbne3j;audio/voix/r/qrbne3j.mp3;réponse;Animaux;3;La bonne réponse était : La fourmi !;non
 q/quoekk0;audio/voix/q/quoekk0.mp3;question;Animaux;2;Quel est le seul oiseau capable de voler en arrière ?;non
 r/quoekk0;audio/voix/r/quoekk0.mp3;réponse;Animaux;2;La bonne réponse était : Le colibri !;non
-q/qv6it8o;audio/voix/q/qv6it8o.mp3;question;Animaux;3;Comment s'appelle le cri de l'éléphant ?;non
+q/qv6it8o;audio/voix/q/qv6it8o.mp3;question;Animaux;3;Comment s'appelle le cri de l'éléphant ?;oui
 r/qv6it8o;audio/voix/r/qv6it8o.mp3;réponse;Animaux;3;La bonne réponse était : Il barrit !;non
-q/qygswq6;audio/voix/q/qygswq6.mp3;question;Animaux;3;Comment s'appelle le cri du cerf ?;non
+q/qygswq6;audio/voix/q/qygswq6.mp3;question;Animaux;3;Comment s'appelle le cri du cerf ?;oui
 r/qygswq6;audio/voix/r/qygswq6.mp3;réponse;Animaux;3;La bonne réponse était : Il brame !;non
 q/qytcbel;audio/voix/q/qytcbel.mp3;question;Animaux;2;Quel est le plus grand des félins ?;non
 r/qytcbel;audio/voix/r/qytcbel.mp3;réponse;Animaux;2;La bonne réponse était : Le tigre !;non
@@ -184,8 +184,8 @@ q/q17env5h;audio/voix/q/q17env5h.mp3;question;Années 2000;3;Quel film de 2009 d
 r/q17env5h;audio/voix/r/q17env5h.mp3;réponse;Années 2000;3;La bonne réponse était : Avatar !;non
 q/q17wg92h;audio/voix/q/q17wg92h.mp3;question;Années 2000;2;Quelle saga de livres pour ados, publiée de 1997 à 2007, a connu sa fin avec « Les Reliques de la Mort » ?;non
 r/q17wg92h;audio/voix/r/q17wg92h.mp3;réponse;Années 2000;2;La bonne réponse était : Harry Potter !;non
-q/q18psde;audio/voix/q/q18psde.mp3;question;Années 2000;3;Qui gagne la première saison de « Star Academy » en France (2001) ?;non
-r/q18psde;audio/voix/r/q18psde.mp3;réponse;Années 2000;3;La bonne réponse était : Jenifer !;non
+q/q18psde;audio/voix/q/q18psde.mp3;question;Années 2000;3;Qui gagne la première saison de « Star Academy » en France (2001) ?;oui
+r/q18psde;audio/voix/r/q18psde.mp3;réponse;Années 2000;3;La bonne réponse était : Jenifer !;oui
 q/q18si3pz;audio/voix/q/q18si3pz.mp3;question;Années 2000;2;Dans quelle ville se déroule « Bienvenue chez les Ch'tis » ?;non
 r/q18si3pz;audio/voix/r/q18si3pz.mp3;réponse;Années 2000;2;La bonne réponse était : Bergues !;non
 q/q1bgbref;audio/voix/q/q1bgbref.mp3;question;Années 2000;1;Quel jeu télé de TF1 des années 2000 cachait les prix dans des boîtes ouvertes une à une ?;oui
@@ -234,8 +234,8 @@ q/q1vlujcm;audio/voix/q/q1vlujcm.mp3;question;Années 2000;2;En quelle année a 
 r/q1vlujcm;audio/voix/r/q1vlujcm.mp3;réponse;Années 2000;2;La bonne réponse était : 2007 !;non
 q/q1vm1p27;audio/voix/q/q1vm1p27.mp3;question;Années 2000;3;Quel chanteur, gagnant de la Star Academy 2004, est décédé en 2007 ?;non
 r/q1vm1p27;audio/voix/r/q1vm1p27.mp3;réponse;Années 2000;3;La bonne réponse était : Grégory Lemarchal !;non
-q/q1w9fzla;audio/voix/q/q1w9fzla.mp3;question;Années 2000;3;Quelle banque américaine fait faillite en septembre 2008 ?;non
-r/q1w9fzla;audio/voix/r/q1w9fzla.mp3;réponse;Années 2000;3;La bonne réponse était : Lehman Brothers !;non
+q/q1w9fzla;audio/voix/q/q1w9fzla.mp3;question;Années 2000;3;Quelle banque américaine fait faillite en septembre 2008 ?;oui
+r/q1w9fzla;audio/voix/r/q1w9fzla.mp3;réponse;Années 2000;3;La bonne réponse était : Lehman Brothers !;oui
 q/q1wd3tj2;audio/voix/q/q1wd3tj2.mp3;question;Années 2000;2;Quelle chanteuse a chanté « Moi… Lolita » ?;non
 r/q1wd3tj2;audio/voix/r/q1wd3tj2.mp3;réponse;Années 2000;2;La bonne réponse était : Alizée !;non
 q/q1xr7utq;audio/voix/q/q1xr7utq.mp3;question;Années 2000;3;Qui a remporté la première saison de la Star Academy, en 2001 ?;non
@@ -246,8 +246,8 @@ q/q4uor;audio/voix/q/q4uor.mp3;question;Années 2000;1;Quel film de super-héros
 r/q4uor;audio/voix/r/q4uor.mp3;réponse;Années 2000;1;La bonne réponse était : Spider-Man !;oui
 q/q56vvak;audio/voix/q/q56vvak.mp3;question;Années 2000;1;Dans « Kaamelott », quel est le roi ?;non
 r/q56vvak;audio/voix/r/q56vvak.mp3;réponse;Années 2000;1;La bonne réponse était : Arthur !;non
-q/q6jq9q9;audio/voix/q/q6jq9q9.mp3;question;Années 2000;3;Quel site de partage de vidéos est racheté par Google en 2006 ?;non
-r/q6jq9q9;audio/voix/r/q6jq9q9.mp3;réponse;Années 2000;3;La bonne réponse était : YouTube !;non
+q/q6jq9q9;audio/voix/q/q6jq9q9.mp3;question;Années 2000;3;Quel site de partage de vidéos est racheté par Google en 2006 ?;oui
+r/q6jq9q9;audio/voix/r/q6jq9q9.mp3;réponse;Années 2000;3;La bonne réponse était : YouTube !;oui
 q/q6vpgud;audio/voix/q/q6vpgud.mp3;question;Années 2000;2;Quel jeu en ligne de Blizzard sorti en 2004 a réuni des millions de joueurs ?;non
 r/q6vpgud;audio/voix/r/q6vpgud.mp3;réponse;Années 2000;2;La bonne réponse était : World of Warcraft !;non
 q/q8hnecm;audio/voix/q/q8hnecm.mp3;question;Années 2000;2;Quel chanteur a gagné la deuxième saison de la Star Academy en 2002 ?;non
@@ -260,10 +260,10 @@ q/qa1xppc;audio/voix/q/qa1xppc.mp3;question;Années 2000;3;Qui remporte l'élect
 r/qa1xppc;audio/voix/r/qa1xppc.mp3;réponse;Années 2000;3;La bonne réponse était : Nicolas Sarkozy !;non
 q/qanup5c;audio/voix/q/qanup5c.mp3;question;Années 2000;3;En quelle année Facebook est-il fondé ?;non
 r/qanup5c;audio/voix/r/qanup5c.mp3;réponse;Années 2000;3;La bonne réponse était : 2004 !;non
-q/qdpq47l;audio/voix/q/qdpq47l.mp3;question;Années 2000;3;En quelle année un tsunami dévaste-t-il les côtes de l'océan Indien un 26 décembre ?;non
-r/qdpq47l;audio/voix/r/qdpq47l.mp3;réponse;Années 2000;3;La bonne réponse était : 2004 !;non
-q/qeu7h4v;audio/voix/q/qeu7h4v.mp3;question;Années 2000;3;Quelle sonde de la NASA se pose sur Mars en 2004 avec sa jumelle Opportunity ?;non
-r/qeu7h4v;audio/voix/r/qeu7h4v.mp3;réponse;Années 2000;3;La bonne réponse était : Spirit !;non
+q/qdpq47l;audio/voix/q/qdpq47l.mp3;question;Années 2000;3;En quelle année un tsunami dévaste-t-il les côtes de l'océan Indien un 26 décembre ?;oui
+r/qdpq47l;audio/voix/r/qdpq47l.mp3;réponse;Années 2000;3;La bonne réponse était : 2004 !;oui
+q/qeu7h4v;audio/voix/q/qeu7h4v.mp3;question;Années 2000;3;Quelle sonde de la NASA se pose sur Mars en 2004 avec sa jumelle Opportunity ?;oui
+r/qeu7h4v;audio/voix/r/qeu7h4v.mp3;réponse;Années 2000;3;La bonne réponse était : Spirit !;oui
 q/qezz6zy;audio/voix/q/qezz6zy.mp3;question;Années 2000;1;Quel réseau social Mark Zuckerberg a-t-il créé en 2004 ?;oui
 r/qezz6zy;audio/voix/r/qezz6zy.mp3;réponse;Années 2000;1;La bonne réponse était : Facebook !;oui
 q/qf4z6y9;audio/voix/q/qf4z6y9.mp3;question;Années 2000;2;Quelle chanteuse a sorti « Ma philosophie » en 2004 ?;non
@@ -288,8 +288,8 @@ q/qmi14l0;audio/voix/q/qmi14l0.mp3;question;Années 2000;1;Quelle grenouille à 
 r/qmi14l0;audio/voix/r/qmi14l0.mp3;réponse;Années 2000;1;La bonne réponse était : Crazy Frog !;non
 q/qo2r5j8;audio/voix/q/qo2r5j8.mp3;question;Années 2000;3;Quel ouragan dévaste La Nouvelle-Orléans en 2005 ?;non
 r/qo2r5j8;audio/voix/r/qo2r5j8.mp3;réponse;Années 2000;3;La bonne réponse était : Katrina !;non
-q/qqtossi;audio/voix/q/qqtossi.mp3;question;Années 2000;3;En quelle année le Concorde effectue-t-il son dernier vol commercial ?;non
-r/qqtossi;audio/voix/r/qqtossi.mp3;réponse;Années 2000;3;La bonne réponse était : 2003 !;non
+q/qqtossi;audio/voix/q/qqtossi.mp3;question;Années 2000;3;En quelle année le Concorde effectue-t-il son dernier vol commercial ?;oui
+r/qqtossi;audio/voix/r/qqtossi.mp3;réponse;Années 2000;3;La bonne réponse était : 2003 !;oui
 q/qr4vhvq;audio/voix/q/qr4vhvq.mp3;question;Années 2000;2;Quel téléphone de Sony Ericsson était célèbre pour sa fonction baladeur « Walkman » ?;non
 r/qr4vhvq;audio/voix/r/qr4vhvq.mp3;réponse;Années 2000;2;La bonne réponse était : Le W800 !;non
 q/qt2h464;audio/voix/q/qt2h464.mp3;question;Années 2000;2;En quelle année Wikipédia a-t-il été lancé ?;non
@@ -298,8 +298,8 @@ q/qtvn9qp;audio/voix/q/qtvn9qp.mp3;question;Années 2000;1;Quelle aventure de TF
 r/qtvn9qp;audio/voix/r/qtvn9qp.mp3;réponse;Années 2000;1;La bonne réponse était : Koh-Lanta !;non
 q/quv8w7n;audio/voix/q/quv8w7n.mp3;question;Années 2000;2;Quelle saga de films de pirates a débuté en 2003 ?;oui
 r/quv8w7n;audio/voix/r/quv8w7n.mp3;réponse;Années 2000;2;La bonne réponse était : Pirates des Caraïbes !;oui
-q/qv060ad;audio/voix/q/qv060ad.mp3;question;Années 2000;3;Quel réseau social professionnel est lancé en 2003 ?;non
-r/qv060ad;audio/voix/r/qv060ad.mp3;réponse;Années 2000;3;La bonne réponse était : LinkedIn !;non
+q/qv060ad;audio/voix/q/qv060ad.mp3;question;Années 2000;3;Quel réseau social professionnel est lancé en 2003 ?;oui
+r/qv060ad;audio/voix/r/qv060ad.mp3;réponse;Années 2000;3;La bonne réponse était : LinkedIn !;oui
 q/qv3pee9;audio/voix/q/qv3pee9.mp3;question;Années 2000;1;En quelle année est sorti le premier iPhone ?;oui
 r/qv3pee9;audio/voix/r/qv3pee9.mp3;réponse;Années 2000;1;La bonne réponse était : 2007 !;oui
 q/qvfglrp;audio/voix/q/qvfglrp.mp3;question;Années 2000;2;Quelle émission de M6 a enfermé des candidats dans un loft en 2001 ?;non
@@ -310,8 +310,8 @@ q/q100sxo;audio/voix/q/q100sxo.mp3;question;Années 90;2;Quelle princesse a perd
 r/q100sxo;audio/voix/r/q100sxo.mp3;réponse;Années 90;2;La bonne réponse était : Diana !;non
 q/q10ecrep;audio/voix/q/q10ecrep.mp3;question;Années 90;2;Sur quelle chaîne était diffusé le « Club Dorothée » ?;oui
 r/q10ecrep;audio/voix/r/q10ecrep.mp3;réponse;Années 90;2;La bonne réponse était : TF1 !;oui
-q/q10qkpfq;audio/voix/q/q10qkpfq.mp3;question;Années 90;3;Quel pays se sépare pacifiquement en deux le 1er janvier 1993 ?;non
-r/q10qkpfq;audio/voix/r/q10qkpfq.mp3;réponse;Années 90;3;La bonne réponse était : La Tchécoslovaquie !;non
+q/q10qkpfq;audio/voix/q/q10qkpfq.mp3;question;Années 90;3;Quel pays se sépare pacifiquement en deux le 1er janvier 1993 ?;oui
+r/q10qkpfq;audio/voix/r/q10qkpfq.mp3;réponse;Années 90;3;La bonne réponse était : La Tchécoslovaquie !;oui
 q/q10u9hl7;audio/voix/q/q10u9hl7.mp3;question;Années 90;1;Quelle console de Sony est sortie en Europe en 1995 ?;oui
 r/q10u9hl7;audio/voix/r/q10u9hl7.mp3;réponse;Années 90;1;La bonne réponse était : La PlayStation !;oui
 q/q1211cvf;audio/voix/q/q1211cvf.mp3;question;Années 90;1;Quel jeu de Nintendo de 1996 voit Mario explorer un château en 3D ?;oui
@@ -324,12 +324,12 @@ q/q17am8ak;audio/voix/q/q17am8ak.mp3;question;Années 90;2;En quelle année le t
 r/q17am8ak;audio/voix/r/q17am8ak.mp3;réponse;Années 90;2;La bonne réponse était : 1994 !;non
 q/q17mkax4;audio/voix/q/q17mkax4.mp3;question;Années 90;1;Quel film de 1997 a pour chanson « My Heart Will Go On » ?;oui
 r/q17mkax4;audio/voix/r/q17mkax4.mp3;réponse;Années 90;1;La bonne réponse était : Titanic !;oui
-q/q17rm82o;audio/voix/q/q17rm82o.mp3;question;Années 90;3;En quelle année Hong Kong est-il rétrocédé à la Chine ?;non
-r/q17rm82o;audio/voix/r/q17rm82o.mp3;réponse;Années 90;3;La bonne réponse était : 1997 !;non
+q/q17rm82o;audio/voix/q/q17rm82o.mp3;question;Années 90;3;En quelle année Hong Kong est-il rétrocédé à la Chine ?;oui
+r/q17rm82o;audio/voix/r/q17rm82o.mp3;réponse;Années 90;3;La bonne réponse était : 1997 !;oui
 q/q195mqtw;audio/voix/q/q195mqtw.mp3;question;Années 90;2;Quels petits disques cartonnés s'échangeaient dans les cours de récré vers 1995 ?;oui
 r/q195mqtw;audio/voix/r/q195mqtw.mp3;réponse;Années 90;2;La bonne réponse était : Les Pogs !;oui
-q/q19lhchy;audio/voix/q/q19lhchy.mp3;question;Années 90;3;Quel ordinateur d'IBM bat Garry Kasparov aux échecs en 1997 ?;non
-r/q19lhchy;audio/voix/r/q19lhchy.mp3;réponse;Années 90;3;La bonne réponse était : Deep Blue !;non
+q/q19lhchy;audio/voix/q/q19lhchy.mp3;question;Années 90;3;Quel ordinateur d'IBM bat Garry Kasparov aux échecs en 1997 ?;oui
+r/q19lhchy;audio/voix/r/q19lhchy.mp3;réponse;Années 90;3;La bonne réponse était : Deep Blue !;oui
 q/q19y790u;audio/voix/q/q19y790u.mp3;question;Années 90;2;Quel film de 1993 ramène des dinosaures à la vie dans un parc ?;oui
 r/q19y790u;audio/voix/r/q19y790u.mp3;réponse;Années 90;2;La bonne réponse était : Jurassic Park !;oui
 q/q1a32wos;audio/voix/q/q1a32wos.mp3;question;Années 90;2;Quelle console Nintendo de 1996 porte le chiffre de ses bits dans son nom ?;oui
@@ -342,7 +342,7 @@ q/q1fchvni;audio/voix/q/q1fchvni.mp3;question;Années 90;1;Quel petit animal vir
 r/q1fchvni;audio/voix/r/q1fchvni.mp3;réponse;Années 90;1;La bonne réponse était : Le Tamagotchi !;oui
 q/q1icwvli;audio/voix/q/q1icwvli.mp3;question;Années 90;3;Quelle brebis clonée est née en Écosse en 1996 ?;non
 r/q1icwvli;audio/voix/r/q1icwvli.mp3;réponse;Années 90;3;La bonne réponse était : Dolly !;non
-q/q1oh2eyv;audio/voix/q/q1oh2eyv.mp3;question;Années 90;3;Quel traité signé en 1992 crée l'Union européenne ?;non
+q/q1oh2eyv;audio/voix/q/q1oh2eyv.mp3;question;Années 90;3;Quel traité signé en 1992 crée l'Union européenne ?;oui
 r/q1oh2eyv;audio/voix/r/q1oh2eyv.mp3;réponse;Années 90;3;La bonne réponse était : Le traité de Maastricht !;non
 q/q1q2vm3h;audio/voix/q/q1q2vm3h.mp3;question;Années 90;3;Quelle équipe la France bat-elle 3-0 en finale du Mondial 1998 ?;non
 r/q1q2vm3h;audio/voix/r/q1q2vm3h.mp3;réponse;Années 90;3;La bonne réponse était : Le Brésil !;non
@@ -358,8 +358,8 @@ q/q2bosuv;audio/voix/q/q2bosuv.mp3;question;Années 90;2;Quel boys band françai
 r/q2bosuv;audio/voix/r/q2bosuv.mp3;réponse;Années 90;2;La bonne réponse était : 2Be3 !;non
 q/q3bgdej;audio/voix/q/q3bgdej.mp3;question;Années 90;3;Quel était le nom de la souris aux grands pieds des papeteries des années 90 ?;oui
 r/q3bgdej;audio/voix/r/q3bgdej.mp3;réponse;Années 90;3;La bonne réponse était : Diddl !;oui
-q/q8khuhw;audio/voix/q/q8khuhw.mp3;question;Années 90;3;En quelle année Nelson Mandela est-il libéré de prison ?;non
-r/q8khuhw;audio/voix/r/q8khuhw.mp3;réponse;Années 90;3;La bonne réponse était : 1990 !;non
+q/q8khuhw;audio/voix/q/q8khuhw.mp3;question;Années 90;3;En quelle année Nelson Mandela est-il libéré de prison ?;oui
+r/q8khuhw;audio/voix/r/q8khuhw.mp3;réponse;Années 90;3;La bonne réponse était : 1990 !;oui
 q/q9nvhy3;audio/voix/q/q9nvhy3.mp3;question;Années 90;1;Quel groupe de rock de Seattle était mené par Kurt Cobain ?;oui
 r/q9nvhy3;audio/voix/r/q9nvhy3.mp3;réponse;Années 90;1;La bonne réponse était : Nirvana !;oui
 q/qbb3ofz;audio/voix/q/qbb3ofz.mp3;question;Années 90;1;Quel dessin animé japonais suit Sacha et son Pikachu ?;oui
@@ -426,8 +426,8 @@ q/q1ody4em;audio/voix/q/q1ody4em.mp3;question;Arts et lettres;3;Dans quel musée
 r/q1ody4em;audio/voix/r/q1ody4em.mp3;réponse;Arts et lettres;3;La bonne réponse était : Le MoMA de New York !;oui
 q/q1or8pnb;audio/voix/q/q1or8pnb.mp3;question;Arts et lettres;2;Qui a écrit « Les Trois Mousquetaires » ?;oui
 r/q1or8pnb;audio/voix/r/q1or8pnb.mp3;réponse;Arts et lettres;2;La bonne réponse était : Alexandre Dumas !;oui
-q/q1p4p5eb;audio/voix/q/q1p4p5eb.mp3;question;Arts et lettres;3;Quel mouvement artistique fonde André Breton en 1924 ?;non
-r/q1p4p5eb;audio/voix/r/q1p4p5eb.mp3;réponse;Arts et lettres;3;La bonne réponse était : Le surréalisme !;non
+q/q1p4p5eb;audio/voix/q/q1p4p5eb.mp3;question;Arts et lettres;3;Quel mouvement artistique fonde André Breton en 1924 ?;oui
+r/q1p4p5eb;audio/voix/r/q1p4p5eb.mp3;réponse;Arts et lettres;3;La bonne réponse était : Le surréalisme !;oui
 q/q1qcsrt6;audio/voix/q/q1qcsrt6.mp3;question;Arts et lettres;3;Quel artiste a peint des boîtes de soupe Campbell ?;oui
 r/q1qcsrt6;audio/voix/r/q1qcsrt6.mp3;réponse;Arts et lettres;3;La bonne réponse était : Andy Warhol !;oui
 q/q1qlawrf;audio/voix/q/q1qlawrf.mp3;question;Arts et lettres;2;Qui a écrit « Harry Potter » ?;oui
@@ -435,7 +435,7 @@ r/q1qlawrf;audio/voix/r/q1qlawrf.mp3;réponse;Arts et lettres;2;La bonne répons
 q/q1qss9i3;audio/voix/q/q1qss9i3.mp3;question;Arts et lettres;3;Qui a écrit « Cent ans de solitude » ?;oui
 r/q1qss9i3;audio/voix/r/q1qss9i3.mp3;réponse;Arts et lettres;3;La bonne réponse était : Gabriel García Márquez !;oui
 q/q1ud161z;audio/voix/q/q1ud161z.mp3;question;Arts et lettres;3;Qui a écrit « 1984 » ?;non
-r/q1ud161z;audio/voix/r/q1ud161z.mp3;réponse;Arts et lettres;3;La bonne réponse était : George Orwell !;non
+r/q1ud161z;audio/voix/r/q1ud161z.mp3;réponse;Arts et lettres;3;La bonne réponse était : George Orwell !;oui
 q/q1wzf2p;audio/voix/q/q1wzf2p.mp3;question;Arts et lettres;3;Quel prix littéraire est décerné chaque année au restaurant Drouant ?;oui
 r/q1wzf2p;audio/voix/r/q1wzf2p.mp3;réponse;Arts et lettres;3;La bonne réponse était : Le Goncourt !;oui
 q/q1yoz1xt;audio/voix/q/q1yoz1xt.mp3;question;Arts et lettres;3;Qui a peint « Le Cri » ?;oui
@@ -520,8 +520,8 @@ q/q14f6kxy;audio/voix/q/q14f6kxy.mp3;question;BD et mangas;2;Comment s'appelle l
 r/q14f6kxy;audio/voix/r/q14f6kxy.mp3;réponse;BD et mangas;2;La bonne réponse était : Idéfix !;non
 q/q15049hs;audio/voix/q/q15049hs.mp3;question;BD et mangas;2;Quel gaffeur travaille à la rédaction du journal de Spirou ?;oui
 r/q15049hs;audio/voix/r/q15049hs.mp3;réponse;BD et mangas;2;La bonne réponse était : Gaston Lagaffe !;oui
-q/q17dncwi;audio/voix/q/q17dncwi.mp3;question;BD et mangas;3;Quel héros de BD belge est un reporter accompagné d'un écureuil, Spip ?;non
-r/q17dncwi;audio/voix/r/q17dncwi.mp3;réponse;BD et mangas;3;La bonne réponse était : Spirou !;non
+q/q17dncwi;audio/voix/q/q17dncwi.mp3;question;BD et mangas;3;Quel héros de BD belge est un reporter accompagné d'un écureuil, Spip ?;oui
+r/q17dncwi;audio/voix/r/q17dncwi.mp3;réponse;BD et mangas;3;La bonne réponse était : Spirou !;oui
 q/q19t9qun;audio/voix/q/q19t9qun.mp3;question;BD et mangas;1;Quel cow-boy tire plus vite que son ombre ?;non
 r/q19t9qun;audio/voix/r/q19t9qun.mp3;réponse;BD et mangas;1;La bonne réponse était : Lucky Luke !;non
 q/q1a47lmh;audio/voix/q/q1a47lmh.mp3;question;BD et mangas;2;Dans « Death Note », que se passe-t-il quand on écrit un nom dans le cahier ?;oui
@@ -536,10 +536,10 @@ q/q1k7i68k;audio/voix/q/q1k7i68k.mp3;question;BD et mangas;3;Comment s'appelle l
 r/q1k7i68k;audio/voix/r/q1k7i68k.mp3;réponse;BD et mangas;3;La bonne réponse était : Rastapopoulos !;oui
 q/q1lkz7r;audio/voix/q/q1lkz7r.mp3;question;BD et mangas;2;Quel animal est Snoopy ?;oui
 r/q1lkz7r;audio/voix/r/q1lkz7r.mp3;réponse;BD et mangas;2;La bonne réponse était : Un chien !;oui
-q/q1mu6o11;audio/voix/q/q1mu6o11.mp3;question;BD et mangas;3;Quel est le vrai nom de l'auteur Hergé ?;non
+q/q1mu6o11;audio/voix/q/q1mu6o11.mp3;question;BD et mangas;3;Quel est le vrai nom de l'auteur Hergé ?;oui
 r/q1mu6o11;audio/voix/r/q1mu6o11.mp3;réponse;BD et mangas;3;La bonne réponse était : Georges Remi !;non
-q/q1n3hxc4;audio/voix/q/q1n3hxc4.mp3;question;BD et mangas;3;Quel festival de BD se tient chaque année en janvier en France ?;non
-r/q1n3hxc4;audio/voix/r/q1n3hxc4.mp3;réponse;BD et mangas;3;La bonne réponse était : Angoulême !;non
+q/q1n3hxc4;audio/voix/q/q1n3hxc4.mp3;question;BD et mangas;3;Quel festival de BD se tient chaque année en janvier en France ?;oui
+r/q1n3hxc4;audio/voix/r/q1n3hxc4.mp3;réponse;BD et mangas;3;La bonne réponse était : Angoulême !;oui
 q/q1o3t1og;audio/voix/q/q1o3t1og.mp3;question;BD et mangas;2;Quel chat paresseux adore les lasagnes ?;oui
 r/q1o3t1og;audio/voix/r/q1o3t1og.mp3;réponse;BD et mangas;2;La bonne réponse était : Garfield !;oui
 q/q1o6fx0t;audio/voix/q/q1o6fx0t.mp3;question;BD et mangas;3;Quel personnage veut « devenir calife à la place du calife » ?;oui
@@ -548,8 +548,8 @@ q/q1pkk0qh;audio/voix/q/q1pkk0qh.mp3;question;BD et mangas;2;Qui sont les scéna
 r/q1pkk0qh;audio/voix/r/q1pkk0qh.mp3;réponse;BD et mangas;2;La bonne réponse était : Goscinny et Uderzo !;oui
 q/q1uyox99;audio/voix/q/q1uyox99.mp3;question;BD et mangas;2;Quel petit Gaulois boit de la potion magique ?;non
 r/q1uyox99;audio/voix/r/q1uyox99.mp3;réponse;BD et mangas;2;La bonne réponse était : Astérix !;non
-q/q1yicxfj;audio/voix/q/q1yicxfj.mp3;question;BD et mangas;3;Qui est l'auteur de « Dragon Ball » ?;non
-r/q1yicxfj;audio/voix/r/q1yicxfj.mp3;réponse;BD et mangas;3;La bonne réponse était : Akira Toriyama !;non
+q/q1yicxfj;audio/voix/q/q1yicxfj.mp3;question;BD et mangas;3;Qui est l'auteur de « Dragon Ball » ?;oui
+r/q1yicxfj;audio/voix/r/q1yicxfj.mp3;réponse;BD et mangas;3;La bonne réponse était : Akira Toriyama !;oui
 q/q38j1w0;audio/voix/q/q38j1w0.mp3;question;BD et mangas;3;Pourquoi Obélix n'a-t-il pas le droit de boire la potion magique ?;non
 r/q38j1w0;audio/voix/r/q38j1w0.mp3;réponse;BD et mangas;3;La bonne réponse était : Il est tombé dedans quand il était petit !;non
 q/q42fvzh;audio/voix/q/q42fvzh.mp3;question;BD et mangas;3;Quel auteur belge a créé le Marsupilami ?;oui
@@ -560,48 +560,48 @@ q/q5x9f7i;audio/voix/q/q5x9f7i.mp3;question;BD et mangas;2;Comment s'appelle le 
 r/q5x9f7i;audio/voix/r/q5x9f7i.mp3;réponse;BD et mangas;2;La bonne réponse était : Jolly Jumper !;non
 q/q65n7qu;audio/voix/q/q65n7qu.mp3;question;BD et mangas;2;De quelle planète vient Superman ?;non
 r/q65n7qu;audio/voix/r/q65n7qu.mp3;réponse;BD et mangas;2;La bonne réponse était : Krypton !;oui
-q/qafw9tl;audio/voix/q/qafw9tl.mp3;question;BD et mangas;3;Qui a créé le personnage de Gaston Lagaffe ?;non
+q/qafw9tl;audio/voix/q/qafw9tl.mp3;question;BD et mangas;3;Qui a créé le personnage de Gaston Lagaffe ?;oui
 r/qafw9tl;audio/voix/r/qafw9tl.mp3;réponse;BD et mangas;3;La bonne réponse était : André Franquin !;non
-q/qc79zo;audio/voix/q/qc79zo.mp3;question;BD et mangas;3;Qui a dessiné « Blake et Mortimer » à l'origine ?;non
-r/qc79zo;audio/voix/r/qc79zo.mp3;réponse;BD et mangas;3;La bonne réponse était : Edgar P. Jacobs !;non
+q/qc79zo;audio/voix/q/qc79zo.mp3;question;BD et mangas;3;Qui a dessiné « Blake et Mortimer » à l'origine ?;oui
+r/qc79zo;audio/voix/r/qc79zo.mp3;réponse;BD et mangas;3;La bonne réponse était : Edgar P. Jacobs !;oui
 q/qctqvr8;audio/voix/q/qctqvr8.mp3;question;BD et mangas;1;Quel ninja blond veut devenir Hokage ?;oui
 r/qctqvr8;audio/voix/r/qctqvr8.mp3;réponse;BD et mangas;1;La bonne réponse était : Naruto !;oui
-q/qeqww56;audio/voix/q/qeqww56.mp3;question;BD et mangas;3;Dans « Tintin », quel est le nom du château du capitaine Haddock ?;non
-r/qeqww56;audio/voix/r/qeqww56.mp3;réponse;BD et mangas;3;La bonne réponse était : Moulinsart !;non
-q/qf15m89;audio/voix/q/qf15m89.mp3;question;BD et mangas;3;Quel dessinateur a créé Lucky Luke ?;non
-r/qf15m89;audio/voix/r/qf15m89.mp3;réponse;BD et mangas;3;La bonne réponse était : Morris !;non
-q/qht49v;audio/voix/q/qht49v.mp3;question;BD et mangas;3;Dans « Fullmetal Alchemist », quel frère a perdu son corps entier ?;non
-r/qht49v;audio/voix/r/qht49v.mp3;réponse;BD et mangas;3;La bonne réponse était : Alphonse !;non
+q/qeqww56;audio/voix/q/qeqww56.mp3;question;BD et mangas;3;Dans « Tintin », quel est le nom du château du capitaine Haddock ?;oui
+r/qeqww56;audio/voix/r/qeqww56.mp3;réponse;BD et mangas;3;La bonne réponse était : Moulinsart !;oui
+q/qf15m89;audio/voix/q/qf15m89.mp3;question;BD et mangas;3;Quel dessinateur a créé Lucky Luke ?;oui
+r/qf15m89;audio/voix/r/qf15m89.mp3;réponse;BD et mangas;3;La bonne réponse était : Morris !;oui
+q/qht49v;audio/voix/q/qht49v.mp3;question;BD et mangas;3;Dans « Fullmetal Alchemist », quel frère a perdu son corps entier ?;oui
+r/qht49v;audio/voix/r/qht49v.mp3;réponse;BD et mangas;3;La bonne réponse était : Alphonse !;oui
 q/qita28s;audio/voix/q/qita28s.mp3;question;BD et mangas;1;Quel est le héros de « One Piece » ?;oui
 r/qita28s;audio/voix/r/qita28s.mp3;réponse;BD et mangas;1;La bonne réponse était : Monkey D. Luffy !;oui
 q/qjdm3c;audio/voix/q/qjdm3c.mp3;question;BD et mangas;1;De quelle couleur sont les Schtroumpfs ?;oui
 r/qjdm3c;audio/voix/r/qjdm3c.mp3;réponse;BD et mangas;1;La bonne réponse était : Bleus !;oui
-q/qke91gg;audio/voix/q/qke91gg.mp3;question;BD et mangas;3;Dans « Astérix », comment s'appelle le barde du village ?;non
-r/qke91gg;audio/voix/r/qke91gg.mp3;réponse;BD et mangas;3;La bonne réponse était : Assurancetourix !;non
+q/qke91gg;audio/voix/q/qke91gg.mp3;question;BD et mangas;3;Dans « Astérix », comment s'appelle le barde du village ?;oui
+r/qke91gg;audio/voix/r/qke91gg.mp3;réponse;BD et mangas;3;La bonne réponse était : Assurancetourix !;oui
 q/qkve49e;audio/voix/q/qkve49e.mp3;question;BD et mangas;2;Quel manga met en scène des titans dévorant les humains ?;oui
 r/qkve49e;audio/voix/r/qkve49e.mp3;réponse;BD et mangas;2;La bonne réponse était : L'Attaque des Titans !;oui
-q/qlp6688;audio/voix/q/qlp6688.mp3;question;BD et mangas;3;Dans « Naruto », comment s'appelle le village caché de la Feuille ?;non
-r/qlp6688;audio/voix/r/qlp6688.mp3;réponse;BD et mangas;3;La bonne réponse était : Konoha !;non
+q/qlp6688;audio/voix/q/qlp6688.mp3;question;BD et mangas;3;Dans « Naruto », comment s'appelle le village caché de la Feuille ?;oui
+r/qlp6688;audio/voix/r/qlp6688.mp3;réponse;BD et mangas;3;La bonne réponse était : Konoha !;oui
 q/qqrd35g;audio/voix/q/qqrd35g.mp3;question;BD et mangas;2;Qui est le capitaine ami de Tintin ?;oui
 r/qqrd35g;audio/voix/r/qqrd35g.mp3;réponse;BD et mangas;2;La bonne réponse était : Haddock !;oui
 q/qr9uylj;audio/voix/q/qr9uylj.mp3;question;BD et mangas;1;Qui a créé Tintin ?;non
 r/qr9uylj;audio/voix/r/qr9uylj.mp3;réponse;BD et mangas;1;La bonne réponse était : Hergé !;non
 q/qreww0p;audio/voix/q/qreww0p.mp3;question;BD et mangas;1;Comment s'appelle le héros de « Dragon Ball » ?;oui
 r/qreww0p;audio/voix/r/qreww0p.mp3;réponse;BD et mangas;1;La bonne réponse était : Son Goku !;oui
-q/qtd2l8s;audio/voix/q/qtd2l8s.mp3;question;BD et mangas;3;Dans « One Piece », quel est le rêve de Luffy ?;non
-r/qtd2l8s;audio/voix/r/qtd2l8s.mp3;réponse;BD et mangas;3;La bonne réponse était : Devenir le roi des pirates !;non
-q/qvgryuw;audio/voix/q/qvgryuw.mp3;question;BD et mangas;3;Dans « Death Note », comment s'appelle le dieu de la mort qui lâche le cahier ?;non
-r/qvgryuw;audio/voix/r/qvgryuw.mp3;réponse;BD et mangas;3;La bonne réponse était : Ryuk !;non
-q/q10nis99;audio/voix/q/q10nis99.mp3;question;Bouffe et gastronomie;3;Quel alcool est à base de canne à sucre au Brésil ?;non
-r/q10nis99;audio/voix/r/q10nis99.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La cachaça !;non
+q/qtd2l8s;audio/voix/q/qtd2l8s.mp3;question;BD et mangas;3;Dans « One Piece », quel est le rêve de Luffy ?;oui
+r/qtd2l8s;audio/voix/r/qtd2l8s.mp3;réponse;BD et mangas;3;La bonne réponse était : Devenir le roi des pirates !;oui
+q/qvgryuw;audio/voix/q/qvgryuw.mp3;question;BD et mangas;3;Dans « Death Note », comment s'appelle le dieu de la mort qui lâche le cahier ?;oui
+r/qvgryuw;audio/voix/r/qvgryuw.mp3;réponse;BD et mangas;3;La bonne réponse était : Ryuk !;oui
+q/q10nis99;audio/voix/q/q10nis99.mp3;question;Bouffe et gastronomie;3;Quel alcool est à base de canne à sucre au Brésil ?;oui
+r/q10nis99;audio/voix/r/q10nis99.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La cachaça !;oui
 q/q11vsxn8;audio/voix/q/q11vsxn8.mp3;question;Bouffe et gastronomie;2;La tarte Tatin est une tarte…;oui
 r/q11vsxn8;audio/voix/r/q11vsxn8.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Aux pommes !;oui
 q/q137bjot;audio/voix/q/q137bjot.mp3;question;Bouffe et gastronomie;1;Un croque-madame, c'est un croque-monsieur avec…;non
 r/q137bjot;audio/voix/r/q137bjot.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Un œuf !;non
 q/q13kvgi6;audio/voix/q/q13kvgi6.mp3;question;Bouffe et gastronomie;3;Quel gâteau en forme de roue commémore une course cycliste ?;oui
 r/q13kvgi6;audio/voix/r/q13kvgi6.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le paris-brest !;non
-q/q13sm4tm;audio/voix/q/q13sm4tm.mp3;question;Bouffe et gastronomie;3;Quel fromage possède une raie de cendre au milieu ?;non
-r/q13sm4tm;audio/voix/r/q13sm4tm.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le morbier !;non
+q/q13sm4tm;audio/voix/q/q13sm4tm.mp3;question;Bouffe et gastronomie;3;Quel fromage possède une raie de cendre au milieu ?;oui
+r/q13sm4tm;audio/voix/r/q13sm4tm.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le morbier !;oui
 q/q152eyq;audio/voix/q/q152eyq.mp3;question;Bouffe et gastronomie;3;Quel alcool flambe-t-on dans les crêpes Suzette ?;oui
 r/q152eyq;audio/voix/r/q152eyq.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Une liqueur d'orange !;non
 q/q17eqe9n;audio/voix/q/q17eqe9n.mp3;question;Bouffe et gastronomie;2;Quel pays a inventé la raclette ?;oui
@@ -616,16 +616,16 @@ q/q19aycs8;audio/voix/q/q19aycs8.mp3;question;Bouffe et gastronomie;1;Qu'est-ce 
 r/q19aycs8;audio/voix/r/q19aycs8.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Une soupe froide !;non
 q/q19ijf90;audio/voix/q/q19ijf90.mp3;question;Bouffe et gastronomie;2;Qu'est-ce que la « mirepoix » en cuisine ?;oui
 r/q19ijf90;audio/voix/r/q19ijf90.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Un mélange de légumes taillés en dés !;non
-q/q19w9yrz;audio/voix/q/q19w9yrz.mp3;question;Bouffe et gastronomie;3;Quel cépage blanc est roi en Alsace pour les vins aromatiques et épicés ?;non
-r/q19w9yrz;audio/voix/r/q19w9yrz.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le gewurztraminer !;non
+q/q19w9yrz;audio/voix/q/q19w9yrz.mp3;question;Bouffe et gastronomie;3;Quel cépage blanc est roi en Alsace pour les vins aromatiques et épicés ?;oui
+r/q19w9yrz;audio/voix/r/q19w9yrz.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le gewurztraminer !;oui
 q/q1a3x0v4;audio/voix/q/q1a3x0v4.mp3;question;Bouffe et gastronomie;3;Quel fromage est surnommé « le roi des fromages, le fromage des rois » ?;oui
 r/q1a3x0v4;audio/voix/r/q1a3x0v4.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le brie de Meaux !;oui
 q/q1bo1skw;audio/voix/q/q1bo1skw.mp3;question;Bouffe et gastronomie;1;De quel pays vient le kebab, tel qu'on le connaît en France ?;oui
 r/q1bo1skw;audio/voix/r/q1bo1skw.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : La Turquie !;oui
 q/q1bqrxad;audio/voix/q/q1bqrxad.mp3;question;Bouffe et gastronomie;2;Quel concours culinaire de M6 oppose des cuisiniers professionnels ?;non
 r/q1bqrxad;audio/voix/r/q1bqrxad.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Top Chef !;non
-q/q1ci05b7;audio/voix/q/q1ci05b7.mp3;question;Bouffe et gastronomie;3;De quel pays vient le « ceviche » ?;non
-r/q1ci05b7;audio/voix/r/q1ci05b7.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le Pérou !;non
+q/q1ci05b7;audio/voix/q/q1ci05b7.mp3;question;Bouffe et gastronomie;3;De quel pays vient le « ceviche » ?;oui
+r/q1ci05b7;audio/voix/r/q1ci05b7.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le Pérou !;oui
 q/q1cwlz7;audio/voix/q/q1cwlz7.mp3;question;Bouffe et gastronomie;1;De quel pays vient le pad thaï ?;non
 r/q1cwlz7;audio/voix/r/q1cwlz7.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : La Thaïlande !;non
 q/q1de5rya;audio/voix/q/q1de5rya.mp3;question;Bouffe et gastronomie;3;Quel est l'ingrédient principal de la sauce béarnaise, avec le jaune d'œuf ?;oui
@@ -648,14 +648,14 @@ q/q1ia5tgu;audio/voix/q/q1ia5tgu.mp3;question;Bouffe et gastronomie;3;Quel froma
 r/q1ia5tgu;audio/voix/r/q1ia5tgu.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le comté !;non
 q/q1j39wva;audio/voix/q/q1j39wva.mp3;question;Bouffe et gastronomie;2;Quelle émission de M6 présentée par Cyril Lignac voit des amateurs pâtisser sous une tente ?;oui
 r/q1j39wva;audio/voix/r/q1j39wva.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le Meilleur Pâtissier !;oui
-q/q1j4kcav;audio/voix/q/q1j4kcav.mp3;question;Bouffe et gastronomie;3;Quel vin blanc liquoreux vient du Bordelais, autour de la Garonne et du Ciron ?;non
+q/q1j4kcav;audio/voix/q/q1j4kcav.mp3;question;Bouffe et gastronomie;3;Quel vin blanc liquoreux vient du Bordelais, autour de la Garonne et du Ciron ?;oui
 r/q1j4kcav;audio/voix/r/q1j4kcav.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le sauternes !;non
 q/q1j8ltt0;audio/voix/q/q1j8ltt0.mp3;question;Bouffe et gastronomie;3;Quelle sauce émulsionnée est à base de jaunes d'œufs, de beurre et d'estragon ?;oui
 r/q1j8ltt0;audio/voix/r/q1j8ltt0.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La béarnaise !;oui
 q/q1jgxd42;audio/voix/q/q1jgxd42.mp3;question;Bouffe et gastronomie;2;Quelle jurée du « Meilleur Pâtissier » est connue pour son exigence et son pseudonyme ?;non
 r/q1jgxd42;audio/voix/r/q1jgxd42.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Mercotte !;non
-q/q1jhqcnh;audio/voix/q/q1jhqcnh.mp3;question;Bouffe et gastronomie;3;Quel alcool est obtenu par distillation de l'agave bleu ?;non
-r/q1jhqcnh;audio/voix/r/q1jhqcnh.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La tequila !;non
+q/q1jhqcnh;audio/voix/q/q1jhqcnh.mp3;question;Bouffe et gastronomie;3;Quel alcool est obtenu par distillation de l'agave bleu ?;oui
+r/q1jhqcnh;audio/voix/r/q1jhqcnh.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La tequila !;oui
 q/q1k7nvox;audio/voix/q/q1k7nvox.mp3;question;Bouffe et gastronomie;2;Le cognac est fabriqué à partir de…;oui
 r/q1k7nvox;audio/voix/r/q1k7nvox.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Raisin !;oui
 q/q1l9axn5;audio/voix/q/q1l9axn5.mp3;question;Bouffe et gastronomie;1;Quel fruit sec compose principalement le Nutella ?;oui
@@ -666,7 +666,7 @@ q/q1mgvapu;audio/voix/q/q1mgvapu.mp3;question;Bouffe et gastronomie;2;Quel gâte
 r/q1mgvapu;audio/voix/r/q1mgvapu.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La galette des rois !;non
 q/q1o2e9na;audio/voix/q/q1o2e9na.mp3;question;Bouffe et gastronomie;2;Le kouign-amann est une spécialité de quelle région ?;non
 r/q1o2e9na;audio/voix/r/q1o2e9na.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La Bretagne !;non
-q/q1pf2j7k;audio/voix/q/q1pf2j7k.mp3;question;Bouffe et gastronomie;3;Quel vin est produit à Saint-Émilion ?;non
+q/q1pf2j7k;audio/voix/q/q1pf2j7k.mp3;question;Bouffe et gastronomie;3;Quel vin est produit à Saint-Émilion ?;oui
 r/q1pf2j7k;audio/voix/r/q1pf2j7k.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Un bordeaux rouge !;non
 q/q1r7007p;audio/voix/q/q1r7007p.mp3;question;Bouffe et gastronomie;2;Quelle ville est célèbre pour ses calissons ?;non
 r/q1r7007p;audio/voix/r/q1r7007p.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Aix-en-Provence !;non
@@ -686,8 +686,8 @@ q/q1v8js6x;audio/voix/q/q1v8js6x.mp3;question;Bouffe et gastronomie;2;Quel fruit
 r/q1v8js6x;audio/voix/r/q1v8js6x.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La cerise !;non
 q/q1vmzju2;audio/voix/q/q1vmzju2.mp3;question;Bouffe et gastronomie;3;Quel légume est à la base du baba ganoush ?;oui
 r/q1vmzju2;audio/voix/r/q1vmzju2.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : L'aubergine !;oui
-q/q1vqknjd;audio/voix/q/q1vqknjd.mp3;question;Bouffe et gastronomie;3;De quel pays vient le kimchi ?;non
-r/q1vqknjd;audio/voix/r/q1vqknjd.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La Corée !;non
+q/q1vqknjd;audio/voix/q/q1vqknjd.mp3;question;Bouffe et gastronomie;3;De quel pays vient le kimchi ?;oui
+r/q1vqknjd;audio/voix/r/q1vqknjd.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La Corée !;oui
 q/q1wxx5sp;audio/voix/q/q1wxx5sp.mp3;question;Bouffe et gastronomie;3;Quel poisson est l'ingrédient de base de la brandade de Nîmes ?;oui
 r/q1wxx5sp;audio/voix/r/q1wxx5sp.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La morue !;oui
 q/q2atb07;audio/voix/q/q2atb07.mp3;question;Bouffe et gastronomie;2;Le « Chantilly » est une crème…;oui
@@ -702,8 +702,8 @@ q/q3unx15;audio/voix/q/q3unx15.mp3;question;Bouffe et gastronomie;1;Quel chef pr
 r/q3unx15;audio/voix/r/q3unx15.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Philippe Etchebest !;non
 q/q3wj5yl;audio/voix/q/q3wj5yl.mp3;question;Bouffe et gastronomie;2;De quelle région vient la choucroute ?;oui
 r/q3wj5yl;audio/voix/r/q3wj5yl.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : L'Alsace !;non
-q/q4duya4;audio/voix/q/q4duya4.mp3;question;Bouffe et gastronomie;3;Quel ingrédient donne sa couleur verte au pesto ?;non
-r/q4duya4;audio/voix/r/q4duya4.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le basilic !;non
+q/q4duya4;audio/voix/q/q4duya4.mp3;question;Bouffe et gastronomie;3;Quel ingrédient donne sa couleur verte au pesto ?;oui
+r/q4duya4;audio/voix/r/q4duya4.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le basilic !;oui
 q/q4n11le;audio/voix/q/q4n11le.mp3;question;Bouffe et gastronomie;3;Que signifie « al dente » pour des pâtes ?;oui
 r/q4n11le;audio/voix/r/q4n11le.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Encore un peu fermes !;non
 q/q58n27p;audio/voix/q/q58n27p.mp3;question;Bouffe et gastronomie;1;De quel pays viennent les sushis ?;non
@@ -718,7 +718,7 @@ q/q8bvo3c;audio/voix/q/q8bvo3c.mp3;question;Bouffe et gastronomie;2;De quelle r�
 r/q8bvo3c;audio/voix/r/q8bvo3c.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La Champagne !;oui
 q/q8eajta;audio/voix/q/q8eajta.mp3;question;Bouffe et gastronomie;1;Quel fromage met-on traditionnellement dans une tartiflette ?;non
 r/q8eajta;audio/voix/r/q8eajta.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Le reblochon !;non
-q/q98z0wm;audio/voix/q/q98z0wm.mp3;question;Bouffe et gastronomie;3;De quel animal provient le foie gras ?;non
+q/q98z0wm;audio/voix/q/q98z0wm.mp3;question;Bouffe et gastronomie;3;De quel animal provient le foie gras ?;oui
 r/q98z0wm;audio/voix/r/q98z0wm.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le canard ou l'oie !;non
 q/q9ne3yo;audio/voix/q/q9ne3yo.mp3;question;Bouffe et gastronomie;2;Quel dessert est fait de couches de pâte feuilletée et de crème pâtissière ?;oui
 r/q9ne3yo;audio/voix/r/q9ne3yo.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le mille-feuille !;non
@@ -734,16 +734,16 @@ q/qcjd25b;audio/voix/q/qcjd25b.mp3;question;Bouffe et gastronomie;1;Quel fruit t
 r/qcjd25b;audio/voix/r/qcjd25b.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : L'ananas !;oui
 q/qdpq1p2;audio/voix/q/qdpq1p2.mp3;question;Bouffe et gastronomie;3;Quelle spécialité espagnole ressemble beaucoup à la crème brûlée ?;oui
 r/qdpq1p2;audio/voix/r/qdpq1p2.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La crème catalane !;non
-q/qej8au4;audio/voix/q/qej8au4.mp3;question;Bouffe et gastronomie;3;Quel fromage corse est fabriqué au lait de brebis frais ?;non
-r/qej8au4;audio/voix/r/qej8au4.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le brocciu !;non
+q/qej8au4;audio/voix/q/qej8au4.mp3;question;Bouffe et gastronomie;3;Quel fromage corse est fabriqué au lait de brebis frais ?;oui
+r/qej8au4;audio/voix/r/qej8au4.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le brocciu !;oui
 q/qf2tr5g;audio/voix/q/qf2tr5g.mp3;question;Bouffe et gastronomie;2;Avec quelle pâte fait-on les profiteroles ?;non
 r/qf2tr5g;audio/voix/r/qf2tr5g.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La pâte à choux !;non
 q/qf6z244;audio/voix/q/qf6z244.mp3;question;Bouffe et gastronomie;2;Lequel de ces légumes n'entre pas dans la ratatouille ?;oui
 r/qf6z244;audio/voix/r/qf6z244.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La carotte !;oui
 q/qg26gcz;audio/voix/q/qg26gcz.mp3;question;Bouffe et gastronomie;3;Qu'appelle-t-on la fleur de sel ?;oui
 r/qg26gcz;audio/voix/r/qg26gcz.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le sel récolté à la surface des marais salants !;oui
-q/qgw33mq;audio/voix/q/qgw33mq.mp3;question;Bouffe et gastronomie;3;De quel pays vient le plat appelé « bibimbap » ?;non
-r/qgw33mq;audio/voix/r/qgw33mq.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La Corée du Sud !;non
+q/qgw33mq;audio/voix/q/qgw33mq.mp3;question;Bouffe et gastronomie;3;De quel pays vient le plat appelé « bibimbap » ?;oui
+r/qgw33mq;audio/voix/r/qgw33mq.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La Corée du Sud !;oui
 q/qhdgki4;audio/voix/q/qhdgki4.mp3;question;Bouffe et gastronomie;3;Quel est le nom du fromage italien utilisé dans le pesto traditionnel ?;non
 r/qhdgki4;audio/voix/r/qhdgki4.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le parmesan !;non
 q/qhu7kj6;audio/voix/q/qhu7kj6.mp3;question;Bouffe et gastronomie;1;La bouillabaisse est une spécialité de quelle ville ?;non
@@ -760,7 +760,7 @@ q/qky8u4y;audio/voix/q/qky8u4y.mp3;question;Bouffe et gastronomie;3;Qu'appelle-t
 r/qky8u4y;audio/voix/r/qky8u4y.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Une petite bouchée servie avant le repas !;oui
 q/qmhvq9q;audio/voix/q/qmhvq9q.mp3;question;Bouffe et gastronomie;2;Quelle est l'épice la plus chère du monde ?;oui
 r/qmhvq9q;audio/voix/r/qmhvq9q.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le safran !;non
-q/qms7do;audio/voix/q/qms7do.mp3;question;Bouffe et gastronomie;3;Quel champignon est le plus cher, notamment la variété blanche d'Alba ?;non
+q/qms7do;audio/voix/q/qms7do.mp3;question;Bouffe et gastronomie;3;Quel champignon est le plus cher, notamment la variété blanche d'Alba ?;oui
 r/qms7do;audio/voix/r/qms7do.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La truffe !;non
 q/qmz93ek;audio/voix/q/qmz93ek.mp3;question;Bouffe et gastronomie;3;Quel fruit sec est utilisé pour faire le massepain ?;non
 r/qmz93ek;audio/voix/r/qmz93ek.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : L'amande !;non
@@ -772,8 +772,8 @@ q/qp795j4;audio/voix/q/qp795j4.mp3;question;Bouffe et gastronomie;2;Quel est l'i
 r/qp795j4;audio/voix/r/qp795j4.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La poudre d'amande !;non
 q/qprjdlx;audio/voix/q/qprjdlx.mp3;question;Bouffe et gastronomie;2;De quelle région vient le piment d'Espelette ?;non
 r/qprjdlx;audio/voix/r/qprjdlx.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le Pays basque !;non
-q/qpv2etm;audio/voix/q/qpv2etm.mp3;question;Bouffe et gastronomie;3;De quel pays vient le plat « pho » ?;non
-r/qpv2etm;audio/voix/r/qpv2etm.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le Vietnam !;non
+q/qpv2etm;audio/voix/q/qpv2etm.mp3;question;Bouffe et gastronomie;3;De quel pays vient le plat « pho » ?;oui
+r/qpv2etm;audio/voix/r/qpv2etm.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le Vietnam !;oui
 q/qq9c13;audio/voix/q/qq9c13.mp3;question;Bouffe et gastronomie;2;Quel est l'ingrédient principal de la tapenade ?;oui
 r/qq9c13;audio/voix/r/qq9c13.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Les olives !;oui
 q/qqp906g;audio/voix/q/qqp906g.mp3;question;Bouffe et gastronomie;1;Quel est l'ingrédient principal des frites ?;oui
@@ -792,14 +792,14 @@ q/qswy7vy;audio/voix/q/qswy7vy.mp3;question;Bouffe et gastronomie;1;Quel est l'i
 r/qswy7vy;audio/voix/r/qswy7vy.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : L'avocat !;non
 q/qt3063r;audio/voix/q/qt3063r.mp3;question;Bouffe et gastronomie;2;Quelle région est célèbre pour ses quenelles et ses bouchons ?;oui
 r/qt3063r;audio/voix/r/qt3063r.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Lyon !;oui
-q/qtc4gsb;audio/voix/q/qtc4gsb.mp3;question;Bouffe et gastronomie;3;Quel cocktail associe cachaça, citron vert et sucre ?;non
+q/qtc4gsb;audio/voix/q/qtc4gsb.mp3;question;Bouffe et gastronomie;3;Quel cocktail associe cachaça, citron vert et sucre ?;oui
 r/qtc4gsb;audio/voix/r/qtc4gsb.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La caïpirinha !;non
 q/quvtaxl;audio/voix/q/quvtaxl.mp3;question;Bouffe et gastronomie;3;Quel chef français a été le plus étoilé au monde ?;non
 r/quvtaxl;audio/voix/r/quvtaxl.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Joël Robuchon !;non
 q/qwpww3c;audio/voix/q/qwpww3c.mp3;question;Bouffe et gastronomie;2;Dans quelle émission des amateurs reçoivent-ils tour à tour à dîner et se notent-ils ?;oui
 r/qwpww3c;audio/voix/r/qwpww3c.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Un dîner presque parfait !;oui
-q/qx5ueui;audio/voix/q/qx5ueui.mp3;question;Bouffe et gastronomie;3;Quel alcool anisé est traditionnel en Grèce ?;non
-r/qx5ueui;audio/voix/r/qx5ueui.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : L'ouzo !;non
+q/qx5ueui;audio/voix/q/qx5ueui.mp3;question;Bouffe et gastronomie;3;Quel alcool anisé est traditionnel en Grèce ?;oui
+r/qx5ueui;audio/voix/r/qx5ueui.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : L'ouzo !;oui
 q/qy6c38g;audio/voix/q/qy6c38g.mp3;question;Bouffe et gastronomie;3;Quelle ville est célèbre pour ses « bêtises » ?;non
 r/qy6c38g;audio/voix/r/qy6c38g.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Cambrai !;non
 q/qzz9nqf;audio/voix/q/qzz9nqf.mp3;question;Bouffe et gastronomie;2;Quelle boisson est surnommée « la fée verte » ?;non
@@ -876,8 +876,8 @@ q/q1vm4ber;audio/voix/q/q1vm4ber.mp3;question;Cinéma;3;Quel réalisateur a sign
 r/q1vm4ber;audio/voix/r/q1vm4ber.mp3;réponse;Cinéma;3;La bonne réponse était : Bong Joon-ho !;oui
 q/q1vzckom;audio/voix/q/q1vzckom.mp3;question;Cinéma;2;Combien de films compte la saga « Harry Potter » ?;non
 r/q1vzckom;audio/voix/r/q1vzckom.mp3;réponse;Cinéma;2;La bonne réponse était : 8 !;non
-q/q1w4cl6j;audio/voix/q/q1w4cl6j.mp3;question;Cinéma;3;Dans « Le Parrain », quel acteur joue Vito Corleone ?;non
-r/q1w4cl6j;audio/voix/r/q1w4cl6j.mp3;réponse;Cinéma;3;La bonne réponse était : Marlon Brando !;non
+q/q1w4cl6j;audio/voix/q/q1w4cl6j.mp3;question;Cinéma;3;Dans « Le Parrain », quel acteur joue Vito Corleone ?;oui
+r/q1w4cl6j;audio/voix/r/q1w4cl6j.mp3;réponse;Cinéma;3;La bonne réponse était : Marlon Brando !;oui
 q/q1wqkjsu;audio/voix/q/q1wqkjsu.mp3;question;Cinéma;2;Dans quel film entend-on « Je suis le roi du monde ! » ?;non
 r/q1wqkjsu;audio/voix/r/q1wqkjsu.mp3;réponse;Cinéma;2;La bonne réponse était : Titanic !;non
 q/q1y3mgd4;audio/voix/q/q1y3mgd4.mp3;question;Cinéma;1;Quel film d'animation met en scène un rat cuisinier à Paris ?;oui
@@ -890,8 +890,8 @@ q/q1ynfjnk;audio/voix/q/q1ynfjnk.mp3;question;Cinéma;2;Quel jouet cow-boy est l
 r/q1ynfjnk;audio/voix/r/q1ynfjnk.mp3;réponse;Cinéma;2;La bonne réponse était : Woody !;oui
 q/q1yxkup3;audio/voix/q/q1yxkup3.mp3;question;Cinéma;3;Quel film de 1939 a longtemps été le plus grand succès de l'histoire du cinéma ?;non
 r/q1yxkup3;audio/voix/r/q1yxkup3.mp3;réponse;Cinéma;3;La bonne réponse était : Autant en emporte le vent !;non
-q/q35g9iq;audio/voix/q/q35g9iq.mp3;question;Cinéma;3;Quel est le film le plus vu au cinéma en France (entrées) ?;non
-r/q35g9iq;audio/voix/r/q35g9iq.mp3;réponse;Cinéma;3;La bonne réponse était : Titanic !;non
+q/q35g9iq;audio/voix/q/q35g9iq.mp3;question;Cinéma;3;Quel est le film le plus vu au cinéma en France (entrées) ?;oui
+r/q35g9iq;audio/voix/r/q35g9iq.mp3;réponse;Cinéma;3;La bonne réponse était : Titanic !;oui
 q/q3fplmd;audio/voix/q/q3fplmd.mp3;question;Cinéma;3;Quel film a remporté la Palme d'or en 2019 ?;oui
 r/q3fplmd;audio/voix/r/q3fplmd.mp3;réponse;Cinéma;3;La bonne réponse était : Parasite !;oui
 q/q5c7vte;audio/voix/q/q5c7vte.mp3;question;Cinéma;3;Quelle actrice joue Ellen Ripley dans « Alien » ?;non
@@ -962,20 +962,20 @@ q/quk6ajx;audio/voix/q/quk6ajx.mp3;question;Cinéma;3;Quel réalisateur françai
 r/quk6ajx;audio/voix/r/quk6ajx.mp3;réponse;Cinéma;3;La bonne réponse était : Luc Besson !;oui
 q/qwimgmu;audio/voix/q/qwimgmu.mp3;question;Cinéma;1;Dans « Intouchables », quel acteur joue Driss ?;oui
 r/qwimgmu;audio/voix/r/qwimgmu.mp3;réponse;Cinéma;1;La bonne réponse était : Omar Sy !;oui
-q/qx6sdem;audio/voix/q/qx6sdem.mp3;question;Cinéma;3;Quel film de Jean-Pierre Jeunet se déroule à Montmartre en 2001 ?;non
-r/qx6sdem;audio/voix/r/qx6sdem.mp3;réponse;Cinéma;3;La bonne réponse était : Le Fabuleux Destin d'Amélie Poulain !;non
+q/qx6sdem;audio/voix/q/qx6sdem.mp3;question;Cinéma;3;Quel film de Jean-Pierre Jeunet se déroule à Montmartre en 2001 ?;oui
+r/qx6sdem;audio/voix/r/qx6sdem.mp3;réponse;Cinéma;3;La bonne réponse était : Le Fabuleux Destin d'Amélie Poulain !;oui
 q/qxftvac;audio/voix/q/qxftvac.mp3;question;Cinéma;3;Qui a réalisé « 2001 : l'Odyssée de l'espace » ?;oui
 r/qxftvac;audio/voix/r/qxftvac.mp3;réponse;Cinéma;3;La bonne réponse était : Stanley Kubrick !;oui
-q/qysdlo1;audio/voix/q/qysdlo1.mp3;question;Cinéma;3;Quel film a remporté la première Palme d'or sous ce nom (1955) ?;non
-r/qysdlo1;audio/voix/r/qysdlo1.mp3;réponse;Cinéma;3;La bonne réponse était : Marty !;non
+q/qysdlo1;audio/voix/q/qysdlo1.mp3;question;Cinéma;3;Quel film a remporté la première Palme d'or sous ce nom (1955) ?;oui
+r/qysdlo1;audio/voix/r/qysdlo1.mp3;réponse;Cinéma;3;La bonne réponse était : Marty !;oui
 q/q10tmt6x;audio/voix/q/q10tmt6x.mp3;question;Corps humain;3;Combien de battements par minute environ fait le cœur d'un adulte au repos ?;non
 r/q10tmt6x;audio/voix/r/q10tmt6x.mp3;réponse;Corps humain;3;La bonne réponse était : De 60 à 80 !;non
-q/q10ycnsg;audio/voix/q/q10ycnsg.mp3;question;Corps humain;3;Quel os forme le front ?;non
+q/q10ycnsg;audio/voix/q/q10ycnsg.mp3;question;Corps humain;3;Quel os forme le front ?;oui
 r/q10ycnsg;audio/voix/r/q10ycnsg.mp3;réponse;Corps humain;3;La bonne réponse était : L'os frontal !;non
 q/q1buj3ro;audio/voix/q/q1buj3ro.mp3;question;Corps humain;3;Quelle vitamine le corps fabrique-t-il grâce au soleil ?;non
 r/q1buj3ro;audio/voix/r/q1buj3ro.mp3;réponse;Corps humain;3;La bonne réponse était : La vitamine D !;non
-q/q1bzudis;audio/voix/q/q1bzudis.mp3;question;Corps humain;3;Quel est le nom du plus long nerf du corps humain ?;non
-r/q1bzudis;audio/voix/r/q1bzudis.mp3;réponse;Corps humain;3;La bonne réponse était : Le nerf sciatique !;non
+q/q1bzudis;audio/voix/q/q1bzudis.mp3;question;Corps humain;3;Quel est le nom du plus long nerf du corps humain ?;oui
+r/q1bzudis;audio/voix/r/q1bzudis.mp3;réponse;Corps humain;3;La bonne réponse était : Le nerf sciatique !;oui
 q/q1cwodak;audio/voix/q/q1cwodak.mp3;question;Corps humain;3;Quelle est la seule partie du corps sans vaisseaux sanguins, nourrie par les larmes et l'humeur aqueuse ?;non
 r/q1cwodak;audio/voix/r/q1cwodak.mp3;réponse;Corps humain;3;La bonne réponse était : La cornée !;non
 q/q1dboqbz;audio/voix/q/q1dboqbz.mp3;question;Corps humain;2;Combien de dents de lait a un enfant ?;non
@@ -988,16 +988,16 @@ q/q1ikp9i6;audio/voix/q/q1ikp9i6.mp3;question;Corps humain;2;Comment appelle-t-o
 r/q1ikp9i6;audio/voix/r/q1ikp9i6.mp3;réponse;Corps humain;2;La bonne réponse était : Les globules rouges !;non
 q/q1jrb4y2;audio/voix/q/q1jrb4y2.mp3;question;Corps humain;2;Quel organe est le principal consommateur d'énergie du corps au repos, par rapport à son poids ?;non
 r/q1jrb4y2;audio/voix/r/q1jrb4y2.mp3;réponse;Corps humain;2;La bonne réponse était : Le cerveau !;non
-q/q1myjdn8;audio/voix/q/q1myjdn8.mp3;question;Corps humain;3;Quel est le muscle le plus puissant du corps, relativement à sa taille ?;non
-r/q1myjdn8;audio/voix/r/q1myjdn8.mp3;réponse;Corps humain;3;La bonne réponse était : Le masséter !;non
+q/q1myjdn8;audio/voix/q/q1myjdn8.mp3;question;Corps humain;3;Quel est le muscle le plus puissant du corps, relativement à sa taille ?;oui
+r/q1myjdn8;audio/voix/r/q1myjdn8.mp3;réponse;Corps humain;3;La bonne réponse était : Le masséter !;oui
 q/q1o3j5or;audio/voix/q/q1o3j5or.mp3;question;Corps humain;2;Quel est le muscle le plus puissant du corps, par rapport à sa taille ?;non
 r/q1o3j5or;audio/voix/r/q1o3j5or.mp3;réponse;Corps humain;2;La bonne réponse était : Le masséter, de la mâchoire !;non
 q/q1q2afoh;audio/voix/q/q1q2afoh.mp3;question;Corps humain;2;Quel organe filtre le sang pour produire l'urine ?;non
 r/q1q2afoh;audio/voix/r/q1q2afoh.mp3;réponse;Corps humain;2;La bonne réponse était : Les reins !;non
-q/q1q2eqf4;audio/voix/q/q1q2eqf4.mp3;question;Corps humain;3;Quelle est la plus grosse artère du corps ?;non
+q/q1q2eqf4;audio/voix/q/q1q2eqf4.mp3;question;Corps humain;3;Quelle est la plus grosse artère du corps ?;oui
 r/q1q2eqf4;audio/voix/r/q1q2eqf4.mp3;réponse;Corps humain;3;La bonne réponse était : L'aorte !;non
-q/q1s5kkgm;audio/voix/q/q1s5kkgm.mp3;question;Corps humain;3;Combien de paires de chromosomes possède l'être humain ?;non
-r/q1s5kkgm;audio/voix/r/q1s5kkgm.mp3;réponse;Corps humain;3;La bonne réponse était : 23 !;non
+q/q1s5kkgm;audio/voix/q/q1s5kkgm.mp3;question;Corps humain;3;Combien de paires de chromosomes possède l'être humain ?;oui
+r/q1s5kkgm;audio/voix/r/q1s5kkgm.mp3;réponse;Corps humain;3;La bonne réponse était : 23 !;oui
 q/q1sb5qhj;audio/voix/q/q1sb5qhj.mp3;question;Corps humain;2;À quoi servent les globules blancs ?;non
 r/q1sb5qhj;audio/voix/r/q1sb5qhj.mp3;réponse;Corps humain;2;La bonne réponse était : À défendre l'organisme !;non
 q/q1sds2ef;audio/voix/q/q1sds2ef.mp3;question;Corps humain;2;Combien de paires de côtes a l'être humain ?;non
@@ -1006,11 +1006,11 @@ q/q1u2fgwq;audio/voix/q/q1u2fgwq.mp3;question;Corps humain;1;Combien de poumons 
 r/q1u2fgwq;audio/voix/r/q1u2fgwq.mp3;réponse;Corps humain;1;La bonne réponse était : 2 !;non
 q/q1uw4inh;audio/voix/q/q1uw4inh.mp3;question;Corps humain;2;Où se trouve la rotule ?;non
 r/q1uw4inh;audio/voix/r/q1uw4inh.mp3;réponse;Corps humain;2;La bonne réponse était : Au genou !;non
-q/q1yffxvv;audio/voix/q/q1yffxvv.mp3;question;Corps humain;3;Quelle glande, en forme de papillon, se situe dans le cou ?;non
-r/q1yffxvv;audio/voix/r/q1yffxvv.mp3;réponse;Corps humain;3;La bonne réponse était : La thyroïde !;non
+q/q1yffxvv;audio/voix/q/q1yffxvv.mp3;question;Corps humain;3;Quelle glande, en forme de papillon, se situe dans le cou ?;oui
+r/q1yffxvv;audio/voix/r/q1yffxvv.mp3;réponse;Corps humain;3;La bonne réponse était : La thyroïde !;oui
 q/qdefnha;audio/voix/q/qdefnha.mp3;question;Corps humain;1;Quel organe pompe le sang dans le corps ?;non
 r/qdefnha;audio/voix/r/qdefnha.mp3;réponse;Corps humain;1;La bonne réponse était : Le cœur !;non
-q/qe03phe;audio/voix/q/qe03phe.mp3;question;Corps humain;3;Comment s'appelle la partie du cerveau qui gère l'équilibre ?;non
+q/qe03phe;audio/voix/q/qe03phe.mp3;question;Corps humain;3;Comment s'appelle la partie du cerveau qui gère l'équilibre ?;oui
 r/qe03phe;audio/voix/r/qe03phe.mp3;réponse;Corps humain;3;La bonne réponse était : Le cervelet !;non
 q/qe5j1zx;audio/voix/q/qe5j1zx.mp3;question;Corps humain;3;Quelle est la température normale du corps humain ?;non
 r/qe5j1zx;audio/voix/r/qe5j1zx.mp3;réponse;Corps humain;3;La bonne réponse était : Environ 37 °C !;non
@@ -1120,8 +1120,8 @@ q/q1xog9qj;audio/voix/q/q1xog9qj.mp3;question;Culture générale;1;Quelle langue
 r/q1xog9qj;audio/voix/r/q1xog9qj.mp3;réponse;Culture générale;1;La bonne réponse était : Le portugais !;oui
 q/q1yaqy9p;audio/voix/q/q1yaqy9p.mp3;question;Culture générale;2;Combien d'étoiles figurent sur le drapeau européen ?;oui
 r/q1yaqy9p;audio/voix/r/q1yaqy9p.mp3;réponse;Culture générale;2;La bonne réponse était : 12 !;oui
-q/q2m6vm;audio/voix/q/q2m6vm.mp3;question;Culture générale;3;Combien y a-t-il de fuseaux horaires sur le territoire français (outre-mer compris) ?;non
-r/q2m6vm;audio/voix/r/q2m6vm.mp3;réponse;Culture générale;3;La bonne réponse était : 12 !;non
+q/q2m6vm;audio/voix/q/q2m6vm.mp3;question;Culture générale;3;Combien y a-t-il de fuseaux horaires sur le territoire français (outre-mer compris) ?;oui
+r/q2m6vm;audio/voix/r/q2m6vm.mp3;réponse;Culture générale;3;La bonne réponse était : 12 !;oui
 q/q2w0f2m;audio/voix/q/q2w0f2m.mp3;question;Culture générale;2;Combien de cases compte une grille de sudoku classique ?;non
 r/q2w0f2m;audio/voix/r/q2w0f2m.mp3;réponse;Culture générale;2;La bonne réponse était : 81 !;non
 q/q583zox;audio/voix/q/q583zox.mp3;question;Culture générale;2;Au Scrabble français, combien vaut la lettre Z ?;non
@@ -1186,7 +1186,7 @@ q/qpawuab;audio/voix/q/qpawuab.mp3;question;Culture générale;3;Combien de cara
 r/qpawuab;audio/voix/r/qpawuab.mp3;réponse;Culture générale;3;La bonne réponse était : 24 !;non
 q/qpn1nae;audio/voix/q/qpn1nae.mp3;question;Culture générale;3;Quel mot désigne une personne qui collectionne les timbres ?;non
 r/qpn1nae;audio/voix/r/qpn1nae.mp3;réponse;Culture générale;3;La bonne réponse était : Un philatéliste !;non
-q/qq9y6ed;audio/voix/q/qq9y6ed.mp3;question;Culture générale;3;Quel est l'anniversaire de mariage des 50 ans ?;non
+q/qq9y6ed;audio/voix/q/qq9y6ed.mp3;question;Culture générale;3;Quel est l'anniversaire de mariage des 50 ans ?;oui
 r/qq9y6ed;audio/voix/r/qq9y6ed.mp3;réponse;Culture générale;3;La bonne réponse était : Les noces d'or !;non
 q/qry2va;audio/voix/q/qry2va.mp3;question;Culture générale;2;Au Monopoly français, quelle est la rue la plus chère ?;oui
 r/qry2va;audio/voix/r/qry2va.mp3;réponse;Culture générale;2;La bonne réponse était : La rue de la Paix !;oui
@@ -1198,7 +1198,7 @@ q/qtmqh4k;audio/voix/q/qtmqh4k.mp3;question;Culture générale;3;Combien de cart
 r/qtmqh4k;audio/voix/r/qtmqh4k.mp3;réponse;Culture générale;3;La bonne réponse était : 78 !;non
 q/qtrse1z;audio/voix/q/qtrse1z.mp3;question;Culture générale;3;Quelles noces fête-t-on après 25 ans de mariage ?;oui
 r/qtrse1z;audio/voix/r/qtrse1z.mp3;réponse;Culture générale;3;La bonne réponse était : Les noces d'argent !;oui
-q/qur8ea5;audio/voix/q/qur8ea5.mp3;question;Culture générale;3;Dans le jeu d'échecs, quelle pièce se déplace en « L » ?;non
+q/qur8ea5;audio/voix/q/qur8ea5.mp3;question;Culture générale;3;Dans le jeu d'échecs, quelle pièce se déplace en « L » ?;oui
 r/qur8ea5;audio/voix/r/qur8ea5.mp3;réponse;Culture générale;3;La bonne réponse était : Le cavalier !;non
 q/qus2ga7;audio/voix/q/qus2ga7.mp3;question;Culture générale;1;Quel animal est l'emblème de la France ?;oui
 r/qus2ga7;audio/voix/r/qus2ga7.mp3;réponse;Culture générale;1;La bonne réponse était : Le coq !;oui
@@ -1212,8 +1212,8 @@ q/qylkv6s;audio/voix/q/qylkv6s.mp3;question;Culture générale;2;Combien vaut le
 r/qylkv6s;audio/voix/r/qylkv6s.mp3;réponse;Culture générale;2;La bonne réponse était : 3,14 !;non
 q/qzserow;audio/voix/q/qzserow.mp3;question;Culture générale;2;Combien font 7 × 8 ?;oui
 r/qzserow;audio/voix/r/qzserow.mp3;réponse;Culture générale;2;La bonne réponse était : 56 !;oui
-q/q105fsp4;audio/voix/q/q105fsp4.mp3;question;Dessins animés;3;Dans « Il était une fois… la Vie », comment s'appelle le vieux sage barbu ?;non
-r/q105fsp4;audio/voix/r/q105fsp4.mp3;réponse;Dessins animés;3;La bonne réponse était : Maestro !;non
+q/q105fsp4;audio/voix/q/q105fsp4.mp3;question;Dessins animés;3;Dans « Il était une fois… la Vie », comment s'appelle le vieux sage barbu ?;oui
+r/q105fsp4;audio/voix/r/q105fsp4.mp3;réponse;Dessins animés;3;La bonne réponse était : Maestro !;oui
 q/q10tbp7e;audio/voix/q/q10tbp7e.mp3;question;Dessins animés;1;Comment s'appelle le fils de la famille Simpson ?;non
 r/q10tbp7e;audio/voix/r/q10tbp7e.mp3;réponse;Dessins animés;1;La bonne réponse était : Bart !;non
 q/q11ey4v7;audio/voix/q/q11ey4v7.mp3;question;Dessins animés;2;Quel dragon accompagne Mulan ?;oui
@@ -1238,26 +1238,26 @@ q/q1eisvjg;audio/voix/q/q1eisvjg.mp3;question;Dessins animés;3;Quelle princesse
 r/q1eisvjg;audio/voix/r/q1eisvjg.mp3;réponse;Dessins animés;3;La bonne réponse était : Ariel !;oui
 q/q1hav4hn;audio/voix/q/q1hav4hn.mp3;question;Dessins animés;3;Dans « Les Mystérieuses Cités d'or », comment s'appelle le jeune héros ?;oui
 r/q1hav4hn;audio/voix/r/q1hav4hn.mp3;réponse;Dessins animés;3;La bonne réponse était : Esteban !;oui
-q/q1mtbiqf;audio/voix/q/q1mtbiqf.mp3;question;Dessins animés;3;De quelle série de jeux vidéo sont issus les « Lapins Crétins » ?;non
-r/q1mtbiqf;audio/voix/r/q1mtbiqf.mp3;réponse;Dessins animés;3;La bonne réponse était : Rayman !;non
+q/q1mtbiqf;audio/voix/q/q1mtbiqf.mp3;question;Dessins animés;3;De quelle série de jeux vidéo sont issus les « Lapins Crétins » ?;oui
+r/q1mtbiqf;audio/voix/r/q1mtbiqf.mp3;réponse;Dessins animés;3;La bonne réponse était : Rayman !;oui
 q/q1rtu9hd;audio/voix/q/q1rtu9hd.mp3;question;Dessins animés;2;Dans « Le Roi lion », quels amis chantent « Hakuna Matata » avec Simba ?;non
 r/q1rtu9hd;audio/voix/r/q1rtu9hd.mp3;réponse;Dessins animés;2;La bonne réponse était : Timon et Pumbaa !;non
 q/q1snkw3;audio/voix/q/q1snkw3.mp3;question;Dessins animés;3;Quelle série animée française fait visiter le corps humain avec Maestro ?;oui
 r/q1snkw3;audio/voix/r/q1snkw3.mp3;réponse;Dessins animés;3;La bonne réponse était : Il était une fois… la Vie !;oui
 q/q1sq6c5v;audio/voix/q/q1sq6c5v.mp3;question;Dessins animés;1;Quelle éponge vit dans un ananas sous la mer ?;non
 r/q1sq6c5v;audio/voix/r/q1sq6c5v.mp3;réponse;Dessins animés;1;La bonne réponse était : Bob l'éponge !;non
-q/q1yzkp86;audio/voix/q/q1yzkp86.mp3;question;Dessins animés;3;Quel est le premier long métrage d'animation de Disney (1937) ?;non
-r/q1yzkp86;audio/voix/r/q1yzkp86.mp3;réponse;Dessins animés;3;La bonne réponse était : Blanche-Neige et les Sept Nains !;non
-q/q2oatwb;audio/voix/q/q2oatwb.mp3;question;Dessins animés;3;Dans « Les Indestructibles », comment s'appelle la créatrice de costumes ?;non
-r/q2oatwb;audio/voix/r/q2oatwb.mp3;réponse;Dessins animés;3;La bonne réponse était : Edna Mode !;non
+q/q1yzkp86;audio/voix/q/q1yzkp86.mp3;question;Dessins animés;3;Quel est le premier long métrage d'animation de Disney (1937) ?;oui
+r/q1yzkp86;audio/voix/r/q1yzkp86.mp3;réponse;Dessins animés;3;La bonne réponse était : Blanche-Neige et les Sept Nains !;oui
+q/q2oatwb;audio/voix/q/q2oatwb.mp3;question;Dessins animés;3;Dans « Les Indestructibles », comment s'appelle la créatrice de costumes ?;oui
+r/q2oatwb;audio/voix/r/q2oatwb.mp3;réponse;Dessins animés;3;La bonne réponse était : Edna Mode !;oui
 q/qab33b6;audio/voix/q/qab33b6.mp3;question;Dessins animés;1;Comment s'appelle la souris emblématique de Disney ?;non
 r/qab33b6;audio/voix/r/qab33b6.mp3;réponse;Dessins animés;1;La bonne réponse était : Mickey !;non
-q/qcr9r60;audio/voix/q/qcr9r60.mp3;question;Dessins animés;3;Comment s'appelle le chien de Tintin dans la version anglaise ?;non
-r/qcr9r60;audio/voix/r/qcr9r60.mp3;réponse;Dessins animés;3;La bonne réponse était : Snowy !;non
+q/qcr9r60;audio/voix/q/qcr9r60.mp3;question;Dessins animés;3;Comment s'appelle le chien de Tintin dans la version anglaise ?;oui
+r/qcr9r60;audio/voix/r/qcr9r60.mp3;réponse;Dessins animés;3;La bonne réponse était : Snowy !;oui
 q/qflgbrb;audio/voix/q/qflgbrb.mp3;question;Dessins animés;3;Quel studio japonais a réalisé « Le Voyage de Chihiro » ?;non
 r/qflgbrb;audio/voix/r/qflgbrb.mp3;réponse;Dessins animés;3;La bonne réponse était : Le studio Ghibli !;non
-q/qghnsxm;audio/voix/q/qghnsxm.mp3;question;Dessins animés;3;Quel studio parisien a réalisé l'animation de « Moi, moche et méchant » ?;non
-r/qghnsxm;audio/voix/r/qghnsxm.mp3;réponse;Dessins animés;3;La bonne réponse était : Illumination Mac Guff !;non
+q/qghnsxm;audio/voix/q/qghnsxm.mp3;question;Dessins animés;3;Quel studio parisien a réalisé l'animation de « Moi, moche et méchant » ?;oui
+r/qghnsxm;audio/voix/r/qghnsxm.mp3;réponse;Dessins animés;3;La bonne réponse était : Illumination Mac Guff !;oui
 q/qhxm8c6;audio/voix/q/qhxm8c6.mp3;question;Dessins animés;1;Quel lapin demande « Quoi de neuf, docteur ? »;non
 r/qhxm8c6;audio/voix/r/qhxm8c6.mp3;réponse;Dessins animés;1;La bonne réponse était : Bugs Bunny !;non
 q/qo8jmnc;audio/voix/q/qo8jmnc.mp3;question;Dessins animés;2;Quel génie bleu accorde trois vœux à Aladdin ?;non
@@ -1431,7 +1431,7 @@ r/q1ksiio;audio/voix/r/q1ksiio.mp3;réponse;Géographie;3;La bonne réponse éta
 q/q1kv9te3;audio/voix/q/q1kv9te3.mp3;question;Géographie;3;Quelle ville est traversée par le Bosphore ?;non
 r/q1kv9te3;audio/voix/r/q1kv9te3.mp3;réponse;Géographie;3;La bonne réponse était : Istanbul !;non
 q/q1lkhyn5;audio/voix/q/q1lkhyn5.mp3;question;Géographie;3;Combien de pays traverse le Danube ?;non
-r/q1lkhyn5;audio/voix/r/q1lkhyn5.mp3;réponse;Géographie;3;La bonne réponse était : 10 !;non
+r/q1lkhyn5;audio/voix/r/q1lkhyn5.mp3;réponse;Géographie;3;La bonne réponse était : 10 !;oui
 q/q1lqf5yj;audio/voix/q/q1lqf5yj.mp3;question;Géographie;3;Quel fleuve traverse Bagdad ?;non
 r/q1lqf5yj;audio/voix/r/q1lqf5yj.mp3;réponse;Géographie;3;La bonne réponse était : Le Tigre !;non
 q/q1mldat9;audio/voix/q/q1mldat9.mp3;question;Géographie;3;Quel archipel français se trouve au large de Terre-Neuve ?;non
@@ -1532,8 +1532,8 @@ q/qrq310y;audio/voix/q/qrq310y.mp3;question;Géographie;1;Sur quel continent se 
 r/qrq310y;audio/voix/r/qrq310y.mp3;réponse;Géographie;1;La bonne réponse était : L'Amérique du Sud !;oui
 q/qsjqpql;audio/voix/q/qsjqpql.mp3;question;Géographie;3;Quelle est la capitale du Myanmar (Birmanie) depuis 2005 ?;oui
 r/qsjqpql;audio/voix/r/qsjqpql.mp3;réponse;Géographie;3;La bonne réponse était : Naypyidaw !;oui
-q/qsmedpk;audio/voix/q/qsmedpk.mp3;question;Géographie;3;Quel est le plus grand lac d'Afrique ?;non
-r/qsmedpk;audio/voix/r/qsmedpk.mp3;réponse;Géographie;3;La bonne réponse était : Le lac Victoria !;non
+q/qsmedpk;audio/voix/q/qsmedpk.mp3;question;Géographie;3;Quel est le plus grand lac d'Afrique ?;oui
+r/qsmedpk;audio/voix/r/qsmedpk.mp3;réponse;Géographie;3;La bonne réponse était : Le lac Victoria !;oui
 q/qsyw9bn;audio/voix/q/qsyw9bn.mp3;question;Géographie;3;Quelle est la capitale du Sri Lanka, siège du Parlement ?;oui
 r/qsyw9bn;audio/voix/r/qsyw9bn.mp3;réponse;Géographie;3;La bonne réponse était : Sri Jayawardenepura Kotte !;non
 q/qtxklpe;audio/voix/q/qtxklpe.mp3;question;Géographie;3;Quel pays a deux capitales officielles, Amsterdam et La Haye, pour le siège du gouvernement ?;non
@@ -1774,7 +1774,7 @@ q/q1kg0qhm;audio/voix/q/q1kg0qhm.mp3;question;Jeux vidéo;1;Quel hérisson bleu 
 r/q1kg0qhm;audio/voix/r/q1kg0qhm.mp3;réponse;Jeux vidéo;1;La bonne réponse était : Sonic !;non
 q/q1m8f6jd;audio/voix/q/q1m8f6jd.mp3;question;Jeux vidéo;2;Quelle console de Nintendo est sortie en 2017 et se joue en salon comme en portable ?;oui
 r/q1m8f6jd;audio/voix/r/q1m8f6jd.mp3;réponse;Jeux vidéo;2;La bonne réponse était : La Switch !;oui
-q/q1of0e2h;audio/voix/q/q1of0e2h.mp3;question;Jeux vidéo;3;Quelle console de Sega est sortie en 1998 au Japon, la dernière de la marque ?;non
+q/q1of0e2h;audio/voix/q/q1of0e2h.mp3;question;Jeux vidéo;3;Quelle console de Sega est sortie en 1998 au Japon, la dernière de la marque ?;oui
 r/q1of0e2h;audio/voix/r/q1of0e2h.mp3;réponse;Jeux vidéo;3;La bonne réponse était : La Dreamcast !;non
 q/q1pn75kg;audio/voix/q/q1pn75kg.mp3;question;Jeux vidéo;3;Quel jeu de 1972 est considéré comme le premier grand succès commercial du jeu vidéo ?;non
 r/q1pn75kg;audio/voix/r/q1pn75kg.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Pong !;non
@@ -1782,16 +1782,16 @@ q/q1tlhxm5;audio/voix/q/q1tlhxm5.mp3;question;Jeux vidéo;3;En quelle année est
 r/q1tlhxm5;audio/voix/r/q1tlhxm5.mp3;réponse;Jeux vidéo;3;La bonne réponse était : 1994 !;non
 q/q1umdhmj;audio/voix/q/q1umdhmj.mp3;question;Jeux vidéo;2;Quel studio édite « Fortnite » ?;non
 r/q1umdhmj;audio/voix/r/q1umdhmj.mp3;réponse;Jeux vidéo;2;La bonne réponse était : Epic Games !;non
-q/q1vxg5oe;audio/voix/q/q1vxg5oe.mp3;question;Jeux vidéo;3;Quel studio a développé « The Witcher 3 » ?;non
-r/q1vxg5oe;audio/voix/r/q1vxg5oe.mp3;réponse;Jeux vidéo;3;La bonne réponse était : CD Projekt Red !;non
+q/q1vxg5oe;audio/voix/q/q1vxg5oe.mp3;question;Jeux vidéo;3;Quel studio a développé « The Witcher 3 » ?;oui
+r/q1vxg5oe;audio/voix/r/q1vxg5oe.mp3;réponse;Jeux vidéo;3;La bonne réponse était : CD Projekt Red !;oui
 q/q1www1wd;audio/voix/q/q1www1wd.mp3;question;Jeux vidéo;1;Qui pourchasse Pac-Man ?;non
 r/q1www1wd;audio/voix/r/q1www1wd.mp3;réponse;Jeux vidéo;1;La bonne réponse était : Des fantômes !;non
-q/q1y12t1y;audio/voix/q/q1y12t1y.mp3;question;Jeux vidéo;3;Quel studio a développé « Elden Ring » ?;non
-r/q1y12t1y;audio/voix/r/q1y12t1y.mp3;réponse;Jeux vidéo;3;La bonne réponse était : FromSoftware !;non
+q/q1y12t1y;audio/voix/q/q1y12t1y.mp3;question;Jeux vidéo;3;Quel studio a développé « Elden Ring » ?;oui
+r/q1y12t1y;audio/voix/r/q1y12t1y.mp3;réponse;Jeux vidéo;3;La bonne réponse était : FromSoftware !;oui
 q/q1y4uwsq;audio/voix/q/q1y4uwsq.mp3;question;Jeux vidéo;3;Quelle franchise met en scène des Ezio et Altaïr ?;non
 r/q1y4uwsq;audio/voix/r/q1y4uwsq.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Assassin's Creed !;non
-q/q2hpi7h;audio/voix/q/q2hpi7h.mp3;question;Jeux vidéo;3;Quel jeu de rôle français du studio Sandfall Interactive est sorti en 2025 ?;non
-r/q2hpi7h;audio/voix/r/q2hpi7h.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Clair Obscur : Expedition 33 !;non
+q/q2hpi7h;audio/voix/q/q2hpi7h.mp3;question;Jeux vidéo;3;Quel jeu de rôle français du studio Sandfall Interactive est sorti en 2025 ?;oui
+r/q2hpi7h;audio/voix/r/q2hpi7h.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Clair Obscur : Expedition 33 !;oui
 q/q2po60t;audio/voix/q/q2po60t.mp3;question;Jeux vidéo;1;Comment s'appelle le dinosaure vert compagnon de Mario ?;oui
 r/q2po60t;audio/voix/r/q2po60t.mp3;réponse;Jeux vidéo;1;La bonne réponse était : Yoshi !;oui
 q/q2w3d1d;audio/voix/q/q2w3d1d.mp3;question;Jeux vidéo;2;Quel jeu de combat oppose les personnages de Nintendo ?;oui
@@ -1802,8 +1802,8 @@ q/q30qhi4;audio/voix/q/q30qhi4.mp3;question;Jeux vidéo;3;Quel studio japonais a
 r/q30qhi4;audio/voix/r/q30qhi4.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Square !;non
 q/q4g56na;audio/voix/q/q4g56na.mp3;question;Jeux vidéo;3;Quel jeu de 2016 faisait chasser des Pokémon dans la rue avec son téléphone ?;oui
 r/q4g56na;audio/voix/r/q4g56na.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Pokémon Go !;oui
-q/q57kxt0;audio/voix/q/q57kxt0.mp3;question;Jeux vidéo;3;Quel jeu de Nintendo met en scène des villageois animaux sur une île ?;non
-r/q57kxt0;audio/voix/r/q57kxt0.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Animal Crossing !;non
+q/q57kxt0;audio/voix/q/q57kxt0.mp3;question;Jeux vidéo;3;Quel jeu de Nintendo met en scène des villageois animaux sur une île ?;oui
+r/q57kxt0;audio/voix/r/q57kxt0.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Animal Crossing !;oui
 q/q6bqtgd;audio/voix/q/q6bqtgd.mp3;question;Jeux vidéo;1;Dans quel jeu empile-t-on des blocs qui tombent ?;non
 r/q6bqtgd;audio/voix/r/q6bqtgd.mp3;réponse;Jeux vidéo;1;La bonne réponse était : Tetris !;non
 q/q6usgpo;audio/voix/q/q6usgpo.mp3;question;Jeux vidéo;2;Combien de Pokémon compte la première génération ?;non
@@ -1828,14 +1828,14 @@ q/qew91q2;audio/voix/q/qew91q2.mp3;question;Jeux vidéo;2;Quel jeu de course en 
 r/qew91q2;audio/voix/r/qew91q2.mp3;réponse;Jeux vidéo;2;La bonne réponse était : Mario Kart !;oui
 q/qf9zfx;audio/voix/q/qf9zfx.mp3;question;Jeux vidéo;2;Dans « Among Us », comment s'appellent les traîtres ?;oui
 r/qf9zfx;audio/voix/r/qf9zfx.mp3;réponse;Jeux vidéo;2;La bonne réponse était : Les imposteurs !;oui
-q/qfz9cz4;audio/voix/q/qfz9cz4.mp3;question;Jeux vidéo;3;De quel pays vient le créateur de « Tetris », Alekseï Pajitnov ?;non
+q/qfz9cz4;audio/voix/q/qfz9cz4.mp3;question;Jeux vidéo;3;De quel pays vient le créateur de « Tetris », Alekseï Pajitnov ?;oui
 r/qfz9cz4;audio/voix/r/qfz9cz4.mp3;réponse;Jeux vidéo;3;La bonne réponse était : L'URSS (Russie) !;non
 q/qgous9c;audio/voix/q/qgous9c.mp3;question;Jeux vidéo;3;Dans quelle ville fictive se déroule « GTA V » ?;oui
 r/qgous9c;audio/voix/r/qgous9c.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Los Santos !;oui
-q/qi9jvrq;audio/voix/q/qi9jvrq.mp3;question;Jeux vidéo;3;Quel studio montpelliérain a créé « Rayman » ?;non
-r/qi9jvrq;audio/voix/r/qi9jvrq.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Ubisoft Montpellier !;non
-q/qjbbjb8;audio/voix/q/qjbbjb8.mp3;question;Jeux vidéo;3;Quel était le nom original de Mario dans « Donkey Kong » (1981) ?;non
-r/qjbbjb8;audio/voix/r/qjbbjb8.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Jumpman !;non
+q/qi9jvrq;audio/voix/q/qi9jvrq.mp3;question;Jeux vidéo;3;Quel studio montpelliérain a créé « Rayman » ?;oui
+r/qi9jvrq;audio/voix/r/qi9jvrq.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Ubisoft Montpellier !;oui
+q/qjbbjb8;audio/voix/q/qjbbjb8.mp3;question;Jeux vidéo;3;Quel était le nom original de Mario dans « Donkey Kong » (1981) ?;oui
+r/qjbbjb8;audio/voix/r/qjbbjb8.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Jumpman !;oui
 q/qk8qcws;audio/voix/q/qk8qcws.mp3;question;Jeux vidéo;3;En quelle année est sorti le jeu « Pong » ?;oui
 r/qk8qcws;audio/voix/r/qk8qcws.mp3;réponse;Jeux vidéo;3;La bonne réponse était : 1972 !;non
 q/qmpu4a1;audio/voix/q/qmpu4a1.mp3;question;Jeux vidéo;2;Dans quel jeu construit-on et survit-on dans un monde de cubes ?;oui
@@ -1848,14 +1848,14 @@ q/qniuofu;audio/voix/q/qniuofu.mp3;question;Jeux vidéo;2;Quel jeu de 1972 simul
 r/qniuofu;audio/voix/r/qniuofu.mp3;réponse;Jeux vidéo;2;La bonne réponse était : Pong !;oui
 q/qoiq1jd;audio/voix/q/qoiq1jd.mp3;question;Jeux vidéo;3;Dans « Pac-Man », combien de fantômes poursuivent le héros ?;non
 r/qoiq1jd;audio/voix/r/qoiq1jd.mp3;réponse;Jeux vidéo;3;La bonne réponse était : 4 !;non
-q/qopmgyz;audio/voix/q/qopmgyz.mp3;question;Jeux vidéo;3;Qui est le créateur de la série « Metal Gear » ?;non
-r/qopmgyz;audio/voix/r/qopmgyz.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Hideo Kojima !;non
+q/qopmgyz;audio/voix/q/qopmgyz.mp3;question;Jeux vidéo;3;Qui est le créateur de la série « Metal Gear » ?;oui
+r/qopmgyz;audio/voix/r/qopmgyz.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Hideo Kojima !;oui
 q/qq75atv;audio/voix/q/qq75atv.mp3;question;Jeux vidéo;3;Quel était le métier de Mario lors de sa première apparition, dans « Donkey Kong » en 1981 ?;oui
 r/qq75atv;audio/voix/r/qq75atv.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Charpentier !;oui
 q/qqdn8u1;audio/voix/q/qqdn8u1.mp3;question;Jeux vidéo;1;Quel Pokémon jaune est le compagnon de Sacha ?;non
 r/qqdn8u1;audio/voix/r/qqdn8u1.mp3;réponse;Jeux vidéo;1;La bonne réponse était : Pikachu !;non
-q/qr4wcrw;audio/voix/q/qr4wcrw.mp3;question;Jeux vidéo;3;Qui est le créateur de Mario et de Zelda ?;non
-r/qr4wcrw;audio/voix/r/qr4wcrw.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Shigeru Miyamoto !;non
+q/qr4wcrw;audio/voix/q/qr4wcrw.mp3;question;Jeux vidéo;3;Qui est le créateur de Mario et de Zelda ?;oui
+r/qr4wcrw;audio/voix/r/qr4wcrw.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Shigeru Miyamoto !;oui
 q/qubecvq;audio/voix/q/qubecvq.mp3;question;Jeux vidéo;3;Quel personnage de Nintendo est un gorille portant une cravate ?;non
 r/qubecvq;audio/voix/r/qubecvq.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Donkey Kong !;non
 q/qumfet;audio/voix/q/qumfet.mp3;question;Jeux vidéo;3;Dans « Tetris », combien de carrés composent chaque pièce ?;non
@@ -1874,8 +1874,8 @@ q/qzv047a;audio/voix/q/qzv047a.mp3;question;Jeux vidéo;2;Quel est le grand méc
 r/qzv047a;audio/voix/r/qzv047a.mp3;réponse;Jeux vidéo;2;La bonne réponse était : Bowser !;oui
 q/qzwcw3a;audio/voix/q/qzwcw3a.mp3;question;Jeux vidéo;2;Quelle console portable Nintendo à deux écrans est sortie en 2004 ?;non
 r/qzwcw3a;audio/voix/r/qzwcw3a.mp3;réponse;Jeux vidéo;2;La bonne réponse était : La Nintendo DS !;non
-q/q1019u5s;audio/voix/q/q1019u5s.mp3;question;Langue française;3;Quel est le pluriel de « bail » ?;non
-r/q1019u5s;audio/voix/r/q1019u5s.mp3;réponse;Langue française;3;La bonne réponse était : Baux !;non
+q/q1019u5s;audio/voix/q/q1019u5s.mp3;question;Langue française;3;Quel est le pluriel de « bail » ?;oui
+r/q1019u5s;audio/voix/r/q1019u5s.mp3;réponse;Langue française;3;La bonne réponse était : Baux !;oui
 q/q10ntepp;audio/voix/q/q10ntepp.mp3;question;Langue française;3;Que signifie « sibyllin » ?;non
 r/q10ntepp;audio/voix/r/q10ntepp.mp3;réponse;Langue française;3;La bonne réponse était : Obscur, énigmatique !;non
 q/q110e9zl;audio/voix/q/q110e9zl.mp3;question;Langue française;3;Comment appelle-t-on l'association de deux mots contradictoires, comme « obscure clarté » ?;non
@@ -1962,8 +1962,8 @@ q/qh2cphq;audio/voix/q/qh2cphq.mp3;question;Langue française;2;Que signifie « 
 r/qh2cphq;audio/voix/r/qh2cphq.mp3;réponse;Langue française;2;La bonne réponse était : Être doué pour le jardinage !;oui
 q/qh6x8ub;audio/voix/q/qh6x8ub.mp3;question;Langue française;3;Quel est le participe passé du verbe « résoudre » ?;non
 r/qh6x8ub;audio/voix/r/qh6x8ub.mp3;réponse;Langue française;3;La bonne réponse était : Résolu !;non
-q/qjecvik;audio/voix/q/qjecvik.mp3;question;Langue française;3;Quel est le pluriel de « corail » ?;non
-r/qjecvik;audio/voix/r/qjecvik.mp3;réponse;Langue française;3;La bonne réponse était : Coraux !;non
+q/qjecvik;audio/voix/q/qjecvik.mp3;question;Langue française;3;Quel est le pluriel de « corail » ?;oui
+r/qjecvik;audio/voix/r/qjecvik.mp3;réponse;Langue française;3;La bonne réponse était : Coraux !;oui
 q/qlpx3sb;audio/voix/q/qlpx3sb.mp3;question;Langue française;3;Que signifie « thuriféraire » ?;non
 r/qlpx3sb;audio/voix/r/qlpx3sb.mp3;réponse;Langue française;3;La bonne réponse était : Un flatteur !;non
 q/qnozcts;audio/voix/q/qnozcts.mp3;question;Langue française;2;Que signifie « casser sa pipe » ?;non
@@ -2080,8 +2080,8 @@ q/q14pez1x;audio/voix/q/q14pez1x.mp3;question;Musique;3;Quel compositeur a écri
 r/q14pez1x;audio/voix/r/q14pez1x.mp3;réponse;Musique;3;La bonne réponse était : Igor Stravinsky !;non
 q/q15fdrz6;audio/voix/q/q15fdrz6.mp3;question;Musique;3;Combien de lignes compte une portée musicale ?;non
 r/q15fdrz6;audio/voix/r/q15fdrz6.mp3;réponse;Musique;3;La bonne réponse était : 5 !;non
-q/q15ulybd;audio/voix/q/q15ulybd.mp3;question;Musique;3;De quel pays vient le groupe U2 ?;non
-r/q15ulybd;audio/voix/r/q15ulybd.mp3;réponse;Musique;3;La bonne réponse était : L'Irlande !;non
+q/q15ulybd;audio/voix/q/q15ulybd.mp3;question;Musique;3;De quel pays vient le groupe U2 ?;oui
+r/q15ulybd;audio/voix/r/q15ulybd.mp3;réponse;Musique;3;La bonne réponse était : L'Irlande !;oui
 q/q17h6jvl;audio/voix/q/q17h6jvl.mp3;question;Musique;3;Quelle est la nationalité de Frédéric Chopin ?;non
 r/q17h6jvl;audio/voix/r/q17h6jvl.mp3;réponse;Musique;3;La bonne réponse était : Polonaise !;non
 q/q1a93rja;audio/voix/q/q1a93rja.mp3;question;Musique;2;Quel chanteur britannique a sorti « Shape of You » ?;oui
@@ -2148,8 +2148,8 @@ q/q3dnnc8;audio/voix/q/q3dnnc8.mp3;question;Musique;3;Quel compositeur a écrit 
 r/q3dnnc8;audio/voix/r/q3dnnc8.mp3;réponse;Musique;3;La bonne réponse était : Claude Debussy !;non
 q/q57r89i;audio/voix/q/q57r89i.mp3;question;Musique;3;Quel groupe a sorti l'album « Abbey Road » ?;non
 r/q57r89i;audio/voix/r/q57r89i.mp3;réponse;Musique;3;La bonne réponse était : Les Beatles !;non
-q/q5d07uh;audio/voix/q/q5d07uh.mp3;question;Musique;3;Quel instrument jouait Miles Davis ?;non
-r/q5d07uh;audio/voix/r/q5d07uh.mp3;réponse;Musique;3;La bonne réponse était : La trompette !;non
+q/q5d07uh;audio/voix/q/q5d07uh.mp3;question;Musique;3;Quel instrument jouait Miles Davis ?;oui
+r/q5d07uh;audio/voix/r/q5d07uh.mp3;réponse;Musique;3;La bonne réponse était : La trompette !;oui
 q/q5yo7rv;audio/voix/q/q5yo7rv.mp3;question;Musique;3;Quel festival britannique se tient dans une ferme du Somerset ?;non
 r/q5yo7rv;audio/voix/r/q5yo7rv.mp3;réponse;Musique;3;La bonne réponse était : Glastonbury !;non
 q/q810208;audio/voix/q/q810208.mp3;question;Musique;2;Quel chanteur a créé « Alexandrie Alexandra » ?;non
@@ -2172,8 +2172,8 @@ q/qe3i0e0;audio/voix/q/qe3i0e0.mp3;question;Musique;3;Quel chanteur français s'
 r/qe3i0e0;audio/voix/r/qe3i0e0.mp3;réponse;Musique;3;La bonne réponse était : Johnny Hallyday !;non
 q/qeb77np;audio/voix/q/qeb77np.mp3;question;Musique;1;Qui chante « La Vie en rose » ?;oui
 r/qeb77np;audio/voix/r/qeb77np.mp3;réponse;Musique;1;La bonne réponse était : Édith Piaf !;oui
-q/qg7nuqf;audio/voix/q/qg7nuqf.mp3;question;Musique;3;Quel compositeur a écrit « Les Quatre Saisons » ?;non
-r/qg7nuqf;audio/voix/r/qg7nuqf.mp3;réponse;Musique;3;La bonne réponse était : Antonio Vivaldi !;non
+q/qg7nuqf;audio/voix/q/qg7nuqf.mp3;question;Musique;3;Quel compositeur a écrit « Les Quatre Saisons » ?;oui
+r/qg7nuqf;audio/voix/r/qg7nuqf.mp3;réponse;Musique;3;La bonne réponse était : Antonio Vivaldi !;oui
 q/qgazrr9;audio/voix/q/qgazrr9.mp3;question;Musique;2;Quel groupe suédois a gagné l'Eurovision 1974 avec « Waterloo » ?;oui
 r/qgazrr9;audio/voix/r/qgazrr9.mp3;réponse;Musique;2;La bonne réponse était : ABBA !;oui
 q/qmoowtw;audio/voix/q/qmoowtw.mp3;question;Musique;2;Quel artiste a sorti « Papaoutai » en 2013 ?;non
@@ -2289,7 +2289,7 @@ r/qbwy8ws;audio/voix/r/qbwy8ws.mp3;réponse;Mythologie;2;La bonne réponse étai
 q/qd2avu7;audio/voix/q/qd2avu7.mp3;question;Mythologie;3;Quelle déesse égyptienne, épouse d'Osiris, est la mère d'Horus ?;non
 r/qd2avu7;audio/voix/r/qd2avu7.mp3;réponse;Mythologie;3;La bonne réponse était : Isis !;non
 q/qdevrvr;audio/voix/q/qdevrvr.mp3;question;Mythologie;3;Qui a enlevé Perséphone pour en faire sa reine ?;non
-r/qdevrvr;audio/voix/r/qdevrvr.mp3;réponse;Mythologie;3;La bonne réponse était : Hadès !;non
+r/qdevrvr;audio/voix/r/qdevrvr.mp3;réponse;Mythologie;3;La bonne réponse était : Hadès !;oui
 q/qduu6r8;audio/voix/q/qduu6r8.mp3;question;Mythologie;3;Quelle créature à corps de lion et tête humaine posait des énigmes à Thèbes ?;oui
 r/qduu6r8;audio/voix/r/qduu6r8.mp3;réponse;Mythologie;3;La bonne réponse était : Le Sphinx !;oui
 q/qe039nb;audio/voix/q/qe039nb.mp3;question;Mythologie;3;Quel chien à trois têtes garde les Enfers ?;non
@@ -2344,12 +2344,12 @@ q/q1bud2nh;audio/voix/q/q1bud2nh.mp3;question;Sciences;2;Quel est le pH de l'eau
 r/q1bud2nh;audio/voix/r/q1bud2nh.mp3;réponse;Sciences;2;La bonne réponse était : 7 !;non
 q/q1c2rwqo;audio/voix/q/q1c2rwqo.mp3;question;Sciences;3;Quel est le point d'ébullition de l'eau en degrés Fahrenheit ?;oui
 r/q1c2rwqo;audio/voix/r/q1c2rwqo.mp3;réponse;Sciences;3;La bonne réponse était : 212 °F !;oui
-q/q1dek84o;audio/voix/q/q1dek84o.mp3;question;Sciences;3;Quel mathématicien a démontré le grand théorème de Fermat en 1994 ?;non
-r/q1dek84o;audio/voix/r/q1dek84o.mp3;réponse;Sciences;3;La bonne réponse était : Andrew Wiles !;non
+q/q1dek84o;audio/voix/q/q1dek84o.mp3;question;Sciences;3;Quel mathématicien a démontré le grand théorème de Fermat en 1994 ?;oui
+r/q1dek84o;audio/voix/r/q1dek84o.mp3;réponse;Sciences;3;La bonne réponse était : Andrew Wiles !;oui
 q/q1e1fz9z;audio/voix/q/q1e1fz9z.mp3;question;Sciences;2;Quel gaz rend une boisson pétillante ?;non
 r/q1e1fz9z;audio/voix/r/q1e1fz9z.mp3;réponse;Sciences;2;La bonne réponse était : Le dioxyde de carbone !;non
-q/q1e5iq21;audio/voix/q/q1e5iq21.mp3;question;Sciences;3;Quel est le symbole chimique de l'étain ?;non
-r/q1e5iq21;audio/voix/r/q1e5iq21.mp3;réponse;Sciences;3;La bonne réponse était : Sn !;non
+q/q1e5iq21;audio/voix/q/q1e5iq21.mp3;question;Sciences;3;Quel est le symbole chimique de l'étain ?;oui
+r/q1e5iq21;audio/voix/r/q1e5iq21.mp3;réponse;Sciences;3;La bonne réponse était : Sn !;oui
 q/q1f1d1d2;audio/voix/q/q1f1d1d2.mp3;question;Sciences;3;Quel scientifique a formulé les trois lois du mouvement ?;oui
 r/q1f1d1d2;audio/voix/r/q1f1d1d2.mp3;réponse;Sciences;3;La bonne réponse était : Isaac Newton !;oui
 q/q1itm9l0;audio/voix/q/q1itm9l0.mp3;question;Sciences;3;Quel savant a découvert la radioactivité en 1896 ?;oui
@@ -2360,21 +2360,21 @@ q/q1lcl077;audio/voix/q/q1lcl077.mp3;question;Sciences;1;Quelle planète est la 
 r/q1lcl077;audio/voix/r/q1lcl077.mp3;réponse;Sciences;1;La bonne réponse était : Mercure !;oui
 q/q1lez1pz;audio/voix/q/q1lez1pz.mp3;question;Sciences;3;Quelle est, environ, la vitesse du son dans l'air ?;oui
 r/q1lez1pz;audio/voix/r/q1lez1pz.mp3;réponse;Sciences;3;La bonne réponse était : 340 m/s !;oui
-q/q1mome1x;audio/voix/q/q1mome1x.mp3;question;Sciences;3;Quel est le gaz rare utilisé dans les enseignes lumineuses rouges ?;non
+q/q1mome1x;audio/voix/q/q1mome1x.mp3;question;Sciences;3;Quel est le gaz rare utilisé dans les enseignes lumineuses rouges ?;oui
 r/q1mome1x;audio/voix/r/q1mome1x.mp3;réponse;Sciences;3;La bonne réponse était : Le néon !;non
 q/q1o3d9kd;audio/voix/q/q1o3d9kd.mp3;question;Sciences;3;Combien de temps met la lumière du Soleil pour atteindre la Terre, environ ?;oui
 r/q1o3d9kd;audio/voix/r/q1o3d9kd.mp3;réponse;Sciences;3;La bonne réponse était : 8 minutes !;oui
 q/q1ogmo60;audio/voix/q/q1ogmo60.mp3;question;Sciences;2;Quel est le symbole chimique du fer ?;oui
 r/q1ogmo60;audio/voix/r/q1ogmo60.mp3;réponse;Sciences;2;La bonne réponse était : Fe !;oui
-q/q1oji0zs;audio/voix/q/q1oji0zs.mp3;question;Sciences;3;Quel est le nom de la molécule porteuse de l'information génétique ?;non
-r/q1oji0zs;audio/voix/r/q1oji0zs.mp3;réponse;Sciences;3;La bonne réponse était : L'ADN !;non
+q/q1oji0zs;audio/voix/q/q1oji0zs.mp3;question;Sciences;3;Quel est le nom de la molécule porteuse de l'information génétique ?;oui
+r/q1oji0zs;audio/voix/r/q1oji0zs.mp3;réponse;Sciences;3;La bonne réponse était : L'ADN !;oui
 q/q1p9hzr1;audio/voix/q/q1p9hzr1.mp3;question;Sciences;2;Quel est l'élément le plus abondant dans l'Univers ?;oui
 r/q1p9hzr1;audio/voix/r/q1p9hzr1.mp3;réponse;Sciences;2;La bonne réponse était : L'hydrogène !;oui
 q/q1ppfu4h;audio/voix/q/q1ppfu4h.mp3;question;Sciences;2;Quel est l'os le plus long du corps humain ?;oui
 r/q1ppfu4h;audio/voix/r/q1ppfu4h.mp3;réponse;Sciences;2;La bonne réponse était : Le fémur !;oui
-q/q1r4p15p;audio/voix/q/q1r4p15p.mp3;question;Sciences;3;Quel gaz les plantes rejettent-elles lors de la photosynthèse ?;non
-r/q1r4p15p;audio/voix/r/q1r4p15p.mp3;réponse;Sciences;3;La bonne réponse était : Le dioxygène !;non
-q/q1ru4jos;audio/voix/q/q1ru4jos.mp3;question;Sciences;3;Quel est le métal le plus conducteur d'électricité ?;non
+q/q1r4p15p;audio/voix/q/q1r4p15p.mp3;question;Sciences;3;Quel gaz les plantes rejettent-elles lors de la photosynthèse ?;oui
+r/q1r4p15p;audio/voix/r/q1r4p15p.mp3;réponse;Sciences;3;La bonne réponse était : Le dioxygène !;oui
+q/q1ru4jos;audio/voix/q/q1ru4jos.mp3;question;Sciences;3;Quel est le métal le plus conducteur d'électricité ?;oui
 r/q1ru4jos;audio/voix/r/q1ru4jos.mp3;réponse;Sciences;3;La bonne réponse était : L'argent !;non
 q/q1rv57eb;audio/voix/q/q1rv57eb.mp3;question;Sciences;2;En quelle unité mesure-t-on la puissance électrique ?;non
 r/q1rv57eb;audio/voix/r/q1rv57eb.mp3;réponse;Sciences;2;La bonne réponse était : Le watt !;non
@@ -2390,19 +2390,19 @@ q/q22td82;audio/voix/q/q22td82.mp3;question;Sciences;3;Quel est le symbole chimi
 r/q22td82;audio/voix/r/q22td82.mp3;réponse;Sciences;3;La bonne réponse était : K !;oui
 q/q2sdgkm;audio/voix/q/q2sdgkm.mp3;question;Sciences;2;Combien de temps met la lumière du Soleil pour atteindre la Terre ?;non
 r/q2sdgkm;audio/voix/r/q2sdgkm.mp3;réponse;Sciences;2;La bonne réponse était : Environ 8 minutes !;non
-q/q34vrl4;audio/voix/q/q34vrl4.mp3;question;Sciences;3;Quelle est l'unité du champ magnétique dans le Système international ?;non
-r/q34vrl4;audio/voix/r/q34vrl4.mp3;réponse;Sciences;3;La bonne réponse était : Le tesla !;non
+q/q34vrl4;audio/voix/q/q34vrl4.mp3;question;Sciences;3;Quelle est l'unité du champ magnétique dans le Système international ?;oui
+r/q34vrl4;audio/voix/r/q34vrl4.mp3;réponse;Sciences;3;La bonne réponse était : Le tesla !;oui
 q/q3i8b66;audio/voix/q/q3i8b66.mp3;question;Sciences;3;Quelle est l'unité de mesure de la résistance électrique ?;non
 r/q3i8b66;audio/voix/r/q3i8b66.mp3;réponse;Sciences;3;La bonne réponse était : L'ohm !;non
 q/q3nvjto;audio/voix/q/q3nvjto.mp3;question;Sciences;3;Qui a énoncé les lois du mouvement des planètes autour du Soleil ?;oui
 r/q3nvjto;audio/voix/r/q3nvjto.mp3;réponse;Sciences;3;La bonne réponse était : Johannes Kepler !;oui
-q/q5md5um;audio/voix/q/q5md5um.mp3;question;Sciences;3;Quel physicien a énoncé le principe d'incertitude ?;non
-r/q5md5um;audio/voix/r/q5md5um.mp3;réponse;Sciences;3;La bonne réponse était : Werner Heisenberg !;non
+q/q5md5um;audio/voix/q/q5md5um.mp3;question;Sciences;3;Quel physicien a énoncé le principe d'incertitude ?;oui
+r/q5md5um;audio/voix/r/q5md5um.mp3;réponse;Sciences;3;La bonne réponse était : Werner Heisenberg !;oui
 q/q8frtnk;audio/voix/q/q8frtnk.mp3;question;Sciences;3;Quelle est l'unité de la fréquence ?;oui
 r/q8frtnk;audio/voix/r/q8frtnk.mp3;réponse;Sciences;3;La bonne réponse était : Le hertz !;oui
-q/q9kz15h;audio/voix/q/q9kz15h.mp3;question;Sciences;3;Quel est le symbole chimique du plomb ?;non
-r/q9kz15h;audio/voix/r/q9kz15h.mp3;réponse;Sciences;3;La bonne réponse était : Pb !;non
-q/q9rvpx7;audio/voix/q/q9rvpx7.mp3;question;Sciences;3;Quel est le nom du zéro absolu en degrés Celsius, arrondi ?;non
+q/q9kz15h;audio/voix/q/q9kz15h.mp3;question;Sciences;3;Quel est le symbole chimique du plomb ?;oui
+r/q9kz15h;audio/voix/r/q9kz15h.mp3;réponse;Sciences;3;La bonne réponse était : Pb !;oui
+q/q9rvpx7;audio/voix/q/q9rvpx7.mp3;question;Sciences;3;Quel est le nom du zéro absolu en degrés Celsius, arrondi ?;oui
 r/q9rvpx7;audio/voix/r/q9rvpx7.mp3;réponse;Sciences;3;La bonne réponse était : −273 °C !;non
 q/qc7s5i6;audio/voix/q/qc7s5i6.mp3;question;Sciences;3;Combien font 2 puissance 10 ?;oui
 r/qc7s5i6;audio/voix/r/qc7s5i6.mp3;réponse;Sciences;3;La bonne réponse était : 1 024 !;oui
@@ -2410,11 +2410,11 @@ q/qc86b7z;audio/voix/q/qc86b7z.mp3;question;Sciences;2;Qu'est-ce qu'une année-l
 r/qc86b7z;audio/voix/r/qc86b7z.mp3;réponse;Sciences;2;La bonne réponse était : Une distance !;oui
 q/qckp9au;audio/voix/q/qckp9au.mp3;question;Sciences;1;Qui a proposé la théorie de l'évolution par la sélection naturelle ?;oui
 r/qckp9au;audio/voix/r/qckp9au.mp3;réponse;Sciences;1;La bonne réponse était : Charles Darwin !;oui
-q/qculfqh;audio/voix/q/qculfqh.mp3;question;Sciences;3;Combien vaut 0 factorielle (0!) ?;non
-r/qculfqh;audio/voix/r/qculfqh.mp3;réponse;Sciences;3;La bonne réponse était : 1 !;non
+q/qculfqh;audio/voix/q/qculfqh.mp3;question;Sciences;3;Combien vaut 0 factorielle (0!) ?;oui
+r/qculfqh;audio/voix/r/qculfqh.mp3;réponse;Sciences;3;La bonne réponse était : 1 !;oui
 q/qdj16vu;audio/voix/q/qdj16vu.mp3;question;Sciences;2;Combien de dents a un adulte, dents de sagesse comprises ?;oui
 r/qdj16vu;audio/voix/r/qdj16vu.mp3;réponse;Sciences;2;La bonne réponse était : 32 !;non
-q/qewrniy;audio/voix/q/qewrniy.mp3;question;Sciences;3;Quel est le minéral le plus tendre sur l'échelle de Mohs ?;non
+q/qewrniy;audio/voix/q/qewrniy.mp3;question;Sciences;3;Quel est le minéral le plus tendre sur l'échelle de Mohs ?;oui
 r/qewrniy;audio/voix/r/qewrniy.mp3;réponse;Sciences;3;La bonne réponse était : Le talc !;non
 q/qf3csuh;audio/voix/q/qf3csuh.mp3;question;Sciences;3;Quelle est l'unité de la force ?;oui
 r/qf3csuh;audio/voix/r/qf3csuh.mp3;réponse;Sciences;3;La bonne réponse était : Le newton !;oui
@@ -2444,8 +2444,8 @@ q/qmzya63;audio/voix/q/qmzya63.mp3;question;Sciences;3;Quelle est l'unité de la
 r/qmzya63;audio/voix/r/qmzya63.mp3;réponse;Sciences;3;La bonne réponse était : Le pascal !;oui
 q/qnvuqpx;audio/voix/q/qnvuqpx.mp3;question;Sciences;3;Quelle particule porte une charge électrique négative ?;oui
 r/qnvuqpx;audio/voix/r/qnvuqpx.mp3;réponse;Sciences;3;La bonne réponse était : L'électron !;oui
-q/qokyoet;audio/voix/q/qokyoet.mp3;question;Sciences;3;Quel est le minéral le plus dur sur l'échelle de Mohs ?;non
-r/qokyoet;audio/voix/r/qokyoet.mp3;réponse;Sciences;3;La bonne réponse était : Le diamant !;non
+q/qokyoet;audio/voix/q/qokyoet.mp3;question;Sciences;3;Quel est le minéral le plus dur sur l'échelle de Mohs ?;oui
+r/qokyoet;audio/voix/r/qokyoet.mp3;réponse;Sciences;3;La bonne réponse était : Le diamant !;oui
 q/qp08s3p;audio/voix/q/qp08s3p.mp3;question;Sciences;2;Quel savant français a mis au point le vaccin contre la rage ?;non
 r/qp08s3p;audio/voix/r/qp08s3p.mp3;réponse;Sciences;2;La bonne réponse était : Louis Pasteur !;non
 q/qpm90eh;audio/voix/q/qpm90eh.mp3;question;Sciences;1;Quelle est la plus grande planète du Système solaire ?;oui
@@ -2498,8 +2498,8 @@ q/q1a646jh;audio/voix/q/q1a646jh.mp3;question;Sport;1;Dans quel sport utilise-t-
 r/q1a646jh;audio/voix/r/q1a646jh.mp3;réponse;Sport;1;La bonne réponse était : Le hockey sur glace !;oui
 q/q1a7jtlq;audio/voix/q/q1a7jtlq.mp3;question;Sport;3;En quelle année Yannick Noah a-t-il remporté Roland-Garros ?;oui
 r/q1a7jtlq;audio/voix/r/q1a7jtlq.mp3;réponse;Sport;3;La bonne réponse était : 1983 !;non
-q/q1b2fb3g;audio/voix/q/q1b2fb3g.mp3;question;Sport;3;Combien de fois Eddy Merckx a-t-il remporté le Tour de France ?;non
-r/q1b2fb3g;audio/voix/r/q1b2fb3g.mp3;réponse;Sport;3;La bonne réponse était : 5 !;non
+q/q1b2fb3g;audio/voix/q/q1b2fb3g.mp3;question;Sport;3;Combien de fois Eddy Merckx a-t-il remporté le Tour de France ?;oui
+r/q1b2fb3g;audio/voix/r/q1b2fb3g.mp3;réponse;Sport;3;La bonne réponse était : 5 !;oui
 q/q1be05wb;audio/voix/q/q1be05wb.mp3;question;Sport;3;Combien de médailles d'or Michael Phelps a-t-il gagnées à Pékin en 2008 ?;oui
 r/q1be05wb;audio/voix/r/q1be05wb.mp3;réponse;Sport;3;La bonne réponse était : 8 !;oui
 q/q1bqsciy;audio/voix/q/q1bqsciy.mp3;question;Sport;3;Qui détient le record de titres du Grand Chelem chez les hommes ?;non
@@ -2576,8 +2576,8 @@ q/q4okx6q;audio/voix/q/q4okx6q.mp3;question;Sport;2;Quelles disciplines composen
 r/q4okx6q;audio/voix/r/q4okx6q.mp3;réponse;Sport;2;La bonne réponse était : Natation, vélo, course à pied !;oui
 q/q4y893a;audio/voix/q/q4y893a.mp3;question;Sport;1;Combien de temps dure un match de football, hors arrêts de jeu ?;oui
 r/q4y893a;audio/voix/r/q4y893a.mp3;réponse;Sport;1;La bonne réponse était : 90 minutes !;oui
-q/q6owwdx;audio/voix/q/q6owwdx.mp3;question;Sport;3;Quelle est la longueur d'une piscine olympique ?;non
-r/q6owwdx;audio/voix/r/q6owwdx.mp3;réponse;Sport;3;La bonne réponse était : 50 mètres !;non
+q/q6owwdx;audio/voix/q/q6owwdx.mp3;question;Sport;3;Quelle est la longueur d'une piscine olympique ?;oui
+r/q6owwdx;audio/voix/r/q6owwdx.mp3;réponse;Sport;3;La bonne réponse était : 50 mètres !;oui
 q/q6t408v;audio/voix/q/q6t408v.mp3;question;Sport;2;Dans quel sport s'illustre Antoine Dupont ?;oui
 r/q6t408v;audio/voix/r/q6t408v.mp3;réponse;Sport;2;La bonne réponse était : Le rugby !;oui
 q/q7hfxt9;audio/voix/q/q7hfxt9.mp3;question;Sport;1;Combien de trous compte un parcours de golf standard ?;non
@@ -2586,8 +2586,8 @@ q/q86nvsn;audio/voix/q/q86nvsn.mp3;question;Sport;1;Comment s'appelle la petite 
 r/q86nvsn;audio/voix/r/q86nvsn.mp3;réponse;Sport;1;La bonne réponse était : Le cochonnet !;oui
 q/q8r26y6;audio/voix/q/q8r26y6.mp3;question;Sport;2;Dans quel sport s'illustre Victor Wembanyama ?;oui
 r/q8r26y6;audio/voix/r/q8r26y6.mp3;réponse;Sport;2;La bonne réponse était : Le basket !;oui
-q/q8vw91f;audio/voix/q/q8vw91f.mp3;question;Sport;3;Quel boxeur s'appelait d'abord Cassius Clay ?;non
-r/q8vw91f;audio/voix/r/q8vw91f.mp3;réponse;Sport;3;La bonne réponse était : Mohamed Ali !;non
+q/q8vw91f;audio/voix/q/q8vw91f.mp3;question;Sport;3;Quel boxeur s'appelait d'abord Cassius Clay ?;oui
+r/q8vw91f;audio/voix/r/q8vw91f.mp3;réponse;Sport;3;La bonne réponse était : Mohamed Ali !;oui
 q/q985ltn;audio/voix/q/q985ltn.mp3;question;Sport;3;Dans quel sport décerne-t-on la Coupe Stanley ?;non
 r/q985ltn;audio/voix/r/q985ltn.mp3;réponse;Sport;3;La bonne réponse était : Le hockey sur glace !;non
 q/qafkw0p;audio/voix/q/qafkw0p.mp3;question;Sport;1;En quelle année la France a-t-elle remporté sa première Coupe du monde de football ?;non
@@ -2708,10 +2708,10 @@ q/q1fkczxl;audio/voix/q/q1fkczxl.mp3;question;Séries et télé;2;Dans quel jeu 
 r/q1fkczxl;audio/voix/r/q1fkczxl.mp3;réponse;Séries et télé;2;La bonne réponse était : Des chiffres et des lettres !;oui
 q/q1fx4th7;audio/voix/q/q1fx4th7.mp3;question;Séries et télé;2;Dans « Prison Break », où Michael cache-t-il le plan de la prison ?;oui
 r/q1fx4th7;audio/voix/r/q1fx4th7.mp3;réponse;Séries et télé;2;La bonne réponse était : Tatoué sur son corps !;oui
-q/q1ghabr9;audio/voix/q/q1ghabr9.mp3;question;Séries et télé;3;Dans « La Casa de Papel », quel est le nom du cerveau du braquage ?;non
-r/q1ghabr9;audio/voix/r/q1ghabr9.mp3;réponse;Séries et télé;3;La bonne réponse était : Le Professeur !;non
+q/q1ghabr9;audio/voix/q/q1ghabr9.mp3;question;Séries et télé;3;Dans « La Casa de Papel », quel est le nom du cerveau du braquage ?;oui
+r/q1ghabr9;audio/voix/r/q1ghabr9.mp3;réponse;Séries et télé;3;La bonne réponse était : Le Professeur !;oui
 q/q1h1f0f5;audio/voix/q/q1h1f0f5.mp3;question;Séries et télé;3;Quel personnage de « How I Met Your Mother » dit « Legendary » ?;non
-r/q1h1f0f5;audio/voix/r/q1h1f0f5.mp3;réponse;Séries et télé;3;La bonne réponse était : Barney Stinson !;non
+r/q1h1f0f5;audio/voix/r/q1h1f0f5.mp3;réponse;Séries et télé;3;La bonne réponse était : Barney Stinson !;oui
 q/q1i0gpau;audio/voix/q/q1i0gpau.mp3;question;Séries et télé;3;Pour quelle entreprise de papier travaillent les héros de « The Office » ?;oui
 r/q1i0gpau;audio/voix/r/q1i0gpau.mp3;réponse;Séries et télé;3;La bonne réponse était : Dunder Mifflin !;oui
 q/q1ihg6li;audio/voix/q/q1ihg6li.mp3;question;Séries et télé;1;Quelle série espagnole raconte le braquage de la Fabrique nationale de la monnaie ?;oui
@@ -2728,12 +2728,12 @@ q/q1sp0vfj;audio/voix/q/q1sp0vfj.mp3;question;Séries et télé;2;Quelle série 
 r/q1sp0vfj;audio/voix/r/q1sp0vfj.mp3;réponse;Séries et télé;2;La bonne réponse était : Dix pour cent !;oui
 q/q1twv18u;audio/voix/q/q1twv18u.mp3;question;Séries et télé;2;Comment s'appelle le bar où travaille Moe dans « Les Simpson » ?;non
 r/q1twv18u;audio/voix/r/q1twv18u.mp3;réponse;Séries et télé;2;La bonne réponse était : La Taverne de Moe !;non
-q/q1wxttzd;audio/voix/q/q1wxttzd.mp3;question;Séries et télé;3;Dans « Lost », quel est le numéro de vol de l'avion qui s'écrase ?;non
+q/q1wxttzd;audio/voix/q/q1wxttzd.mp3;question;Séries et télé;3;Dans « Lost », quel est le numéro de vol de l'avion qui s'écrase ?;oui
 r/q1wxttzd;audio/voix/r/q1wxttzd.mp3;réponse;Séries et télé;3;La bonne réponse était : Oceanic 815 !;non
 q/q1yymw17;audio/voix/q/q1yymw17.mp3;question;Séries et télé;2;Dans « Fort Boyard », qui pose des énigmes en haut du fort ?;oui
 r/q1yymw17;audio/voix/r/q1yymw17.mp3;réponse;Séries et télé;2;La bonne réponse était : Le père Fouras !;non
-q/q2p8d9s;audio/voix/q/q2p8d9s.mp3;question;Séries et télé;3;Dans « Sherlock » (BBC), quel acteur joue le docteur Watson ?;non
-r/q2p8d9s;audio/voix/r/q2p8d9s.mp3;réponse;Séries et télé;3;La bonne réponse était : Martin Freeman !;non
+q/q2p8d9s;audio/voix/q/q2p8d9s.mp3;question;Séries et télé;3;Dans « Sherlock » (BBC), quel acteur joue le docteur Watson ?;oui
+r/q2p8d9s;audio/voix/r/q2p8d9s.mp3;réponse;Séries et télé;3;La bonne réponse était : Martin Freeman !;oui
 q/q4fqnbl;audio/voix/q/q4fqnbl.mp3;question;Séries et télé;3;Dans quelle ville fictive se déroule « Stranger Things » ?;oui
 r/q4fqnbl;audio/voix/r/q4fqnbl.mp3;réponse;Séries et télé;3;La bonne réponse était : Hawkins !;oui
 q/q5uqr7u;audio/voix/q/q5uqr7u.mp3;question;Séries et télé;3;Quelle série française met en scène un commissaire joué par Roger Hanin ?;non
@@ -2746,8 +2746,8 @@ q/qabz687;audio/voix/q/qabz687.mp3;question;Séries et télé;3;Dans « Breaking
 r/qabz687;audio/voix/r/qabz687.mp3;réponse;Séries et télé;3;La bonne réponse était : Heisenberg !;non
 q/qb4srsk;audio/voix/q/qb4srsk.mp3;question;Séries et télé;2;Dans « Les Simpson », quelle est la couleur de peau des personnages ?;oui
 r/qb4srsk;audio/voix/r/qb4srsk.mp3;réponse;Séries et télé;2;La bonne réponse était : Jaune !;oui
-q/qhpeyq0;audio/voix/q/qhpeyq0.mp3;question;Séries et télé;3;Dans « Docteur House », comment s'appelle le meilleur ami de House ?;non
-r/qhpeyq0;audio/voix/r/qhpeyq0.mp3;réponse;Séries et télé;3;La bonne réponse était : Wilson !;non
+q/qhpeyq0;audio/voix/q/qhpeyq0.mp3;question;Séries et télé;3;Dans « Docteur House », comment s'appelle le meilleur ami de House ?;oui
+r/qhpeyq0;audio/voix/r/qhpeyq0.mp3;réponse;Séries et télé;3;La bonne réponse était : Wilson !;oui
 q/qhroj8h;audio/voix/q/qhroj8h.mp3;question;Séries et télé;2;Quelle série suit la famille Dutton dans son ranch du Montana ?;oui
 r/qhroj8h;audio/voix/r/qhroj8h.mp3;réponse;Séries et télé;2;La bonne réponse était : Yellowstone !;oui
 q/qj18ulh;audio/voix/q/qj18ulh.mp3;question;Séries et télé;3;Quelle série raconte la vie d'une agence de publicité new-yorkaise des années 60 ?;non
@@ -2762,8 +2762,8 @@ q/qolscej;audio/voix/q/qolscej.mp3;question;Séries et télé;3;Dans « Breaking
 r/qolscej;audio/voix/r/qolscej.mp3;réponse;Séries et télé;3;La bonne réponse était : Professeur de chimie !;non
 q/qpkt80k;audio/voix/q/qpkt80k.mp3;question;Séries et télé;2;Quelle série suit un professeur de chimie devenu fabricant de drogue ?;oui
 r/qpkt80k;audio/voix/r/qpkt80k.mp3;réponse;Séries et télé;2;La bonne réponse était : Breaking Bad !;oui
-q/qpp0q7;audio/voix/q/qpp0q7.mp3;question;Séries et télé;3;Dans « Squid Game », quel est le premier jeu mortel ?;non
-r/qpp0q7;audio/voix/r/qpp0q7.mp3;réponse;Séries et télé;3;La bonne réponse était : 1, 2, 3, soleil !;non
+q/qpp0q7;audio/voix/q/qpp0q7.mp3;question;Séries et télé;3;Dans « Squid Game », quel est le premier jeu mortel ?;oui
+r/qpp0q7;audio/voix/r/qpp0q7.mp3;réponse;Séries et télé;3;La bonne réponse était : 1, 2, 3, soleil !;oui
 q/qq3jfad;audio/voix/q/qq3jfad.mp3;question;Séries et télé;3;Dans quel quartier fictif de Marseille se déroule « Plus belle la vie » ?;oui
 r/qq3jfad;audio/voix/r/qq3jfad.mp3;réponse;Séries et télé;3;La bonne réponse était : Le Mistral !;oui
 q/qqjer9c;audio/voix/q/qqjer9c.mp3;question;Séries et télé;1;De quel pays vient la série « Squid Game » ?;non
@@ -2776,8 +2776,8 @@ q/qs343k7;audio/voix/q/qs343k7.mp3;question;Séries et télé;2;Quelle série d'
 r/qs343k7;audio/voix/r/qs343k7.mp3;réponse;Séries et télé;2;La bonne réponse était : South Park !;oui
 q/qsf9x6g;audio/voix/q/qsf9x6g.mp3;question;Séries et télé;1;Quelle reine la série « The Crown » raconte-t-elle ?;non
 r/qsf9x6g;audio/voix/r/qsf9x6g.mp3;réponse;Séries et télé;1;La bonne réponse était : Élisabeth II !;non
-q/qt0r3of;audio/voix/q/qt0r3of.mp3;question;Séries et télé;3;Quelle série d'animation pour adultes se déroule à South Park, dans quel État ?;non
-r/qt0r3of;audio/voix/r/qt0r3of.mp3;réponse;Séries et télé;3;La bonne réponse était : Le Colorado !;non
+q/qt0r3of;audio/voix/q/qt0r3of.mp3;question;Séries et télé;3;Quelle série d'animation pour adultes se déroule à South Park, dans quel État ?;oui
+r/qt0r3of;audio/voix/r/qt0r3of.mp3;réponse;Séries et télé;3;La bonne réponse était : Le Colorado !;oui
 q/qtbw6du;audio/voix/q/qtbw6du.mp3;question;Séries et télé;2;Qui présente « Koh-Lanta » ?;oui
 r/qtbw6du;audio/voix/r/qtbw6du.mp3;réponse;Séries et télé;2;La bonne réponse était : Denis Brogniart !;oui
 q/qvq4p9f;audio/voix/q/qvq4p9f.mp3;question;Séries et télé;2;Quelle est la spécialité du docteur House ?;oui
@@ -2790,14 +2790,14 @@ q/qzupsim;audio/voix/q/qzupsim.mp3;question;Séries et télé;2;Qui a créé la 
 r/qzupsim;audio/voix/r/qzupsim.mp3;réponse;Séries et télé;2;La bonne réponse était : Alexandre Astier !;oui
 q/q10qrebo;audio/voix/q/q10qrebo.mp3;question;WTF;3;Quelle est la seule lettre de l'alphabet qui n'apparaît dans le nom d'aucun État américain ?;non
 r/q10qrebo;audio/voix/r/q10qrebo.mp3;réponse;WTF;3;La bonne réponse était : Q !;non
-q/q1156cw0;audio/voix/q/q1156cw0.mp3;question;WTF;3;Combien de temps a duré la guerre la plus courte de l'histoire, entre le Royaume-Uni et Zanzibar en 1896 ?;non
+q/q1156cw0;audio/voix/q/q1156cw0.mp3;question;WTF;3;Combien de temps a duré la guerre la plus courte de l'histoire, entre le Royaume-Uni et Zanzibar en 1896 ?;oui
 r/q1156cw0;audio/voix/r/q1156cw0.mp3;réponse;WTF;3;La bonne réponse était : Moins d'une heure !;non
-q/q12e6q1x;audio/voix/q/q12e6q1x.mp3;question;WTF;3;Quelle est la couleur d'origine des carottes, avant la sélection des carottes orange ?;non
+q/q12e6q1x;audio/voix/q/q12e6q1x.mp3;question;WTF;3;Quelle est la couleur d'origine des carottes, avant la sélection des carottes orange ?;oui
 r/q12e6q1x;audio/voix/r/q12e6q1x.mp3;réponse;WTF;3;La bonne réponse était : Violette ou jaune !;non
 q/q171q2c9;audio/voix/q/q171q2c9.mp3;question;WTF;2;Quel pays a pour hymne national un texte sans paroles officielles ?;non
 r/q171q2c9;audio/voix/r/q171q2c9.mp3;réponse;WTF;2;La bonne réponse était : L'Espagne !;non
-q/q18z3kaq;audio/voix/q/q18z3kaq.mp3;question;WTF;3;Quel pays a une forêt en forme de guitare vue du ciel ?;non
-r/q18z3kaq;audio/voix/r/q18z3kaq.mp3;réponse;WTF;3;La bonne réponse était : L'Argentine !;non
+q/q18z3kaq;audio/voix/q/q18z3kaq.mp3;question;WTF;3;Quel pays a une forêt en forme de guitare vue du ciel ?;oui
+r/q18z3kaq;audio/voix/r/q18z3kaq.mp3;réponse;WTF;3;La bonne réponse était : L'Argentine !;oui
 q/q19p63rn;audio/voix/q/q19p63rn.mp3;question;WTF;2;Qu'est-ce qui manque visiblement au visage de la Joconde ?;oui
 r/q19p63rn;audio/voix/r/q19p63rn.mp3;réponse;WTF;2;La bonne réponse était : Les sourcils !;oui
 q/q1auefym;audio/voix/q/q1auefym.mp3;question;WTF;3;Quel pays compte le plus de fuseaux horaires ?;oui
@@ -2810,8 +2810,8 @@ q/q1gj3t7y;audio/voix/q/q1gj3t7y.mp3;question;WTF;2;Les éléphants ont peur des
 r/q1gj3t7y;audio/voix/r/q1gj3t7y.mp3;réponse;WTF;2;La bonne réponse était : C'est surtout un mythe !;oui
 q/q1gucc3m;audio/voix/q/q1gucc3m.mp3;question;WTF;3;Quel fruit flotte car il contient environ 25 % d'air ?;oui
 r/q1gucc3m;audio/voix/r/q1gucc3m.mp3;réponse;WTF;3;La bonne réponse était : La pomme !;non
-q/q1hueghs;audio/voix/q/q1hueghs.mp3;question;WTF;3;De combien la tour Eiffel peut-elle grandir en été sous l'effet de la chaleur ?;non
-r/q1hueghs;audio/voix/r/q1hueghs.mp3;réponse;WTF;3;La bonne réponse était : Jusqu'à une quinzaine de centimètres !;non
+q/q1hueghs;audio/voix/q/q1hueghs.mp3;question;WTF;3;De combien la tour Eiffel peut-elle grandir en été sous l'effet de la chaleur ?;oui
+r/q1hueghs;audio/voix/r/q1hueghs.mp3;réponse;WTF;3;La bonne réponse était : Jusqu'à une quinzaine de centimètres !;oui
 q/q1j2iwz4;audio/voix/q/q1j2iwz4.mp3;question;WTF;2;Comment dort un dauphin ?;oui
 r/q1j2iwz4;audio/voix/r/q1j2iwz4.mp3;réponse;WTF;2;La bonne réponse était : Avec une moitié du cerveau éveillée !;oui
 q/q1jyxngo;audio/voix/q/q1jyxngo.mp3;question;WTF;3;Combien mesurait environ Napoléon, contrairement à sa réputation ?;oui
@@ -2840,17 +2840,17 @@ q/q1uenxj2;audio/voix/q/q1uenxj2.mp3;question;WTF;2;Quel animal peut tourner la 
 r/q1uenxj2;audio/voix/r/q1uenxj2.mp3;réponse;WTF;2;La bonne réponse était : La chouette !;non
 q/q1vgpewg;audio/voix/q/q1vgpewg.mp3;question;WTF;3;Quelle ville compte plus de ponts que Venise et Amsterdam réunies ?;non
 r/q1vgpewg;audio/voix/r/q1vgpewg.mp3;réponse;WTF;3;La bonne réponse était : Hambourg !;non
-q/q1vi14i3;audio/voix/q/q1vi14i3.mp3;question;WTF;3;Combien de temps faut-il à la lumière de la Lune pour atteindre la Terre ?;non
-r/q1vi14i3;audio/voix/r/q1vi14i3.mp3;réponse;WTF;3;La bonne réponse était : Un peu plus d'une seconde !;non
-q/q1vprpoi;audio/voix/q/q1vprpoi.mp3;question;WTF;3;De quel pays la tomate est-elle originaire ?;non
+q/q1vi14i3;audio/voix/q/q1vi14i3.mp3;question;WTF;3;Combien de temps faut-il à la lumière de la Lune pour atteindre la Terre ?;oui
+r/q1vi14i3;audio/voix/r/q1vi14i3.mp3;réponse;WTF;3;La bonne réponse était : Un peu plus d'une seconde !;oui
+q/q1vprpoi;audio/voix/q/q1vprpoi.mp3;question;WTF;3;De quel pays la tomate est-elle originaire ?;oui
 r/q1vprpoi;audio/voix/r/q1vprpoi.mp3;réponse;WTF;3;La bonne réponse était : D'Amérique du Sud !;non
-q/q1vye4ta;audio/voix/q/q1vye4ta.mp3;question;WTF;3;De quel continent la pomme de terre est-elle originaire ?;non
-r/q1vye4ta;audio/voix/r/q1vye4ta.mp3;réponse;WTF;3;La bonne réponse était : L'Amérique du Sud !;non
+q/q1vye4ta;audio/voix/q/q1vye4ta.mp3;question;WTF;3;De quel continent la pomme de terre est-elle originaire ?;oui
+r/q1vye4ta;audio/voix/r/q1vye4ta.mp3;réponse;WTF;3;La bonne réponse était : L'Amérique du Sud !;oui
 q/q1w3o6gt;audio/voix/q/q1w3o6gt.mp3;question;WTF;2;Quel aliment peut se conserver des milliers d'années sans se gâter ?;oui
 r/q1w3o6gt;audio/voix/r/q1w3o6gt.mp3;réponse;WTF;2;La bonne réponse était : Le miel !;oui
 q/q1wmaxie;audio/voix/q/q1wmaxie.mp3;question;WTF;2;Quel animal surnomme-t-on « vache de mer » ?;non
 r/q1wmaxie;audio/voix/r/q1wmaxie.mp3;réponse;WTF;2;La bonne réponse était : Le lamantin !;non
-q/q3uqtu0;audio/voix/q/q3uqtu0.mp3;question;WTF;3;Quel était le métier de Napoléon Bonaparte avant de devenir général ?;non
+q/q3uqtu0;audio/voix/q/q3uqtu0.mp3;question;WTF;3;Quel était le métier de Napoléon Bonaparte avant de devenir général ?;oui
 r/q3uqtu0;audio/voix/r/q3uqtu0.mp3;réponse;WTF;3;La bonne réponse était : Officier d'artillerie !;non
 q/q429atu;audio/voix/q/q429atu.mp3;question;WTF;2;Quel animal a le lait le plus gras, une sorte de pâte ?;non
 r/q429atu;audio/voix/r/q429atu.mp3;réponse;WTF;2;La bonne réponse était : Le phoque à capuchon !;non
@@ -2866,8 +2866,8 @@ q/qam48ve;audio/voix/q/qam48ve.mp3;question;WTF;2;Quel pays possède une réserv
 r/qam48ve;audio/voix/r/qam48ve.mp3;réponse;WTF;2;La bonne réponse était : Le Canada !;oui
 q/qau0loc;audio/voix/q/qau0loc.mp3;question;WTF;3;Quel fut le premier objet vendu sur eBay ?;oui
 r/qau0loc;audio/voix/r/qau0loc.mp3;réponse;WTF;3;La bonne réponse était : Un pointeur laser cassé !;oui
-q/qdtjcdg;audio/voix/q/qdtjcdg.mp3;question;WTF;3;Quelle est la seule planète du Système solaire qui ne porte pas le nom d'une divinité gréco-romaine ?;non
-r/qdtjcdg;audio/voix/r/qdtjcdg.mp3;réponse;WTF;3;La bonne réponse était : La Terre !;non
+q/qdtjcdg;audio/voix/q/qdtjcdg.mp3;question;WTF;3;Quelle est la seule planète du Système solaire qui ne porte pas le nom d'une divinité gréco-romaine ?;oui
+r/qdtjcdg;audio/voix/r/qdtjcdg.mp3;réponse;WTF;3;La bonne réponse était : La Terre !;oui
 q/qdvb3sq;audio/voix/q/qdvb3sq.mp3;question;WTF;3;Lequel de ces fruits est, botaniquement, une baie ?;oui
 r/qdvb3sq;audio/voix/r/qdvb3sq.mp3;réponse;WTF;3;La bonne réponse était : La banane !;oui
 q/qeaurod;audio/voix/q/qeaurod.mp3;question;WTF;2;Quel fruit est naturellement très légèrement radioactif ?;oui
@@ -2890,12 +2890,12 @@ q/qmqmu5x;audio/voix/q/qmqmu5x.mp3;question;WTF;3;De quelle couleur est la « su
 r/qmqmu5x;audio/voix/r/qmqmu5x.mp3;réponse;WTF;3;La bonne réponse était : Rouge orangé !;non
 q/qp4xxne;audio/voix/q/qp4xxne.mp3;question;WTF;3;De quel animal la vanille synthétique a-t-elle parfois été extraite, à partir de sécrétions ?;oui
 r/qp4xxne;audio/voix/r/qp4xxne.mp3;réponse;WTF;3;La bonne réponse était : Le castor !;oui
-q/qp65qeh;audio/voix/q/qp65qeh.mp3;question;WTF;3;Combien de temps la vache passe-t-elle à ruminer chaque jour, environ ?;non
+q/qp65qeh;audio/voix/q/qp65qeh.mp3;question;WTF;3;Combien de temps la vache passe-t-elle à ruminer chaque jour, environ ?;oui
 r/qp65qeh;audio/voix/r/qp65qeh.mp3;réponse;WTF;3;La bonne réponse était : Environ 8 heures !;non
 q/qqr977x;audio/voix/q/qqr977x.mp3;question;WTF;3;Quel objet a été inventé avant le briquet : l'allumette ou le briquet ?;non
 r/qqr977x;audio/voix/r/qqr977x.mp3;réponse;WTF;3;La bonne réponse était : Le briquet !;non
-q/qr3vyrb;audio/voix/q/qr3vyrb.mp3;question;WTF;3;Quel légume Parmentier a-t-il popularisé en France ?;non
-r/qr3vyrb;audio/voix/r/qr3vyrb.mp3;réponse;WTF;3;La bonne réponse était : La pomme de terre !;non
+q/qr3vyrb;audio/voix/q/qr3vyrb.mp3;question;WTF;3;Quel légume Parmentier a-t-il popularisé en France ?;oui
+r/qr3vyrb;audio/voix/r/qr3vyrb.mp3;réponse;WTF;3;La bonne réponse était : La pomme de terre !;oui
 q/qs5wrhk;audio/voix/q/qs5wrhk.mp3;question;WTF;2;Botaniquement, la cacahuète est…;non
 r/qs5wrhk;audio/voix/r/qs5wrhk.mp3;réponse;WTF;2;La bonne réponse était : Une légumineuse !;non
 q/qsi0a8w;audio/voix/q/qsi0a8w.mp3;question;WTF;2;Quel animal a des yeux plus gros que son cerveau ?;oui
