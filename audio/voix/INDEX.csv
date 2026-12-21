@@ -168,7 +168,7 @@ q/qzyz13y;audio/voix/q/qzyz13y.mp3;question;Animaux;3;Quel animal a des empreint
 r/qzyz13y;audio/voix/r/qzyz13y.mp3;réponse;Animaux;3;La bonne réponse était : Le koala !;non
 q/q10ezjwx;audio/voix/q/q10ezjwx.mp3;question;Années 2000;1;Quel chanteur belge a sorti « Alors on danse » en 2009 ?;non
 r/q10ezjwx;audio/voix/r/q10ezjwx.mp3;réponse;Années 2000;1;La bonne réponse était : Stromae !;non
-q/q1202l6i;audio/voix/q/q1202l6i.mp3;question;Années 2000;3;Quel était le nom du lecteur de musique de Microsoft concurrent de l'iPod ?;non
+q/q1202l6i;audio/voix/q/q1202l6i.mp3;question;Années 2000;3;Quel était le nom du lecteur de musique de Microsoft concurrent de l'iPod ?;oui
 r/q1202l6i;audio/voix/r/q1202l6i.mp3;réponse;Années 2000;3;La bonne réponse était : Le Zune !;non
 q/q123thg4;audio/voix/q/q123thg4.mp3;question;Années 2000;1;Quelle console de Nintendo sortie en 2006 se jouait avec une manette détectant les mouvements ?;non
 r/q123thg4;audio/voix/r/q123thg4.mp3;réponse;Années 2000;1;La bonne réponse était : La Wii !;non
@@ -176,11 +176,11 @@ q/q13ifcbf;audio/voix/q/q13ifcbf.mp3;question;Années 2000;2;Quel groupe chantai
 r/q13ifcbf;audio/voix/r/q13ifcbf.mp3;réponse;Années 2000;2;La bonne réponse était : O-Zone !;non
 q/q15xvox7;audio/voix/q/q15xvox7.mp3;question;Années 2000;2;Quel opérateur a lancé la Freebox en 2002 ?;non
 r/q15xvox7;audio/voix/r/q15xvox7.mp3;réponse;Années 2000;2;La bonne réponse était : Free !;non
-q/q164df43;audio/voix/q/q164df43.mp3;question;Années 2000;2;Quel logiciel de téléphonie par Internet, au logo bleu, est apparu en 2003 ?;non
-r/q164df43;audio/voix/r/q164df43.mp3;réponse;Années 2000;2;La bonne réponse était : Skype !;non
+q/q164df43;audio/voix/q/q164df43.mp3;question;Années 2000;2;Quel logiciel de téléphonie par Internet, au logo bleu, est apparu en 2003 ?;oui
+r/q164df43;audio/voix/r/q164df43.mp3;réponse;Années 2000;2;La bonne réponse était : Skype !;oui
 q/q16a8s02;audio/voix/q/q16a8s02.mp3;question;Années 2000;3;En quelle année Diam's a-t-elle sorti « La Boulette » ?;non
 r/q16a8s02;audio/voix/r/q16a8s02.mp3;réponse;Années 2000;3;La bonne réponse était : 2006 !;non
-q/q17env5h;audio/voix/q/q17env5h.mp3;question;Années 2000;3;Quel film de 2009 de James Cameron se déroule sur la planète Pandora ?;non
+q/q17env5h;audio/voix/q/q17env5h.mp3;question;Années 2000;3;Quel film de 2009 de James Cameron se déroule sur la planète Pandora ?;oui
 r/q17env5h;audio/voix/r/q17env5h.mp3;réponse;Années 2000;3;La bonne réponse était : Avatar !;non
 q/q17wg92h;audio/voix/q/q17wg92h.mp3;question;Années 2000;2;Quelle saga de livres pour ados, publiée de 1997 à 2007, a connu sa fin avec « Les Reliques de la Mort » ?;non
 r/q17wg92h;audio/voix/r/q17wg92h.mp3;réponse;Années 2000;2;La bonne réponse était : Harry Potter !;non
@@ -188,8 +188,8 @@ q/q18psde;audio/voix/q/q18psde.mp3;question;Années 2000;3;Qui gagne la premièr
 r/q18psde;audio/voix/r/q18psde.mp3;réponse;Années 2000;3;La bonne réponse était : Jenifer !;non
 q/q18si3pz;audio/voix/q/q18si3pz.mp3;question;Années 2000;2;Dans quelle ville se déroule « Bienvenue chez les Ch'tis » ?;non
 r/q18si3pz;audio/voix/r/q18si3pz.mp3;réponse;Années 2000;2;La bonne réponse était : Bergues !;non
-q/q1bgbref;audio/voix/q/q1bgbref.mp3;question;Années 2000;1;Quel jeu télé de TF1 des années 2000 cachait les prix dans des boîtes ouvertes une à une ?;non
-r/q1bgbref;audio/voix/r/q1bgbref.mp3;réponse;Années 2000;1;La bonne réponse était : À prendre ou à laisser !;non
+q/q1bgbref;audio/voix/q/q1bgbref.mp3;question;Années 2000;1;Quel jeu télé de TF1 des années 2000 cachait les prix dans des boîtes ouvertes une à une ?;oui
+r/q1bgbref;audio/voix/r/q1bgbref.mp3;réponse;Années 2000;1;La bonne réponse était : À prendre ou à laisser !;oui
 q/q1byzb2k;audio/voix/q/q1byzb2k.mp3;question;Années 2000;2;Dans quelle chanson de 2006 Shakira assure-t-elle que les hanches ne mentent pas ?;non
 r/q1byzb2k;audio/voix/r/q1byzb2k.mp3;réponse;Années 2000;2;La bonne réponse était : Hips Don't Lie !;non
 q/q1d189s3;audio/voix/q/q1d189s3.mp3;question;Années 2000;1;Quelle saga de 2008 met en scène un vampire nommé Edward ?;non
@@ -206,18 +206,18 @@ q/q1g4s2hu;audio/voix/q/q1g4s2hu.mp3;question;Années 2000;1;Quel animateur pré
 r/q1g4s2hu;audio/voix/r/q1g4s2hu.mp3;réponse;Années 2000;1;La bonne réponse était : Jean-Pierre Foucault !;non
 q/q1gxfdxg;audio/voix/q/q1gxfdxg.mp3;question;Années 2000;2;Quel film français de 2004 raconte l'histoire d'un surveillant qui monte une chorale dans un internat ?;non
 r/q1gxfdxg;audio/voix/r/q1gxfdxg.mp3;réponse;Années 2000;2;La bonne réponse était : Les Choristes !;non
-q/q1j6pi1l;audio/voix/q/q1j6pi1l.mp3;question;Années 2000;2;Quel jeu en ligne consistait à faire pousser des cultures sur Facebook en 2009 ?;non
-r/q1j6pi1l;audio/voix/r/q1j6pi1l.mp3;réponse;Années 2000;2;La bonne réponse était : FarmVille !;non
+q/q1j6pi1l;audio/voix/q/q1j6pi1l.mp3;question;Années 2000;2;Quel jeu en ligne consistait à faire pousser des cultures sur Facebook en 2009 ?;oui
+r/q1j6pi1l;audio/voix/r/q1j6pi1l.mp3;réponse;Années 2000;2;La bonne réponse était : FarmVille !;oui
 q/q1k48u7t;audio/voix/q/q1k48u7t.mp3;question;Années 2000;2;Quelle série animée française suivait des collégiens combattant un virus dans un monde virtuel ?;non
 r/q1k48u7t;audio/voix/r/q1k48u7t.mp3;réponse;Années 2000;2;La bonne réponse était : Code Lyoko !;non
 q/q1kacleg;audio/voix/q/q1kacleg.mp3;question;Années 2000;2;Quelle plateforme de blogs était adorée des ados français au début des années 2000 ?;oui
 r/q1kacleg;audio/voix/r/q1kacleg.mp3;réponse;Années 2000;2;La bonne réponse était : Skyblog !;oui
 q/q1luen54;audio/voix/q/q1luen54.mp3;question;Années 2000;1;Quel baladeur MP3 Apple a-t-il lancé en 2001 ?;non
 r/q1luen54;audio/voix/r/q1luen54.mp3;réponse;Années 2000;1;La bonne réponse était : L'iPod !;non
-q/q1lyt76s;audio/voix/q/q1lyt76s.mp3;question;Années 2000;2;Quel site de vidéos français a été lancé en 2005 ?;non
-r/q1lyt76s;audio/voix/r/q1lyt76s.mp3;réponse;Années 2000;2;La bonne réponse était : Dailymotion !;non
-q/q1mb5f9r;audio/voix/q/q1mb5f9r.mp3;question;Années 2000;3;Qui présentait « À prendre ou à laisser » ?;non
-r/q1mb5f9r;audio/voix/r/q1mb5f9r.mp3;réponse;Années 2000;3;La bonne réponse était : Arthur !;non
+q/q1lyt76s;audio/voix/q/q1lyt76s.mp3;question;Années 2000;2;Quel site de vidéos français a été lancé en 2005 ?;oui
+r/q1lyt76s;audio/voix/r/q1lyt76s.mp3;réponse;Années 2000;2;La bonne réponse était : Dailymotion !;oui
+q/q1mb5f9r;audio/voix/q/q1mb5f9r.mp3;question;Années 2000;3;Qui présentait « À prendre ou à laisser » ?;oui
+r/q1mb5f9r;audio/voix/r/q1mb5f9r.mp3;réponse;Années 2000;3;La bonne réponse était : Arthur !;oui
 q/q1mvsbtv;audio/voix/q/q1mvsbtv.mp3;question;Années 2000;3;Quel candidat arrive au second tour de la présidentielle de 2002 face à Jacques Chirac ?;non
 r/q1mvsbtv;audio/voix/r/q1mvsbtv.mp3;réponse;Années 2000;3;La bonne réponse était : Jean-Marie Le Pen !;non
 q/q1ndpebi;audio/voix/q/q1ndpebi.mp3;question;Années 2000;2;Quelle série animée française suivait trois espionnes à Beverly Hills ?;non
@@ -242,8 +242,8 @@ q/q1xr7utq;audio/voix/q/q1xr7utq.mp3;question;Années 2000;3;Qui a remporté la 
 r/q1xr7utq;audio/voix/r/q1xr7utq.mp3;réponse;Années 2000;3;La bonne réponse était : Jennifer !;non
 q/q3zaqpa;audio/voix/q/q3zaqpa.mp3;question;Années 2000;2;Quel jeu de Nintendo DS proposait d'entraîner son cerveau en 2005 ?;non
 r/q3zaqpa;audio/voix/r/q3zaqpa.mp3;réponse;Années 2000;2;La bonne réponse était : Programme d'entraînement cérébral du Dr Kawashima !;non
-q/q4uor;audio/voix/q/q4uor.mp3;question;Années 2000;1;Quel film de super-héros de 2002 met en scène Tobey Maguire ?;non
-r/q4uor;audio/voix/r/q4uor.mp3;réponse;Années 2000;1;La bonne réponse était : Spider-Man !;non
+q/q4uor;audio/voix/q/q4uor.mp3;question;Années 2000;1;Quel film de super-héros de 2002 met en scène Tobey Maguire ?;oui
+r/q4uor;audio/voix/r/q4uor.mp3;réponse;Années 2000;1;La bonne réponse était : Spider-Man !;oui
 q/q56vvak;audio/voix/q/q56vvak.mp3;question;Années 2000;1;Dans « Kaamelott », quel est le roi ?;non
 r/q56vvak;audio/voix/r/q56vvak.mp3;réponse;Années 2000;1;La bonne réponse était : Arthur !;non
 q/q6jq9q9;audio/voix/q/q6jq9q9.mp3;question;Années 2000;3;Quel site de partage de vidéos est racheté par Google en 2006 ?;non
@@ -278,8 +278,8 @@ q/qh3xm0z;audio/voix/q/qh3xm0z.mp3;question;Années 2000;3;Quel téléphone Appl
 r/qh3xm0z;audio/voix/r/qh3xm0z.mp3;réponse;Années 2000;3;La bonne réponse était : L'iPhone !;non
 q/qj2h5t9;audio/voix/q/qj2h5t9.mp3;question;Années 2000;2;Dans quelle rue vivent les héroïnes de « Desperate Housewives » ?;non
 r/qj2h5t9;audio/voix/r/qj2h5t9.mp3;réponse;Années 2000;2;La bonne réponse était : Wisteria Lane !;non
-q/ql0fpbn;audio/voix/q/ql0fpbn.mp3;question;Années 2000;2;Qui présentait « Le Maillon faible », en noir, en France ?;non
-r/ql0fpbn;audio/voix/r/ql0fpbn.mp3;réponse;Années 2000;2;La bonne réponse était : Laurence Boccolini !;non
+q/ql0fpbn;audio/voix/q/ql0fpbn.mp3;question;Années 2000;2;Qui présentait « Le Maillon faible », en noir, en France ?;oui
+r/ql0fpbn;audio/voix/r/ql0fpbn.mp3;réponse;Années 2000;2;La bonne réponse était : Laurence Boccolini !;oui
 q/qm7nrge;audio/voix/q/qm7nrge.mp3;question;Années 2000;3;Quel était le nom de la mascotte trombone de Microsoft Office ?;non
 r/qm7nrge;audio/voix/r/qm7nrge.mp3;réponse;Années 2000;3;La bonne réponse était : Clippy !;non
 q/qme4oo0;audio/voix/q/qme4oo0.mp3;question;Années 2000;2;Quel clapet ultra-fin de Motorola était à la mode en 2004 ?;non
@@ -296,8 +296,8 @@ q/qt2h464;audio/voix/q/qt2h464.mp3;question;Années 2000;2;En quelle année Wiki
 r/qt2h464;audio/voix/r/qt2h464.mp3;réponse;Années 2000;2;La bonne réponse était : 2001 !;non
 q/qtvn9qp;audio/voix/q/qtvn9qp.mp3;question;Années 2000;1;Quelle aventure de TF1 lancée en 2001 fait s'affronter des candidats sur une île ?;non
 r/qtvn9qp;audio/voix/r/qtvn9qp.mp3;réponse;Années 2000;1;La bonne réponse était : Koh-Lanta !;non
-q/quv8w7n;audio/voix/q/quv8w7n.mp3;question;Années 2000;2;Quelle saga de films de pirates a débuté en 2003 ?;non
-r/quv8w7n;audio/voix/r/quv8w7n.mp3;réponse;Années 2000;2;La bonne réponse était : Pirates des Caraïbes !;non
+q/quv8w7n;audio/voix/q/quv8w7n.mp3;question;Années 2000;2;Quelle saga de films de pirates a débuté en 2003 ?;oui
+r/quv8w7n;audio/voix/r/quv8w7n.mp3;réponse;Années 2000;2;La bonne réponse était : Pirates des Caraïbes !;oui
 q/qv060ad;audio/voix/q/qv060ad.mp3;question;Années 2000;3;Quel réseau social professionnel est lancé en 2003 ?;non
 r/qv060ad;audio/voix/r/qv060ad.mp3;réponse;Années 2000;3;La bonne réponse était : LinkedIn !;non
 q/qv3pee9;audio/voix/q/qv3pee9.mp3;question;Années 2000;1;En quelle année est sorti le premier iPhone ?;oui
@@ -598,14 +598,14 @@ q/q11vsxn8;audio/voix/q/q11vsxn8.mp3;question;Bouffe et gastronomie;2;La tarte T
 r/q11vsxn8;audio/voix/r/q11vsxn8.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Aux pommes !;oui
 q/q137bjot;audio/voix/q/q137bjot.mp3;question;Bouffe et gastronomie;1;Un croque-madame, c'est un croque-monsieur avec…;non
 r/q137bjot;audio/voix/r/q137bjot.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Un œuf !;non
-q/q13kvgi6;audio/voix/q/q13kvgi6.mp3;question;Bouffe et gastronomie;3;Quel gâteau en forme de roue commémore une course cycliste ?;non
+q/q13kvgi6;audio/voix/q/q13kvgi6.mp3;question;Bouffe et gastronomie;3;Quel gâteau en forme de roue commémore une course cycliste ?;oui
 r/q13kvgi6;audio/voix/r/q13kvgi6.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le paris-brest !;non
 q/q13sm4tm;audio/voix/q/q13sm4tm.mp3;question;Bouffe et gastronomie;3;Quel fromage possède une raie de cendre au milieu ?;non
 r/q13sm4tm;audio/voix/r/q13sm4tm.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le morbier !;non
 q/q152eyq;audio/voix/q/q152eyq.mp3;question;Bouffe et gastronomie;3;Quel alcool flambe-t-on dans les crêpes Suzette ?;oui
 r/q152eyq;audio/voix/r/q152eyq.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Une liqueur d'orange !;non
-q/q17eqe9n;audio/voix/q/q17eqe9n.mp3;question;Bouffe et gastronomie;2;Quel pays a inventé la raclette ?;non
-r/q17eqe9n;audio/voix/r/q17eqe9n.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La Suisse !;non
+q/q17eqe9n;audio/voix/q/q17eqe9n.mp3;question;Bouffe et gastronomie;2;Quel pays a inventé la raclette ?;oui
+r/q17eqe9n;audio/voix/r/q17eqe9n.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La Suisse !;oui
 q/q17n2q3x;audio/voix/q/q17n2q3x.mp3;question;Bouffe et gastronomie;1;Quelle ville a donné son nom à une célèbre moutarde ?;oui
 r/q17n2q3x;audio/voix/r/q17n2q3x.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Dijon !;oui
 q/q18tt42i;audio/voix/q/q18tt42i.mp3;question;Bouffe et gastronomie;3;Quel pays est le premier producteur mondial de café ?;non
@@ -614,14 +614,14 @@ q/q18wialm;audio/voix/q/q18wialm.mp3;question;Bouffe et gastronomie;3;Quelle vil
 r/q18wialm;audio/voix/r/q18wialm.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Lyon !;non
 q/q19aycs8;audio/voix/q/q19aycs8.mp3;question;Bouffe et gastronomie;1;Qu'est-ce que le gaspacho ?;non
 r/q19aycs8;audio/voix/r/q19aycs8.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Une soupe froide !;non
-q/q19ijf90;audio/voix/q/q19ijf90.mp3;question;Bouffe et gastronomie;2;Qu'est-ce que la « mirepoix » en cuisine ?;non
+q/q19ijf90;audio/voix/q/q19ijf90.mp3;question;Bouffe et gastronomie;2;Qu'est-ce que la « mirepoix » en cuisine ?;oui
 r/q19ijf90;audio/voix/r/q19ijf90.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Un mélange de légumes taillés en dés !;non
 q/q19w9yrz;audio/voix/q/q19w9yrz.mp3;question;Bouffe et gastronomie;3;Quel cépage blanc est roi en Alsace pour les vins aromatiques et épicés ?;non
 r/q19w9yrz;audio/voix/r/q19w9yrz.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le gewurztraminer !;non
-q/q1a3x0v4;audio/voix/q/q1a3x0v4.mp3;question;Bouffe et gastronomie;3;Quel fromage est surnommé « le roi des fromages, le fromage des rois » ?;non
-r/q1a3x0v4;audio/voix/r/q1a3x0v4.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le brie de Meaux !;non
-q/q1bo1skw;audio/voix/q/q1bo1skw.mp3;question;Bouffe et gastronomie;1;De quel pays vient le kebab, tel qu'on le connaît en France ?;non
-r/q1bo1skw;audio/voix/r/q1bo1skw.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : La Turquie !;non
+q/q1a3x0v4;audio/voix/q/q1a3x0v4.mp3;question;Bouffe et gastronomie;3;Quel fromage est surnommé « le roi des fromages, le fromage des rois » ?;oui
+r/q1a3x0v4;audio/voix/r/q1a3x0v4.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le brie de Meaux !;oui
+q/q1bo1skw;audio/voix/q/q1bo1skw.mp3;question;Bouffe et gastronomie;1;De quel pays vient le kebab, tel qu'on le connaît en France ?;oui
+r/q1bo1skw;audio/voix/r/q1bo1skw.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : La Turquie !;oui
 q/q1bqrxad;audio/voix/q/q1bqrxad.mp3;question;Bouffe et gastronomie;2;Quel concours culinaire de M6 oppose des cuisiniers professionnels ?;non
 r/q1bqrxad;audio/voix/r/q1bqrxad.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Top Chef !;non
 q/q1ci05b7;audio/voix/q/q1ci05b7.mp3;question;Bouffe et gastronomie;3;De quel pays vient le « ceviche » ?;non
@@ -646,8 +646,8 @@ q/q1i6q66h;audio/voix/q/q1i6q66h.mp3;question;Bouffe et gastronomie;1;De quelle 
 r/q1i6q66h;audio/voix/r/q1i6q66h.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Naples !;non
 q/q1ia5tgu;audio/voix/q/q1ia5tgu.mp3;question;Bouffe et gastronomie;3;Quel fromage AOP est fabriqué dans le Jura avec du lait de vache et affiné longuement ?;non
 r/q1ia5tgu;audio/voix/r/q1ia5tgu.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le comté !;non
-q/q1j39wva;audio/voix/q/q1j39wva.mp3;question;Bouffe et gastronomie;2;Quelle émission de M6 présentée par Cyril Lignac voit des amateurs pâtisser sous une tente ?;non
-r/q1j39wva;audio/voix/r/q1j39wva.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le Meilleur Pâtissier !;non
+q/q1j39wva;audio/voix/q/q1j39wva.mp3;question;Bouffe et gastronomie;2;Quelle émission de M6 présentée par Cyril Lignac voit des amateurs pâtisser sous une tente ?;oui
+r/q1j39wva;audio/voix/r/q1j39wva.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le Meilleur Pâtissier !;oui
 q/q1j4kcav;audio/voix/q/q1j4kcav.mp3;question;Bouffe et gastronomie;3;Quel vin blanc liquoreux vient du Bordelais, autour de la Garonne et du Ciron ?;non
 r/q1j4kcav;audio/voix/r/q1j4kcav.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le sauternes !;non
 q/q1j8ltt0;audio/voix/q/q1j8ltt0.mp3;question;Bouffe et gastronomie;3;Quelle sauce émulsionnée est à base de jaunes d'œufs, de beurre et d'estragon ?;non
@@ -656,13 +656,13 @@ q/q1jgxd42;audio/voix/q/q1jgxd42.mp3;question;Bouffe et gastronomie;2;Quelle jur
 r/q1jgxd42;audio/voix/r/q1jgxd42.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Mercotte !;non
 q/q1jhqcnh;audio/voix/q/q1jhqcnh.mp3;question;Bouffe et gastronomie;3;Quel alcool est obtenu par distillation de l'agave bleu ?;non
 r/q1jhqcnh;audio/voix/r/q1jhqcnh.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La tequila !;non
-q/q1k7nvox;audio/voix/q/q1k7nvox.mp3;question;Bouffe et gastronomie;2;Le cognac est fabriqué à partir de…;non
-r/q1k7nvox;audio/voix/r/q1k7nvox.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Raisin !;non
+q/q1k7nvox;audio/voix/q/q1k7nvox.mp3;question;Bouffe et gastronomie;2;Le cognac est fabriqué à partir de…;oui
+r/q1k7nvox;audio/voix/r/q1k7nvox.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Raisin !;oui
 q/q1l9axn5;audio/voix/q/q1l9axn5.mp3;question;Bouffe et gastronomie;1;Quel fruit sec compose principalement le Nutella ?;oui
 r/q1l9axn5;audio/voix/r/q1l9axn5.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : La noisette !;non
-q/q1ltx5g7;audio/voix/q/q1ltx5g7.mp3;question;Bouffe et gastronomie;2;De quel pays vient le chili con carne, sous sa forme moderne ?;non
-r/q1ltx5g7;audio/voix/r/q1ltx5g7.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Les États-Unis (Texas) !;non
-q/q1mgvapu;audio/voix/q/q1mgvapu.mp3;question;Bouffe et gastronomie;2;Quel gâteau mange-t-on à l'Épiphanie ?;non
+q/q1ltx5g7;audio/voix/q/q1ltx5g7.mp3;question;Bouffe et gastronomie;2;De quel pays vient le chili con carne, sous sa forme moderne ?;oui
+r/q1ltx5g7;audio/voix/r/q1ltx5g7.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Les États-Unis (Texas) !;oui
+q/q1mgvapu;audio/voix/q/q1mgvapu.mp3;question;Bouffe et gastronomie;2;Quel gâteau mange-t-on à l'Épiphanie ?;oui
 r/q1mgvapu;audio/voix/r/q1mgvapu.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La galette des rois !;non
 q/q1o2e9na;audio/voix/q/q1o2e9na.mp3;question;Bouffe et gastronomie;2;Le kouign-amann est une spécialité de quelle région ?;non
 r/q1o2e9na;audio/voix/r/q1o2e9na.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La Bretagne !;non
@@ -672,8 +672,8 @@ q/q1r7007p;audio/voix/q/q1r7007p.mp3;question;Bouffe et gastronomie;2;Quelle vil
 r/q1r7007p;audio/voix/r/q1r7007p.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Aix-en-Provence !;non
 q/q1soyxs1;audio/voix/q/q1soyxs1.mp3;question;Bouffe et gastronomie;3;De quelle fleur le safran est-il issu ?;non
 r/q1soyxs1;audio/voix/r/q1soyxs1.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : D'un crocus !;non
-q/q1sqne82;audio/voix/q/q1sqne82.mp3;question;Bouffe et gastronomie;3;Quel cépage donne le beaujolais rouge ?;non
-r/q1sqne82;audio/voix/r/q1sqne82.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le gamay !;non
+q/q1sqne82;audio/voix/q/q1sqne82.mp3;question;Bouffe et gastronomie;3;Quel cépage donne le beaujolais rouge ?;oui
+r/q1sqne82;audio/voix/r/q1sqne82.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le gamay !;oui
 q/q1srub3z;audio/voix/q/q1srub3z.mp3;question;Bouffe et gastronomie;2;Quel fruit trouve-t-on traditionnellement dans le far breton ?;non
 r/q1srub3z;audio/voix/r/q1srub3z.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le pruneau !;non
 q/q1tjm2xw;audio/voix/q/q1tjm2xw.mp3;question;Bouffe et gastronomie;1;Quel alcool entre dans un mojito ?;non
@@ -682,57 +682,57 @@ q/q1tn3r1b;audio/voix/q/q1tn3r1b.mp3;question;Bouffe et gastronomie;3;De quelle 
 r/q1tn3r1b;audio/voix/r/q1tn3r1b.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Valence !;non
 q/q1trk4dy;audio/voix/q/q1trk4dy.mp3;question;Bouffe et gastronomie;1;Les emballages des Carambar sont célèbres pour leurs…;non
 r/q1trk4dy;audio/voix/r/q1trk4dy.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Blagues !;non
-q/q1v8js6x;audio/voix/q/q1v8js6x.mp3;question;Bouffe et gastronomie;2;Quel fruit utilise-t-on pour le clafoutis traditionnel ?;non
+q/q1v8js6x;audio/voix/q/q1v8js6x.mp3;question;Bouffe et gastronomie;2;Quel fruit utilise-t-on pour le clafoutis traditionnel ?;oui
 r/q1v8js6x;audio/voix/r/q1v8js6x.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La cerise !;non
 q/q1vmzju2;audio/voix/q/q1vmzju2.mp3;question;Bouffe et gastronomie;3;Quel légume est à la base du baba ganoush ?;oui
 r/q1vmzju2;audio/voix/r/q1vmzju2.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : L'aubergine !;oui
 q/q1vqknjd;audio/voix/q/q1vqknjd.mp3;question;Bouffe et gastronomie;3;De quel pays vient le kimchi ?;non
 r/q1vqknjd;audio/voix/r/q1vqknjd.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La Corée !;non
-q/q1wxx5sp;audio/voix/q/q1wxx5sp.mp3;question;Bouffe et gastronomie;3;Quel poisson est l'ingrédient de base de la brandade de Nîmes ?;non
-r/q1wxx5sp;audio/voix/r/q1wxx5sp.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La morue !;non
-q/q2atb07;audio/voix/q/q2atb07.mp3;question;Bouffe et gastronomie;2;Le « Chantilly » est une crème…;non
-r/q2atb07;audio/voix/r/q2atb07.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Fouettée et sucrée !;non
-q/q2t0ub4;audio/voix/q/q2t0ub4.mp3;question;Bouffe et gastronomie;1;Quel légume fait pleurer quand on l'épluche ?;non
-r/q2t0ub4;audio/voix/r/q2t0ub4.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : L'oignon !;non
-q/q3hvzpg;audio/voix/q/q3hvzpg.mp3;question;Bouffe et gastronomie;2;Quel chef lyonnais a donné son nom au Bocuse d'Or ?;non
+q/q1wxx5sp;audio/voix/q/q1wxx5sp.mp3;question;Bouffe et gastronomie;3;Quel poisson est l'ingrédient de base de la brandade de Nîmes ?;oui
+r/q1wxx5sp;audio/voix/r/q1wxx5sp.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La morue !;oui
+q/q2atb07;audio/voix/q/q2atb07.mp3;question;Bouffe et gastronomie;2;Le « Chantilly » est une crème…;oui
+r/q2atb07;audio/voix/r/q2atb07.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Fouettée et sucrée !;oui
+q/q2t0ub4;audio/voix/q/q2t0ub4.mp3;question;Bouffe et gastronomie;1;Quel légume fait pleurer quand on l'épluche ?;oui
+r/q2t0ub4;audio/voix/r/q2t0ub4.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : L'oignon !;oui
+q/q3hvzpg;audio/voix/q/q3hvzpg.mp3;question;Bouffe et gastronomie;2;Quel chef lyonnais a donné son nom au Bocuse d'Or ?;oui
 r/q3hvzpg;audio/voix/r/q3hvzpg.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Paul Bocuse !;non
-q/q3hwkjw;audio/voix/q/q3hwkjw.mp3;question;Bouffe et gastronomie;2;Quelle céréale sert à fabriquer le popcorn ?;non
-r/q3hwkjw;audio/voix/r/q3hwkjw.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le maïs !;non
+q/q3hwkjw;audio/voix/q/q3hwkjw.mp3;question;Bouffe et gastronomie;2;Quelle céréale sert à fabriquer le popcorn ?;oui
+r/q3hwkjw;audio/voix/r/q3hwkjw.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le maïs !;oui
 q/q3unx15;audio/voix/q/q3unx15.mp3;question;Bouffe et gastronomie;1;Quel chef présente « Cauchemar en cuisine » en France ?;non
 r/q3unx15;audio/voix/r/q3unx15.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Philippe Etchebest !;non
 q/q3wj5yl;audio/voix/q/q3wj5yl.mp3;question;Bouffe et gastronomie;2;De quelle région vient la choucroute ?;oui
 r/q3wj5yl;audio/voix/r/q3wj5yl.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : L'Alsace !;non
 q/q4duya4;audio/voix/q/q4duya4.mp3;question;Bouffe et gastronomie;3;Quel ingrédient donne sa couleur verte au pesto ?;non
 r/q4duya4;audio/voix/r/q4duya4.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le basilic !;non
-q/q4n11le;audio/voix/q/q4n11le.mp3;question;Bouffe et gastronomie;3;Que signifie « al dente » pour des pâtes ?;non
+q/q4n11le;audio/voix/q/q4n11le.mp3;question;Bouffe et gastronomie;3;Que signifie « al dente » pour des pâtes ?;oui
 r/q4n11le;audio/voix/r/q4n11le.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Encore un peu fermes !;non
 q/q58n27p;audio/voix/q/q58n27p.mp3;question;Bouffe et gastronomie;1;De quel pays viennent les sushis ?;non
 r/q58n27p;audio/voix/r/q58n27p.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Le Japon !;non
-q/q6m8w1l;audio/voix/q/q6m8w1l.mp3;question;Bouffe et gastronomie;2;De quel pays vient le tajine ?;non
+q/q6m8w1l;audio/voix/q/q6m8w1l.mp3;question;Bouffe et gastronomie;2;De quel pays vient le tajine ?;oui
 r/q6m8w1l;audio/voix/r/q6m8w1l.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le Maroc !;non
 q/q6tftxn;audio/voix/q/q6tftxn.mp3;question;Bouffe et gastronomie;3;Quelle sauce mère est à base de roux et de lait ?;non
 r/q6tftxn;audio/voix/r/q6tftxn.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La béchamel !;non
 q/q74ro46;audio/voix/q/q74ro46.mp3;question;Bouffe et gastronomie;2;Quel fromage entre dans la recette du tiramisu ?;non
 r/q74ro46;audio/voix/r/q74ro46.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le mascarpone !;non
-q/q8bvo3c;audio/voix/q/q8bvo3c.mp3;question;Bouffe et gastronomie;2;De quelle région vient le champagne ?;non
-r/q8bvo3c;audio/voix/r/q8bvo3c.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La Champagne !;non
+q/q8bvo3c;audio/voix/q/q8bvo3c.mp3;question;Bouffe et gastronomie;2;De quelle région vient le champagne ?;oui
+r/q8bvo3c;audio/voix/r/q8bvo3c.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La Champagne !;oui
 q/q8eajta;audio/voix/q/q8eajta.mp3;question;Bouffe et gastronomie;1;Quel fromage met-on traditionnellement dans une tartiflette ?;non
 r/q8eajta;audio/voix/r/q8eajta.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Le reblochon !;non
 q/q98z0wm;audio/voix/q/q98z0wm.mp3;question;Bouffe et gastronomie;3;De quel animal provient le foie gras ?;non
 r/q98z0wm;audio/voix/r/q98z0wm.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le canard ou l'oie !;non
-q/q9ne3yo;audio/voix/q/q9ne3yo.mp3;question;Bouffe et gastronomie;2;Quel dessert est fait de couches de pâte feuilletée et de crème pâtissière ?;non
+q/q9ne3yo;audio/voix/q/q9ne3yo.mp3;question;Bouffe et gastronomie;2;Quel dessert est fait de couches de pâte feuilletée et de crème pâtissière ?;oui
 r/q9ne3yo;audio/voix/r/q9ne3yo.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le mille-feuille !;non
 q/q9rofjm;audio/voix/q/q9rofjm.mp3;question;Bouffe et gastronomie;2;Combien de temps cuit, environ, un œuf à la coque ?;non
 r/q9rofjm;audio/voix/r/q9rofjm.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : 3 minutes !;non
-q/qa4ybox;audio/voix/q/qa4ybox.mp3;question;Bouffe et gastronomie;1;Quel dessert de Noël a la forme d'une bûche de bois ?;non
+q/qa4ybox;audio/voix/q/qa4ybox.mp3;question;Bouffe et gastronomie;1;Quel dessert de Noël a la forme d'une bûche de bois ?;oui
 r/qa4ybox;audio/voix/r/qa4ybox.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : La bûche de Noël !;non
-q/qb6nfyc;audio/voix/q/qb6nfyc.mp3;question;Bouffe et gastronomie;2;Avec quoi fait-on traditionnellement les crêpes bretonnes salées, les galettes ?;non
-r/qb6nfyc;audio/voix/r/qb6nfyc.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La farine de sarrasin !;non
+q/qb6nfyc;audio/voix/q/qb6nfyc.mp3;question;Bouffe et gastronomie;2;Avec quoi fait-on traditionnellement les crêpes bretonnes salées, les galettes ?;oui
+r/qb6nfyc;audio/voix/r/qb6nfyc.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La farine de sarrasin !;oui
 q/qbke02s;audio/voix/q/qbke02s.mp3;question;Bouffe et gastronomie;1;Quel est l'ingrédient de base du houmous ?;oui
 r/qbke02s;audio/voix/r/qbke02s.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Le pois chiche !;oui
-q/qcjd25b;audio/voix/q/qcjd25b.mp3;question;Bouffe et gastronomie;1;Quel fruit trouve-t-on dans une pizza hawaïenne ?;non
-r/qcjd25b;audio/voix/r/qcjd25b.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : L'ananas !;non
-q/qdpq1p2;audio/voix/q/qdpq1p2.mp3;question;Bouffe et gastronomie;3;Quelle spécialité espagnole ressemble beaucoup à la crème brûlée ?;non
+q/qcjd25b;audio/voix/q/qcjd25b.mp3;question;Bouffe et gastronomie;1;Quel fruit trouve-t-on dans une pizza hawaïenne ?;oui
+r/qcjd25b;audio/voix/r/qcjd25b.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : L'ananas !;oui
+q/qdpq1p2;audio/voix/q/qdpq1p2.mp3;question;Bouffe et gastronomie;3;Quelle spécialité espagnole ressemble beaucoup à la crème brûlée ?;oui
 r/qdpq1p2;audio/voix/r/qdpq1p2.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La crème catalane !;non
 q/qej8au4;audio/voix/q/qej8au4.mp3;question;Bouffe et gastronomie;3;Quel fromage corse est fabriqué au lait de brebis frais ?;non
 r/qej8au4;audio/voix/r/qej8au4.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le brocciu !;non
@@ -752,12 +752,12 @@ q/qinkj4s;audio/voix/q/qinkj4s.mp3;question;Bouffe et gastronomie;1;Avec quel fr
 r/qinkj4s;audio/voix/r/qinkj4s.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : La pomme !;oui
 q/qjb1ger;audio/voix/q/qjb1ger.mp3;question;Bouffe et gastronomie;2;Dans quel massif fabrique-t-on le comté ?;non
 r/qjb1ger;audio/voix/r/qjb1ger.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le Jura !;non
-q/qjqxems;audio/voix/q/qjqxems.mp3;question;Bouffe et gastronomie;2;Quel fromage de brebis s'affine dans les caves de Roquefort, en Aveyron ?;non
-r/qjqxems;audio/voix/r/qjqxems.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le roquefort !;non
+q/qjqxems;audio/voix/q/qjqxems.mp3;question;Bouffe et gastronomie;2;Quel fromage de brebis s'affine dans les caves de Roquefort, en Aveyron ?;oui
+r/qjqxems;audio/voix/r/qjqxems.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le roquefort !;oui
 q/qkhfxmv;audio/voix/q/qkhfxmv.mp3;question;Bouffe et gastronomie;2;Quelles pâtes ont la forme d'un papillon ?;non
 r/qkhfxmv;audio/voix/r/qkhfxmv.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Les farfalle !;non
-q/qky8u4y;audio/voix/q/qky8u4y.mp3;question;Bouffe et gastronomie;3;Qu'appelle-t-on un « amuse-bouche » ?;non
-r/qky8u4y;audio/voix/r/qky8u4y.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Une petite bouchée servie avant le repas !;non
+q/qky8u4y;audio/voix/q/qky8u4y.mp3;question;Bouffe et gastronomie;3;Qu'appelle-t-on un « amuse-bouche » ?;oui
+r/qky8u4y;audio/voix/r/qky8u4y.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Une petite bouchée servie avant le repas !;oui
 q/qmhvq9q;audio/voix/q/qmhvq9q.mp3;question;Bouffe et gastronomie;2;Quelle est l'épice la plus chère du monde ?;oui
 r/qmhvq9q;audio/voix/r/qmhvq9q.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le safran !;non
 q/qms7do;audio/voix/q/qms7do.mp3;question;Bouffe et gastronomie;3;Quel champignon est le plus cher, notamment la variété blanche d'Alba ?;non
@@ -774,30 +774,30 @@ q/qprjdlx;audio/voix/q/qprjdlx.mp3;question;Bouffe et gastronomie;2;De quelle r�
 r/qprjdlx;audio/voix/r/qprjdlx.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le Pays basque !;non
 q/qpv2etm;audio/voix/q/qpv2etm.mp3;question;Bouffe et gastronomie;3;De quel pays vient le plat « pho » ?;non
 r/qpv2etm;audio/voix/r/qpv2etm.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le Vietnam !;non
-q/qq9c13;audio/voix/q/qq9c13.mp3;question;Bouffe et gastronomie;2;Quel est l'ingrédient principal de la tapenade ?;non
-r/qq9c13;audio/voix/r/qq9c13.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Les olives !;non
-q/qqp906g;audio/voix/q/qqp906g.mp3;question;Bouffe et gastronomie;1;Quel est l'ingrédient principal des frites ?;non
-r/qqp906g;audio/voix/r/qqp906g.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : La pomme de terre !;non
+q/qq9c13;audio/voix/q/qq9c13.mp3;question;Bouffe et gastronomie;2;Quel est l'ingrédient principal de la tapenade ?;oui
+r/qq9c13;audio/voix/r/qq9c13.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Les olives !;oui
+q/qqp906g;audio/voix/q/qqp906g.mp3;question;Bouffe et gastronomie;1;Quel est l'ingrédient principal des frites ?;oui
+r/qqp906g;audio/voix/r/qqp906g.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : La pomme de terre !;oui
 q/qr3czt7;audio/voix/q/qr3czt7.mp3;question;Bouffe et gastronomie;2;Combien d'étoiles au maximum le Guide Michelin peut-il décerner ?;non
 r/qr3czt7;audio/voix/r/qr3czt7.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : 3 !;non
 q/qr4em0;audio/voix/q/qr4em0.mp3;question;Bouffe et gastronomie;2;Quelle viande compose traditionnellement le cassoulet de Castelnaudary ?;oui
 r/qr4em0;audio/voix/r/qr4em0.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Le confit de canard et la saucisse !;oui
-q/qr7floy;audio/voix/q/qr7floy.mp3;question;Bouffe et gastronomie;3;Quel alcool est fabriqué à partir de pommes en Normandie ?;non
-r/qr7floy;audio/voix/r/qr7floy.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le calvados !;non
+q/qr7floy;audio/voix/q/qr7floy.mp3;question;Bouffe et gastronomie;3;Quel alcool est fabriqué à partir de pommes en Normandie ?;oui
+r/qr7floy;audio/voix/r/qr7floy.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Le calvados !;oui
 q/qs8b9e8;audio/voix/q/qs8b9e8.mp3;question;Bouffe et gastronomie;1;Dans quoi mijote un bœuf bourguignon ?;non
 r/qs8b9e8;audio/voix/r/qs8b9e8.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : Du vin rouge !;non
-q/qsuihyc;audio/voix/q/qsuihyc.mp3;question;Bouffe et gastronomie;2;Le camembert vient de quelle région ?;non
-r/qsuihyc;audio/voix/r/qsuihyc.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La Normandie !;non
+q/qsuihyc;audio/voix/q/qsuihyc.mp3;question;Bouffe et gastronomie;2;Le camembert vient de quelle région ?;oui
+r/qsuihyc;audio/voix/r/qsuihyc.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : La Normandie !;oui
 q/qswy7vy;audio/voix/q/qswy7vy.mp3;question;Bouffe et gastronomie;1;Quel est l'ingrédient principal du guacamole ?;non
 r/qswy7vy;audio/voix/r/qswy7vy.mp3;réponse;Bouffe et gastronomie;1;La bonne réponse était : L'avocat !;non
-q/qt3063r;audio/voix/q/qt3063r.mp3;question;Bouffe et gastronomie;2;Quelle région est célèbre pour ses quenelles et ses bouchons ?;non
-r/qt3063r;audio/voix/r/qt3063r.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Lyon !;non
+q/qt3063r;audio/voix/q/qt3063r.mp3;question;Bouffe et gastronomie;2;Quelle région est célèbre pour ses quenelles et ses bouchons ?;oui
+r/qt3063r;audio/voix/r/qt3063r.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Lyon !;oui
 q/qtc4gsb;audio/voix/q/qtc4gsb.mp3;question;Bouffe et gastronomie;3;Quel cocktail associe cachaça, citron vert et sucre ?;non
 r/qtc4gsb;audio/voix/r/qtc4gsb.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : La caïpirinha !;non
 q/quvtaxl;audio/voix/q/quvtaxl.mp3;question;Bouffe et gastronomie;3;Quel chef français a été le plus étoilé au monde ?;non
 r/quvtaxl;audio/voix/r/quvtaxl.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : Joël Robuchon !;non
-q/qwpww3c;audio/voix/q/qwpww3c.mp3;question;Bouffe et gastronomie;2;Dans quelle émission des amateurs reçoivent-ils tour à tour à dîner et se notent-ils ?;non
-r/qwpww3c;audio/voix/r/qwpww3c.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Un dîner presque parfait !;non
+q/qwpww3c;audio/voix/q/qwpww3c.mp3;question;Bouffe et gastronomie;2;Dans quelle émission des amateurs reçoivent-ils tour à tour à dîner et se notent-ils ?;oui
+r/qwpww3c;audio/voix/r/qwpww3c.mp3;réponse;Bouffe et gastronomie;2;La bonne réponse était : Un dîner presque parfait !;oui
 q/qx5ueui;audio/voix/q/qx5ueui.mp3;question;Bouffe et gastronomie;3;Quel alcool anisé est traditionnel en Grèce ?;non
 r/qx5ueui;audio/voix/r/qx5ueui.mp3;réponse;Bouffe et gastronomie;3;La bonne réponse était : L'ouzo !;non
 q/qy6c38g;audio/voix/q/qy6c38g.mp3;question;Bouffe et gastronomie;3;Quelle ville est célèbre pour ses « bêtises » ?;non
@@ -1362,12 +1362,12 @@ q/qzfqfi;audio/voix/q/qzfqfi.mp3;question;Espace;2;Quel astronaute français a s
 r/qzfqfi;audio/voix/r/qzfqfi.mp3;réponse;Espace;2;La bonne réponse était : Thomas Pesquet !;non
 q/qzjza1t;audio/voix/q/qzjza1t.mp3;question;Espace;2;Quelle est la planète la plus chaude du Système solaire ?;non
 r/qzjza1t;audio/voix/r/qzjza1t.mp3;réponse;Espace;2;La bonne réponse était : Vénus !;non
-q/q105udqu;audio/voix/q/q105udqu.mp3;question;Géographie;2;Quel pays d'Europe est entièrement entouré par l'Italie, avec le Vatican ?;non
-r/q105udqu;audio/voix/r/q105udqu.mp3;réponse;Géographie;2;La bonne réponse était : Saint-Marin !;non
+q/q105udqu;audio/voix/q/q105udqu.mp3;question;Géographie;2;Quel pays d'Europe est entièrement entouré par l'Italie, avec le Vatican ?;oui
+r/q105udqu;audio/voix/r/q105udqu.mp3;réponse;Géographie;2;La bonne réponse était : Saint-Marin !;oui
 q/q10doj5p;audio/voix/q/q10doj5p.mp3;question;Géographie;2;Dans quelle région se trouve le Mont-Saint-Michel ?;non
 r/q10doj5p;audio/voix/r/q10doj5p.mp3;réponse;Géographie;2;La bonne réponse était : La Normandie !;non
-q/q11pc6x7;audio/voix/q/q11pc6x7.mp3;question;Géographie;3;Quelle île est la plus grande du monde ?;non
-r/q11pc6x7;audio/voix/r/q11pc6x7.mp3;réponse;Géographie;3;La bonne réponse était : Le Groenland !;non
+q/q11pc6x7;audio/voix/q/q11pc6x7.mp3;question;Géographie;3;Quelle île est la plus grande du monde ?;oui
+r/q11pc6x7;audio/voix/r/q11pc6x7.mp3;réponse;Géographie;3;La bonne réponse était : Le Groenland !;oui
 q/q125yw1g;audio/voix/q/q125yw1g.mp3;question;Géographie;2;Combien de départements compte la France métropolitaine ?;oui
 r/q125yw1g;audio/voix/r/q125yw1g.mp3;réponse;Géographie;2;La bonne réponse était : 96 !;oui
 q/q12vjezz;audio/voix/q/q12vjezz.mp3;question;Géographie;2;Quelle est la capitale du Canada ?;oui
@@ -1378,8 +1378,8 @@ q/q14hw5k8;audio/voix/q/q14hw5k8.mp3;question;Géographie;2;Dans quelle ville se
 r/q14hw5k8;audio/voix/r/q14hw5k8.mp3;réponse;Géographie;2;La bonne réponse était : Barcelone !;oui
 q/q14i6cu5;audio/voix/q/q14i6cu5.mp3;question;Géographie;2;Quel est le plus grand lac naturel de France métropolitaine, partagé avec la Suisse ?;non
 r/q14i6cu5;audio/voix/r/q14i6cu5.mp3;réponse;Géographie;2;La bonne réponse était : Le lac Léman !;non
-q/q14iahi6;audio/voix/q/q14iahi6.mp3;question;Géographie;3;Quel est le plus long fleuve d'Europe ?;non
-r/q14iahi6;audio/voix/r/q14iahi6.mp3;réponse;Géographie;3;La bonne réponse était : La Volga !;non
+q/q14iahi6;audio/voix/q/q14iahi6.mp3;question;Géographie;3;Quel est le plus long fleuve d'Europe ?;oui
+r/q14iahi6;audio/voix/r/q14iahi6.mp3;réponse;Géographie;3;La bonne réponse était : La Volga !;oui
 q/q14s48e7;audio/voix/q/q14s48e7.mp3;question;Géographie;2;Quel est le pays le plus peuplé d'Afrique ?;oui
 r/q14s48e7;audio/voix/r/q14s48e7.mp3;réponse;Géographie;2;La bonne réponse était : Le Nigeria !;oui
 q/q15ha9xu;audio/voix/q/q15ha9xu.mp3;question;Géographie;1;Quel est le plus grand océan ?;oui
@@ -1466,14 +1466,14 @@ q/q4ea3do;audio/voix/q/q4ea3do.mp3;question;Géographie;1;Combien d'États compo
 r/q4ea3do;audio/voix/r/q4ea3do.mp3;réponse;Géographie;1;La bonne réponse était : 50 !;oui
 q/q4tcdii;audio/voix/q/q4tcdii.mp3;question;Géographie;1;Quelle ville est traversée par le Grand Canal ?;oui
 r/q4tcdii;audio/voix/r/q4tcdii.mp3;réponse;Géographie;1;La bonne réponse était : Venise !;oui
-q/q4tdebx;audio/voix/q/q4tdebx.mp3;question;Géographie;2;Quel est le plus grand pays d'Afrique par sa superficie ?;non
+q/q4tdebx;audio/voix/q/q4tdebx.mp3;question;Géographie;2;Quel est le plus grand pays d'Afrique par sa superficie ?;oui
 r/q4tdebx;audio/voix/r/q4tdebx.mp3;réponse;Géographie;2;La bonne réponse était : L'Algérie !;non
 q/q5o3fko;audio/voix/q/q5o3fko.mp3;question;Géographie;3;Quelle est la capitale de la Tanzanie ?;non
 r/q5o3fko;audio/voix/r/q5o3fko.mp3;réponse;Géographie;3;La bonne réponse était : Dodoma !;non
 q/q602bht;audio/voix/q/q602bht.mp3;question;Géographie;2;Quel détroit sépare l'Espagne du Maroc ?;oui
 r/q602bht;audio/voix/r/q602bht.mp3;réponse;Géographie;2;La bonne réponse était : Le détroit de Gibraltar !;oui
-q/q68vf9f;audio/voix/q/q68vf9f.mp3;question;Géographie;2;Entre quels deux pays se trouve Andorre ?;non
-r/q68vf9f;audio/voix/r/q68vf9f.mp3;réponse;Géographie;2;La bonne réponse était : La France et l'Espagne !;non
+q/q68vf9f;audio/voix/q/q68vf9f.mp3;question;Géographie;2;Entre quels deux pays se trouve Andorre ?;oui
+r/q68vf9f;audio/voix/r/q68vf9f.mp3;réponse;Géographie;2;La bonne réponse était : La France et l'Espagne !;oui
 q/q6np8d7;audio/voix/q/q6np8d7.mp3;question;Géographie;1;Quelle chaîne de montagnes sépare la France de l'Espagne ?;oui
 r/q6np8d7;audio/voix/r/q6np8d7.mp3;réponse;Géographie;1;La bonne réponse était : Les Pyrénées !;oui
 q/q83cj14;audio/voix/q/q83cj14.mp3;question;Géographie;1;Quelle est la capitale de l'Allemagne ?;non
@@ -1518,8 +1518,8 @@ q/ql8sbyl;audio/voix/q/ql8sbyl.mp3;question;Géographie;2;Quelle ville français
 r/ql8sbyl;audio/voix/r/ql8sbyl.mp3;réponse;Géographie;2;La bonne réponse était : Bordeaux !;non
 q/qmciuxv;audio/voix/q/qmciuxv.mp3;question;Géographie;1;Quel fleuve traverse Londres ?;oui
 r/qmciuxv;audio/voix/r/qmciuxv.mp3;réponse;Géographie;1;La bonne réponse était : La Tamise !;oui
-q/qnh9c98;audio/voix/q/qnh9c98.mp3;question;Géographie;2;Quel est le plus grand pays d'Amérique du Sud ?;non
-r/qnh9c98;audio/voix/r/qnh9c98.mp3;réponse;Géographie;2;La bonne réponse était : Le Brésil !;non
+q/qnh9c98;audio/voix/q/qnh9c98.mp3;question;Géographie;2;Quel est le plus grand pays d'Amérique du Sud ?;oui
+r/qnh9c98;audio/voix/r/qnh9c98.mp3;réponse;Géographie;2;La bonne réponse était : Le Brésil !;oui
 q/qpo780x;audio/voix/q/qpo780x.mp3;question;Géographie;2;Quelle est la capitale de la Turquie ?;oui
 r/qpo780x;audio/voix/r/qpo780x.mp3;réponse;Géographie;2;La bonne réponse était : Ankara !;oui
 q/qqcskny;audio/voix/q/qqcskny.mp3;question;Géographie;3;Quelle est la capitale de la Lettonie ?;non
@@ -1529,7 +1529,7 @@ r/qqxpud0;audio/voix/r/qqxpud0.mp3;réponse;Géographie;2;La bonne réponse éta
 q/qrf4quj;audio/voix/q/qrf4quj.mp3;question;Géographie;3;Quelle est la capitale du Vietnam ?;non
 r/qrf4quj;audio/voix/r/qrf4quj.mp3;réponse;Géographie;3;La bonne réponse était : Hanoï !;non
 q/qrq310y;audio/voix/q/qrq310y.mp3;question;Géographie;1;Sur quel continent se trouve le Brésil ?;non
-r/qrq310y;audio/voix/r/qrq310y.mp3;réponse;Géographie;1;La bonne réponse était : L'Amérique du Sud !;non
+r/qrq310y;audio/voix/r/qrq310y.mp3;réponse;Géographie;1;La bonne réponse était : L'Amérique du Sud !;oui
 q/qsjqpql;audio/voix/q/qsjqpql.mp3;question;Géographie;3;Quelle est la capitale du Myanmar (Birmanie) depuis 2005 ?;non
 r/qsjqpql;audio/voix/r/qsjqpql.mp3;réponse;Géographie;3;La bonne réponse était : Naypyidaw !;non
 q/qsmedpk;audio/voix/q/qsmedpk.mp3;question;Géographie;3;Quel est le plus grand lac d'Afrique ?;non
@@ -1537,7 +1537,7 @@ r/qsmedpk;audio/voix/r/qsmedpk.mp3;réponse;Géographie;3;La bonne réponse éta
 q/qsyw9bn;audio/voix/q/qsyw9bn.mp3;question;Géographie;3;Quelle est la capitale du Sri Lanka, siège du Parlement ?;non
 r/qsyw9bn;audio/voix/r/qsyw9bn.mp3;réponse;Géographie;3;La bonne réponse était : Sri Jayawardenepura Kotte !;non
 q/qtxklpe;audio/voix/q/qtxklpe.mp3;question;Géographie;3;Quel pays a deux capitales officielles, Amsterdam et La Haye, pour le siège du gouvernement ?;non
-r/qtxklpe;audio/voix/r/qtxklpe.mp3;réponse;Géographie;3;La bonne réponse était : Les Pays-Bas !;non
+r/qtxklpe;audio/voix/r/qtxklpe.mp3;réponse;Géographie;3;La bonne réponse était : Les Pays-Bas !;oui
 q/qv2g7z1;audio/voix/q/qv2g7z1.mp3;question;Géographie;3;Quelle est la capitale du Kazakhstan ?;oui
 r/qv2g7z1;audio/voix/r/qv2g7z1.mp3;réponse;Géographie;3;La bonne réponse était : Astana !;oui
 q/qva4sdc;audio/voix/q/qva4sdc.mp3;question;Géographie;3;Dans quel pays se trouve le désert d'Atacama ?;non
@@ -1548,8 +1548,8 @@ q/qvp5cpf;audio/voix/q/qvp5cpf.mp3;question;Géographie;3;Quel est le lac le plu
 r/qvp5cpf;audio/voix/r/qvp5cpf.mp3;réponse;Géographie;3;La bonne réponse était : Le lac Baïkal !;oui
 q/qwuo8be;audio/voix/q/qwuo8be.mp3;question;Géographie;3;Quel pays a la plus longue côte du monde ?;non
 r/qwuo8be;audio/voix/r/qwuo8be.mp3;réponse;Géographie;3;La bonne réponse était : Le Canada !;non
-q/qwvhnjc;audio/voix/q/qwvhnjc.mp3;question;Géographie;2;Quel département français porte le numéro 13 ?;non
-r/qwvhnjc;audio/voix/r/qwvhnjc.mp3;réponse;Géographie;2;La bonne réponse était : Les Bouches-du-Rhône !;non
+q/qwvhnjc;audio/voix/q/qwvhnjc.mp3;question;Géographie;2;Quel département français porte le numéro 13 ?;oui
+r/qwvhnjc;audio/voix/r/qwvhnjc.mp3;réponse;Géographie;2;La bonne réponse était : Les Bouches-du-Rhône !;oui
 q/qxz8giz;audio/voix/q/qxz8giz.mp3;question;Géographie;3;Quelle mer borde à la fois l'Égypte et l'Arabie saoudite ?;non
 r/qxz8giz;audio/voix/r/qxz8giz.mp3;réponse;Géographie;3;La bonne réponse était : La mer Rouge !;non
 q/q102egd1;audio/voix/q/q102egd1.mp3;question;Histoire;3;Quel roi a révoqué l'édit de Nantes en 1685 ?;non
@@ -2022,12 +2022,12 @@ q/q1jwd40c;audio/voix/q/q1jwd40c.mp3;question;Marques et logos;3;Combien d'annea
 r/q1jwd40c;audio/voix/r/q1jwd40c.mp3;réponse;Marques et logos;3;La bonne réponse était : 4 !;oui
 q/q1k47vtp;audio/voix/q/q1k47vtp.mp3;question;Marques et logos;3;Quelle marque de luxe a pour emblème un carré de soie et une calèche ?;non
 r/q1k47vtp;audio/voix/r/q1k47vtp.mp3;réponse;Marques et logos;3;La bonne réponse était : Hermès !;non
-q/q1l1ogof;audio/voix/q/q1l1ogof.mp3;question;Marques et logos;3;Quel était le premier nom de Google ?;non
-r/q1l1ogof;audio/voix/r/q1l1ogof.mp3;réponse;Marques et logos;3;La bonne réponse était : BackRub !;non
+q/q1l1ogof;audio/voix/q/q1l1ogof.mp3;question;Marques et logos;3;Quel était le premier nom de Google ?;oui
+r/q1l1ogof;audio/voix/r/q1l1ogof.mp3;réponse;Marques et logos;3;La bonne réponse était : BackRub !;oui
 q/q1nscyif;audio/voix/q/q1nscyif.mp3;question;Marques et logos;2;Quelle marque de chaussures et de vêtements porte le nom d'un félin ?;non
 r/q1nscyif;audio/voix/r/q1nscyif.mp3;réponse;Marques et logos;2;La bonne réponse était : Puma !;non
-q/q1ra8y1q;audio/voix/q/q1ra8y1q.mp3;question;Marques et logos;1;Quelle marque a pour slogan « Just Do It » ?;non
-r/q1ra8y1q;audio/voix/r/q1ra8y1q.mp3;réponse;Marques et logos;1;La bonne réponse était : Nike !;non
+q/q1ra8y1q;audio/voix/q/q1ra8y1q.mp3;question;Marques et logos;1;Quelle marque a pour slogan « Just Do It » ?;oui
+r/q1ra8y1q;audio/voix/r/q1ra8y1q.mp3;réponse;Marques et logos;1;La bonne réponse était : Nike !;oui
 q/q1x8bvd;audio/voix/q/q1x8bvd.mp3;question;Marques et logos;2;De quel pays vient la marque IKEA ?;oui
 r/q1x8bvd;audio/voix/r/q1x8bvd.mp3;réponse;Marques et logos;2;La bonne réponse était : La Suède !;oui
 q/q1xa2k1e;audio/voix/q/q1xa2k1e.mp3;question;Marques et logos;2;Quel animal figure sur le logo de Lamborghini ?;non
@@ -2476,26 +2476,26 @@ q/qz3kjxa;audio/voix/q/qz3kjxa.mp3;question;Sciences;3;Comment appelle-t-on la t
 r/qz3kjxa;audio/voix/r/qz3kjxa.mp3;réponse;Sciences;3;La bonne réponse était : La sublimation !;non
 q/qzpzskn;audio/voix/q/qzpzskn.mp3;question;Sciences;1;Quelle est la formule chimique de l'eau ?;non
 r/qzpzskn;audio/voix/r/qzpzskn.mp3;réponse;Sciences;1;La bonne réponse était : H₂O !;non
-q/q106yeyn;audio/voix/q/q106yeyn.mp3;question;Sport;2;Combien de temps dure une mi-temps au handball ?;non
-r/q106yeyn;audio/voix/r/q106yeyn.mp3;réponse;Sport;2;La bonne réponse était : 30 minutes !;non
-q/q13any2g;audio/voix/q/q13any2g.mp3;question;Sport;2;Dans quel sport fait-on glisser des pierres en balayant la glace ?;non
-r/q13any2g;audio/voix/r/q13any2g.mp3;réponse;Sport;2;La bonne réponse était : Le curling !;non
+q/q106yeyn;audio/voix/q/q106yeyn.mp3;question;Sport;2;Combien de temps dure une mi-temps au handball ?;oui
+r/q106yeyn;audio/voix/r/q106yeyn.mp3;réponse;Sport;2;La bonne réponse était : 30 minutes !;oui
+q/q13any2g;audio/voix/q/q13any2g.mp3;question;Sport;2;Dans quel sport fait-on glisser des pierres en balayant la glace ?;oui
+r/q13any2g;audio/voix/r/q13any2g.mp3;réponse;Sport;2;La bonne réponse était : Le curling !;oui
 q/q16gwajr;audio/voix/q/q16gwajr.mp3;question;Sport;2;Quel sport pratique-t-on au Tournoi des Six Nations ?;oui
 r/q16gwajr;audio/voix/r/q16gwajr.mp3;réponse;Sport;2;La bonne réponse était : Le rugby !;oui
-q/q16l18q3;audio/voix/q/q16l18q3.mp3;question;Sport;2;Quel geste de tennis consiste à frapper la balle avant qu'elle rebondisse, près du filet ?;non
-r/q16l18q3;audio/voix/r/q16l18q3.mp3;réponse;Sport;2;La bonne réponse était : La volée !;non
+q/q16l18q3;audio/voix/q/q16l18q3.mp3;question;Sport;2;Quel geste de tennis consiste à frapper la balle avant qu'elle rebondisse, près du filet ?;oui
+r/q16l18q3;audio/voix/r/q16l18q3.mp3;réponse;Sport;2;La bonne réponse était : La volée !;oui
 q/q16pepmu;audio/voix/q/q16pepmu.mp3;question;Sport;3;Comment s'appelle la finale du championnat de football américain ?;non
 r/q16pepmu;audio/voix/r/q16pepmu.mp3;réponse;Sport;3;La bonne réponse était : Le Super Bowl !;non
-q/q173wbb5;audio/voix/q/q173wbb5.mp3;question;Sport;2;Sur quelle surface se joue Wimbledon ?;non
-r/q173wbb5;audio/voix/r/q173wbb5.mp3;réponse;Sport;2;La bonne réponse était : Le gazon !;non
+q/q173wbb5;audio/voix/q/q173wbb5.mp3;question;Sport;2;Sur quelle surface se joue Wimbledon ?;oui
+r/q173wbb5;audio/voix/r/q173wbb5.mp3;réponse;Sport;2;La bonne réponse était : Le gazon !;oui
 q/q182nig6;audio/voix/q/q182nig6.mp3;question;Sport;3;Dans quel sport réalise-t-on un « albatros » ?;non
 r/q182nig6;audio/voix/r/q182nig6.mp3;réponse;Sport;3;La bonne réponse était : Le golf !;non
-q/q18o5wvl;audio/voix/q/q18o5wvl.mp3;question;Sport;3;Quel boxeur se surnommait « le plus grand » et « volait comme un papillon » ?;non
-r/q18o5wvl;audio/voix/r/q18o5wvl.mp3;réponse;Sport;3;La bonne réponse était : Mohamed Ali !;non
-q/q19jo8qx;audio/voix/q/q19jo8qx.mp3;question;Sport;2;Dans quel sport Martin Fourcade a-t-il tout gagné ?;non
-r/q19jo8qx;audio/voix/r/q19jo8qx.mp3;réponse;Sport;2;La bonne réponse était : Le biathlon !;non
-q/q1a646jh;audio/voix/q/q1a646jh.mp3;question;Sport;1;Dans quel sport utilise-t-on une crosse et un palet sur la glace ?;non
-r/q1a646jh;audio/voix/r/q1a646jh.mp3;réponse;Sport;1;La bonne réponse était : Le hockey sur glace !;non
+q/q18o5wvl;audio/voix/q/q18o5wvl.mp3;question;Sport;3;Quel boxeur se surnommait « le plus grand » et « volait comme un papillon » ?;oui
+r/q18o5wvl;audio/voix/r/q18o5wvl.mp3;réponse;Sport;3;La bonne réponse était : Mohamed Ali !;oui
+q/q19jo8qx;audio/voix/q/q19jo8qx.mp3;question;Sport;2;Dans quel sport Martin Fourcade a-t-il tout gagné ?;oui
+r/q19jo8qx;audio/voix/r/q19jo8qx.mp3;réponse;Sport;2;La bonne réponse était : Le biathlon !;oui
+q/q1a646jh;audio/voix/q/q1a646jh.mp3;question;Sport;1;Dans quel sport utilise-t-on une crosse et un palet sur la glace ?;oui
+r/q1a646jh;audio/voix/r/q1a646jh.mp3;réponse;Sport;1;La bonne réponse était : Le hockey sur glace !;oui
 q/q1a7jtlq;audio/voix/q/q1a7jtlq.mp3;question;Sport;3;En quelle année Yannick Noah a-t-il remporté Roland-Garros ?;oui
 r/q1a7jtlq;audio/voix/r/q1a7jtlq.mp3;réponse;Sport;3;La bonne réponse était : 1983 !;non
 q/q1b2fb3g;audio/voix/q/q1b2fb3g.mp3;question;Sport;3;Combien de fois Eddy Merckx a-t-il remporté le Tour de France ?;non
@@ -2534,24 +2534,24 @@ q/q1j4keo2;audio/voix/q/q1j4keo2.mp3;question;Sport;2;Quel pilote français a é
 r/q1j4keo2;audio/voix/r/q1j4keo2.mp3;réponse;Sport;2;La bonne réponse était : Alain Prost !;non
 q/q1mkuc72;audio/voix/q/q1mkuc72.mp3;question;Sport;1;Dans quel sport utilise-t-on un volant ?;non
 r/q1mkuc72;audio/voix/r/q1mkuc72.mp3;réponse;Sport;1;La bonne réponse était : Le badminton !;non
-q/q1n113ro;audio/voix/q/q1n113ro.mp3;question;Sport;3;Combien de joueurs compte une équipe de water-polo dans l'eau, gardien compris ?;non
-r/q1n113ro;audio/voix/r/q1n113ro.mp3;réponse;Sport;3;La bonne réponse était : 7 !;non
-q/q1npunrx;audio/voix/q/q1npunrx.mp3;question;Sport;3;Quel cycliste a remporté cinq Tours de France, dont quatre consécutifs de 1961 à 1964 ?;non
-r/q1npunrx;audio/voix/r/q1npunrx.mp3;réponse;Sport;3;La bonne réponse était : Jacques Anquetil !;non
+q/q1n113ro;audio/voix/q/q1n113ro.mp3;question;Sport;3;Combien de joueurs compte une équipe de water-polo dans l'eau, gardien compris ?;oui
+r/q1n113ro;audio/voix/r/q1n113ro.mp3;réponse;Sport;3;La bonne réponse était : 7 !;oui
+q/q1npunrx;audio/voix/q/q1npunrx.mp3;question;Sport;3;Quel cycliste a remporté cinq Tours de France, dont quatre consécutifs de 1961 à 1964 ?;oui
+r/q1npunrx;audio/voix/r/q1npunrx.mp3;réponse;Sport;3;La bonne réponse était : Jacques Anquetil !;oui
 q/q1nqprmo;audio/voix/q/q1nqprmo.mp3;question;Sport;3;Au golf, comment appelle-t-on un trou réalisé en un coup de moins que le par ?;non
 r/q1nqprmo;audio/voix/r/q1nqprmo.mp3;réponse;Sport;3;La bonne réponse était : Un birdie !;non
 q/q1o32ff6;audio/voix/q/q1o32ff6.mp3;question;Sport;2;Combien de temps dure un match de rugby, hors prolongations ?;non
 r/q1o32ff6;audio/voix/r/q1o32ff6.mp3;réponse;Sport;2;La bonne réponse était : 80 minutes !;non
-q/q1qeyugd;audio/voix/q/q1qeyugd.mp3;question;Sport;2;Quel sport combine ski de fond et tir à la carabine ?;non
-r/q1qeyugd;audio/voix/r/q1qeyugd.mp3;réponse;Sport;2;La bonne réponse était : Le biathlon !;non
+q/q1qeyugd;audio/voix/q/q1qeyugd.mp3;question;Sport;2;Quel sport combine ski de fond et tir à la carabine ?;oui
+r/q1qeyugd;audio/voix/r/q1qeyugd.mp3;réponse;Sport;2;La bonne réponse était : Le biathlon !;oui
 q/q1sgikcs;audio/voix/q/q1sgikcs.mp3;question;Sport;3;Quel club a remporté la première Ligue des champions sous ce nom, en 1993 ?;non
 r/q1sgikcs;audio/voix/r/q1sgikcs.mp3;réponse;Sport;3;La bonne réponse était : L'Olympique de Marseille !;non
 q/q1sn3lfz;audio/voix/q/q1sn3lfz.mp3;question;Sport;3;Combien de points vaut un essai transformé au rugby ?;non
 r/q1sn3lfz;audio/voix/r/q1sn3lfz.mp3;réponse;Sport;3;La bonne réponse était : 7 !;non
-q/q1tnrpby;audio/voix/q/q1tnrpby.mp3;question;Sport;2;Quel joueur français a remporté le Ballon d'or en 1998 ?;non
-r/q1tnrpby;audio/voix/r/q1tnrpby.mp3;réponse;Sport;2;La bonne réponse était : Zinédine Zidane !;non
-q/q1v9b845;audio/voix/q/q1v9b845.mp3;question;Sport;3;Quel skieur français a remporté trois médailles d'or aux JO de 1968 ?;non
-r/q1v9b845;audio/voix/r/q1v9b845.mp3;réponse;Sport;3;La bonne réponse était : Jean-Claude Killy !;non
+q/q1tnrpby;audio/voix/q/q1tnrpby.mp3;question;Sport;2;Quel joueur français a remporté le Ballon d'or en 1998 ?;oui
+r/q1tnrpby;audio/voix/r/q1tnrpby.mp3;réponse;Sport;2;La bonne réponse était : Zinédine Zidane !;oui
+q/q1v9b845;audio/voix/q/q1v9b845.mp3;question;Sport;3;Quel skieur français a remporté trois médailles d'or aux JO de 1968 ?;oui
+r/q1v9b845;audio/voix/r/q1v9b845.mp3;réponse;Sport;3;La bonne réponse était : Jean-Claude Killy !;oui
 q/q1vubotk;audio/voix/q/q1vubotk.mp3;question;Sport;3;Sur quel circuit se dispute le Grand Prix de Monaco ?;non
 r/q1vubotk;audio/voix/r/q1vubotk.mp3;réponse;Sport;3;La bonne réponse était : Dans les rues de Monte-Carlo !;non
 q/q1wgylp2;audio/voix/q/q1wgylp2.mp3;question;Sport;3;Quel pays a remporté la première Coupe du monde de football en 1930 ?;non
@@ -2562,8 +2562,8 @@ q/q1xuk6vh;audio/voix/q/q1xuk6vh.mp3;question;Sport;2;Quel club de football est 
 r/q1xuk6vh;audio/voix/r/q1xuk6vh.mp3;réponse;Sport;2;La bonne réponse était : L'AS Saint-Étienne !;non
 q/q1ymz1vo;audio/voix/q/q1ymz1vo.mp3;question;Sport;2;Dans quel pays le judo est-il né ?;oui
 r/q1ymz1vo;audio/voix/r/q1ymz1vo.mp3;réponse;Sport;2;La bonne réponse était : Le Japon !;oui
-q/q1yp6erz;audio/voix/q/q1yp6erz.mp3;question;Sport;3;Quel est le nom du trophée du championnat de France de rugby ?;non
-r/q1yp6erz;audio/voix/r/q1yp6erz.mp3;réponse;Sport;3;La bonne réponse était : Le bouclier de Brennus !;non
+q/q1yp6erz;audio/voix/q/q1yp6erz.mp3;question;Sport;3;Quel est le nom du trophée du championnat de France de rugby ?;oui
+r/q1yp6erz;audio/voix/r/q1yp6erz.mp3;réponse;Sport;3;La bonne réponse était : Le bouclier de Brennus !;oui
 q/q2iox7;audio/voix/q/q2iox7.mp3;question;Sport;3;Combien de titres de champion du monde de F1 Alain Prost a-t-il remportés ?;non
 r/q2iox7;audio/voix/r/q2iox7.mp3;réponse;Sport;3;La bonne réponse était : 4 !;non
 q/q2tc82q;audio/voix/q/q2tc82q.mp3;question;Sport;3;Quelle course automobile se dispute pendant 24 heures dans la Sarthe ?;non
@@ -2572,20 +2572,20 @@ q/q3y61ic;audio/voix/q/q3y61ic.mp3;question;Sport;2;Combien de sets faut-il gagn
 r/q3y61ic;audio/voix/r/q3y61ic.mp3;réponse;Sport;2;La bonne réponse était : 3 !;non
 q/q41bzij;audio/voix/q/q41bzij.mp3;question;Sport;3;Quelle nageuse française a été sacrée championne olympique du 400 m nage libre en 2004 ?;non
 r/q41bzij;audio/voix/r/q41bzij.mp3;réponse;Sport;3;La bonne réponse était : Laure Manaudou !;non
-q/q4okx6q;audio/voix/q/q4okx6q.mp3;question;Sport;2;Quelles disciplines composent un triathlon ?;non
-r/q4okx6q;audio/voix/r/q4okx6q.mp3;réponse;Sport;2;La bonne réponse était : Natation, vélo, course à pied !;non
-q/q4y893a;audio/voix/q/q4y893a.mp3;question;Sport;1;Combien de temps dure un match de football, hors arrêts de jeu ?;non
-r/q4y893a;audio/voix/r/q4y893a.mp3;réponse;Sport;1;La bonne réponse était : 90 minutes !;non
+q/q4okx6q;audio/voix/q/q4okx6q.mp3;question;Sport;2;Quelles disciplines composent un triathlon ?;oui
+r/q4okx6q;audio/voix/r/q4okx6q.mp3;réponse;Sport;2;La bonne réponse était : Natation, vélo, course à pied !;oui
+q/q4y893a;audio/voix/q/q4y893a.mp3;question;Sport;1;Combien de temps dure un match de football, hors arrêts de jeu ?;oui
+r/q4y893a;audio/voix/r/q4y893a.mp3;réponse;Sport;1;La bonne réponse était : 90 minutes !;oui
 q/q6owwdx;audio/voix/q/q6owwdx.mp3;question;Sport;3;Quelle est la longueur d'une piscine olympique ?;non
 r/q6owwdx;audio/voix/r/q6owwdx.mp3;réponse;Sport;3;La bonne réponse était : 50 mètres !;non
-q/q6t408v;audio/voix/q/q6t408v.mp3;question;Sport;2;Dans quel sport s'illustre Antoine Dupont ?;non
-r/q6t408v;audio/voix/r/q6t408v.mp3;réponse;Sport;2;La bonne réponse était : Le rugby !;non
+q/q6t408v;audio/voix/q/q6t408v.mp3;question;Sport;2;Dans quel sport s'illustre Antoine Dupont ?;oui
+r/q6t408v;audio/voix/r/q6t408v.mp3;réponse;Sport;2;La bonne réponse était : Le rugby !;oui
 q/q7hfxt9;audio/voix/q/q7hfxt9.mp3;question;Sport;1;Combien de trous compte un parcours de golf standard ?;non
 r/q7hfxt9;audio/voix/r/q7hfxt9.mp3;réponse;Sport;1;La bonne réponse était : 18 !;oui
 q/q86nvsn;audio/voix/q/q86nvsn.mp3;question;Sport;1;Comment s'appelle la petite boule à la pétanque ?;oui
 r/q86nvsn;audio/voix/r/q86nvsn.mp3;réponse;Sport;1;La bonne réponse était : Le cochonnet !;oui
-q/q8r26y6;audio/voix/q/q8r26y6.mp3;question;Sport;2;Dans quel sport s'illustre Victor Wembanyama ?;non
-r/q8r26y6;audio/voix/r/q8r26y6.mp3;réponse;Sport;2;La bonne réponse était : Le basket !;non
+q/q8r26y6;audio/voix/q/q8r26y6.mp3;question;Sport;2;Dans quel sport s'illustre Victor Wembanyama ?;oui
+r/q8r26y6;audio/voix/r/q8r26y6.mp3;réponse;Sport;2;La bonne réponse était : Le basket !;oui
 q/q8vw91f;audio/voix/q/q8vw91f.mp3;question;Sport;3;Quel boxeur s'appelait d'abord Cassius Clay ?;non
 r/q8vw91f;audio/voix/r/q8vw91f.mp3;réponse;Sport;3;La bonne réponse était : Mohamed Ali !;non
 q/q985ltn;audio/voix/q/q985ltn.mp3;question;Sport;3;Dans quel sport décerne-t-on la Coupe Stanley ?;non
@@ -2597,11 +2597,11 @@ r/qautpcd;audio/voix/r/qautpcd.mp3;réponse;Sport;3;La bonne réponse était : 9
 q/qcq59tb;audio/voix/q/qcq59tb.mp3;question;Sport;3;Quelle distance parcourt environ le Tour de France ?;oui
 r/qcq59tb;audio/voix/r/qcq59tb.mp3;réponse;Sport;3;La bonne réponse était : 3 500 km !;oui
 q/qd3aw2b;audio/voix/q/qd3aw2b.mp3;question;Sport;1;Quel est le surnom de l'équipe de France de football ?;non
-r/qd3aw2b;audio/voix/r/qd3aw2b.mp3;réponse;Sport;1;La bonne réponse était : Les Bleus !;non
+r/qd3aw2b;audio/voix/r/qd3aw2b.mp3;réponse;Sport;1;La bonne réponse était : Les Bleus !;oui
 q/qdnfyh0;audio/voix/q/qdnfyh0.mp3;question;Sport;2;Quelle est la distance officielle d'un marathon ?;non
 r/qdnfyh0;audio/voix/r/qdnfyh0.mp3;réponse;Sport;2;La bonne réponse était : 42,195 km !;non
-q/qdrk6cn;audio/voix/q/qdrk6cn.mp3;question;Sport;2;Quel pays organise le tournoi de Wimbledon ?;non
-r/qdrk6cn;audio/voix/r/qdrk6cn.mp3;réponse;Sport;2;La bonne réponse était : Le Royaume-Uni !;non
+q/qdrk6cn;audio/voix/q/qdrk6cn.mp3;question;Sport;2;Quel pays organise le tournoi de Wimbledon ?;oui
+r/qdrk6cn;audio/voix/r/qdrk6cn.mp3;réponse;Sport;2;La bonne réponse était : Le Royaume-Uni !;oui
 q/qdwvmyo;audio/voix/q/qdwvmyo.mp3;question;Sport;1;Combien de quilles faut-il renverser pour un strike au bowling ?;oui
 r/qdwvmyo;audio/voix/r/qdwvmyo.mp3;réponse;Sport;1;La bonne réponse était : 10 !;oui
 q/qgwgrxp;audio/voix/q/qgwgrxp.mp3;question;Sport;2;Dans quelle discipline Marie-José Pérec a-t-elle été triple championne olympique ?;oui
@@ -2620,10 +2620,10 @@ q/qlsxp1o;audio/voix/q/qlsxp1o.mp3;question;Sport;1;Dans quel sport parle-t-on d
 r/qlsxp1o;audio/voix/r/qlsxp1o.mp3;réponse;Sport;1;La bonne réponse était : Le bowling !;non
 q/qm2n4q5;audio/voix/q/qm2n4q5.mp3;question;Sport;3;Quel pilote partage avec Michael Schumacher le record de sept titres de champion du monde de F1 ?;non
 r/qm2n4q5;audio/voix/r/qm2n4q5.mp3;réponse;Sport;3;La bonne réponse était : Lewis Hamilton !;non
-q/qm4lhik;audio/voix/q/qm4lhik.mp3;question;Sport;2;Combien de rounds compte au maximum un championnat du monde de boxe professionnelle aujourd'hui ?;non
-r/qm4lhik;audio/voix/r/qm4lhik.mp3;réponse;Sport;2;La bonne réponse était : 12 !;non
-q/qm6eudr;audio/voix/q/qm6eudr.mp3;question;Sport;1;Quelle forme a un ballon de rugby ?;non
-r/qm6eudr;audio/voix/r/qm6eudr.mp3;réponse;Sport;1;La bonne réponse était : Ovale !;non
+q/qm4lhik;audio/voix/q/qm4lhik.mp3;question;Sport;2;Combien de rounds compte au maximum un championnat du monde de boxe professionnelle aujourd'hui ?;oui
+r/qm4lhik;audio/voix/r/qm4lhik.mp3;réponse;Sport;2;La bonne réponse était : 12 !;oui
+q/qm6eudr;audio/voix/q/qm6eudr.mp3;question;Sport;1;Quelle forme a un ballon de rugby ?;oui
+r/qm6eudr;audio/voix/r/qm6eudr.mp3;réponse;Sport;1;La bonne réponse était : Ovale !;oui
 q/qmfmon;audio/voix/q/qmfmon.mp3;question;Sport;3;Quel cycliste a remporté le Tour de France 1989 pour 8 secondes face à Laurent Fignon ?;non
 r/qmfmon;audio/voix/r/qmfmon.mp3;réponse;Sport;3;La bonne réponse était : Greg LeMond !;non
 q/qnkcgug;audio/voix/q/qnkcgug.mp3;question;Sport;1;Quel pays a remporté la Coupe du monde de football 2022 ?;oui
@@ -2632,16 +2632,16 @@ q/qnkevfl;audio/voix/q/qnkevfl.mp3;question;Sport;1;Quel pays a remporté la Cou
 r/qnkevfl;audio/voix/r/qnkevfl.mp3;réponse;Sport;1;La bonne réponse était : La France !;oui
 q/qo7u2zt;audio/voix/q/qo7u2zt.mp3;question;Sport;3;Quelle est la hauteur d'un panier de basket ?;non
 r/qo7u2zt;audio/voix/r/qo7u2zt.mp3;réponse;Sport;3;La bonne réponse était : 3,05 m !;non
-q/qo9j851;audio/voix/q/qo9j851.mp3;question;Sport;2;Combien de joueurs compte une équipe de basket sur le terrain ?;non
-r/qo9j851;audio/voix/r/qo9j851.mp3;réponse;Sport;2;La bonne réponse était : 5 !;non
-q/qogqtqw;audio/voix/q/qogqtqw.mp3;question;Sport;2;Combien de joueurs compte une équipe de handball sur le terrain, gardien compris ?;non
-r/qogqtqw;audio/voix/r/qogqtqw.mp3;réponse;Sport;2;La bonne réponse était : 7 !;non
+q/qo9j851;audio/voix/q/qo9j851.mp3;question;Sport;2;Combien de joueurs compte une équipe de basket sur le terrain ?;oui
+r/qo9j851;audio/voix/r/qo9j851.mp3;réponse;Sport;2;La bonne réponse était : 5 !;oui
+q/qogqtqw;audio/voix/q/qogqtqw.mp3;question;Sport;2;Combien de joueurs compte une équipe de handball sur le terrain, gardien compris ?;oui
+r/qogqtqw;audio/voix/r/qogqtqw.mp3;réponse;Sport;2;La bonne réponse était : 7 !;oui
 q/qoiaps;audio/voix/q/qoiaps.mp3;question;Sport;1;Combien d'anneaux compte le drapeau olympique ?;oui
 r/qoiaps;audio/voix/r/qoiaps.mp3;réponse;Sport;1;La bonne réponse était : 5 !;oui
-q/qojy086;audio/voix/q/qojy086.mp3;question;Sport;2;Quelles sont les trois armes de l'escrime ?;non
-r/qojy086;audio/voix/r/qojy086.mp3;réponse;Sport;2;La bonne réponse était : Fleuret, épée, sabre !;non
-q/qonxbs6;audio/voix/q/qonxbs6.mp3;question;Sport;3;Combien d'épreuves compte un décathlon ?;non
-r/qonxbs6;audio/voix/r/qonxbs6.mp3;réponse;Sport;3;La bonne réponse était : 10 !;non
+q/qojy086;audio/voix/q/qojy086.mp3;question;Sport;2;Quelles sont les trois armes de l'escrime ?;oui
+r/qojy086;audio/voix/r/qojy086.mp3;réponse;Sport;2;La bonne réponse était : Fleuret, épée, sabre !;oui
+q/qonxbs6;audio/voix/q/qonxbs6.mp3;question;Sport;3;Combien d'épreuves compte un décathlon ?;oui
+r/qonxbs6;audio/voix/r/qonxbs6.mp3;réponse;Sport;3;La bonne réponse était : 10 !;oui
 q/qpev6eb;audio/voix/q/qpev6eb.mp3;question;Sport;3;Quel club de football a remporté la première Ligue des champions (1956) ?;non
 r/qpev6eb;audio/voix/r/qpev6eb.mp3;réponse;Sport;3;La bonne réponse était : Le Real Madrid !;non
 q/qpz1mon;audio/voix/q/qpz1mon.mp3;question;Sport;1;Dans quel sport s'illustre Teddy Riner ?;non
@@ -2651,15 +2651,15 @@ r/qq4z3nw;audio/voix/r/qq4z3nw.mp3;réponse;Sport;3;La bonne réponse était : 6
 q/qr2suis;audio/voix/q/qr2suis.mp3;question;Sport;2;Combien de points vaut un essai au rugby à XV ?;oui
 r/qr2suis;audio/voix/r/qr2suis.mp3;réponse;Sport;2;La bonne réponse était : 5 !;non
 q/qrob4nf;audio/voix/q/qrob4nf.mp3;question;Sport;2;Comment s'appelle le maillot du meilleur grimpeur du Tour de France ?;non
-r/qrob4nf;audio/voix/r/qrob4nf.mp3;réponse;Sport;2;La bonne réponse était : Le maillot à pois !;non
+r/qrob4nf;audio/voix/r/qrob4nf.mp3;réponse;Sport;2;La bonne réponse était : Le maillot à pois !;oui
 q/qs6q4u0;audio/voix/q/qs6q4u0.mp3;question;Sport;3;Quel pays a remporté le premier Tournoi des Six Nations (en 2000, à six) ?;non
 r/qs6q4u0;audio/voix/r/qs6q4u0.mp3;réponse;Sport;3;La bonne réponse était : L'Angleterre !;non
 q/qtbv5cm;audio/voix/q/qtbv5cm.mp3;question;Sport;3;Quel joueur de tennis a remporté le plus de titres à Roland-Garros ?;non
 r/qtbv5cm;audio/voix/r/qtbv5cm.mp3;réponse;Sport;3;La bonne réponse était : Rafael Nadal !;non
-q/qtm4dwv;audio/voix/q/qtm4dwv.mp3;question;Sport;3;Combien de mètres mesure une piste d'athlétisme standard, au couloir intérieur ?;non
-r/qtm4dwv;audio/voix/r/qtm4dwv.mp3;réponse;Sport;3;La bonne réponse était : 400 m !;non
-q/quc6ji7;audio/voix/q/quc6ji7.mp3;question;Sport;2;Quel sport se pratique sur un tatami ?;non
-r/quc6ji7;audio/voix/r/quc6ji7.mp3;réponse;Sport;2;La bonne réponse était : Le judo !;non
+q/qtm4dwv;audio/voix/q/qtm4dwv.mp3;question;Sport;3;Combien de mètres mesure une piste d'athlétisme standard, au couloir intérieur ?;oui
+r/qtm4dwv;audio/voix/r/qtm4dwv.mp3;réponse;Sport;3;La bonne réponse était : 400 m !;oui
+q/quc6ji7;audio/voix/q/quc6ji7.mp3;question;Sport;2;Quel sport se pratique sur un tatami ?;oui
+r/quc6ji7;audio/voix/r/quc6ji7.mp3;réponse;Sport;2;La bonne réponse était : Le judo !;oui
 q/qv9zily;audio/voix/q/qv9zily.mp3;question;Sport;1;Quel tournoi du Grand Chelem se joue sur terre battue ?;oui
 r/qv9zily;audio/voix/r/qv9zily.mp3;réponse;Sport;1;La bonne réponse était : Roland-Garros !;oui
 q/qvma4z7;audio/voix/q/qvma4z7.mp3;question;Sport;3;Quel joueur a remporté le plus de Ballons d'or ?;non
@@ -2670,10 +2670,10 @@ q/qwrd0wb;audio/voix/q/qwrd0wb.mp3;question;Sport;3;Qui a remporté le Ballon d'
 r/qwrd0wb;audio/voix/r/qwrd0wb.mp3;réponse;Sport;3;La bonne réponse était : Karim Benzema !;oui
 q/qx3k2fl;audio/voix/q/qx3k2fl.mp3;question;Sport;3;Qui a fondé les Jeux olympiques modernes ?;non
 r/qx3k2fl;audio/voix/r/qx3k2fl.mp3;réponse;Sport;3;La bonne réponse était : Pierre de Coubertin !;non
-q/qxt124l;audio/voix/q/qxt124l.mp3;question;Sport;2;Quel coureur kényan a couru le premier marathon en moins de deux heures, en 2019 ?;non
-r/qxt124l;audio/voix/r/qxt124l.mp3;réponse;Sport;2;La bonne réponse était : Eliud Kipchoge !;non
-q/qya9hcq;audio/voix/q/qya9hcq.mp3;question;Sport;3;Quel est le dernier Français à avoir remporté le Tour de France, en 1985 ?;non
-r/qya9hcq;audio/voix/r/qya9hcq.mp3;réponse;Sport;3;La bonne réponse était : Bernard Hinault !;non
+q/qxt124l;audio/voix/q/qxt124l.mp3;question;Sport;2;Quel coureur kényan a couru le premier marathon en moins de deux heures, en 2019 ?;oui
+r/qxt124l;audio/voix/r/qxt124l.mp3;réponse;Sport;2;La bonne réponse était : Eliud Kipchoge !;oui
+q/qya9hcq;audio/voix/q/qya9hcq.mp3;question;Sport;3;Quel est le dernier Français à avoir remporté le Tour de France, en 1985 ?;oui
+r/qya9hcq;audio/voix/r/qya9hcq.mp3;réponse;Sport;3;La bonne réponse était : Bernard Hinault !;oui
 q/qyfg4td;audio/voix/q/qyfg4td.mp3;question;Sport;3;Quel est le dernier Français à avoir gagné Roland-Garros en simple messieurs, en 1983 ?;non
 r/qyfg4td;audio/voix/r/qyfg4td.mp3;réponse;Sport;3;La bonne réponse était : Yannick Noah !;non
 q/qygtxkj;audio/voix/q/qygtxkj.mp3;question;Sport;2;Au tennis, comment appelle-t-on le score de 40 partout ?;oui
@@ -2806,9 +2806,9 @@ q/q1c72jj3;audio/voix/q/q1c72jj3.mp3;question;WTF;3;Combien de temps un paresseu
 r/q1c72jj3;audio/voix/r/q1c72jj3.mp3;réponse;WTF;3;La bonne réponse était : Environ 40 minutes !;non
 q/q1gj2qfk;audio/voix/q/q1gj2qfk.mp3;question;WTF;2;Le crâne d'un bébé contient-il plus ou moins d'os que celui d'un adulte ?;non
 r/q1gj2qfk;audio/voix/r/q1gj2qfk.mp3;réponse;WTF;2;La bonne réponse était : Plus d'os, qui fusionnent ensuite !;non
-q/q1gj3t7y;audio/voix/q/q1gj3t7y.mp3;question;WTF;2;Les éléphants ont peur des souris : vrai ou faux ?;non
-r/q1gj3t7y;audio/voix/r/q1gj3t7y.mp3;réponse;WTF;2;La bonne réponse était : C'est surtout un mythe !;non
-q/q1gucc3m;audio/voix/q/q1gucc3m.mp3;question;WTF;3;Quel fruit flotte car il contient environ 25 % d'air ?;non
+q/q1gj3t7y;audio/voix/q/q1gj3t7y.mp3;question;WTF;2;Les éléphants ont peur des souris : vrai ou faux ?;oui
+r/q1gj3t7y;audio/voix/r/q1gj3t7y.mp3;réponse;WTF;2;La bonne réponse était : C'est surtout un mythe !;oui
+q/q1gucc3m;audio/voix/q/q1gucc3m.mp3;question;WTF;3;Quel fruit flotte car il contient environ 25 % d'air ?;oui
 r/q1gucc3m;audio/voix/r/q1gucc3m.mp3;réponse;WTF;3;La bonne réponse était : La pomme !;non
 q/q1hueghs;audio/voix/q/q1hueghs.mp3;question;WTF;3;De combien la tour Eiffel peut-elle grandir en été sous l'effet de la chaleur ?;non
 r/q1hueghs;audio/voix/r/q1hueghs.mp3;réponse;WTF;3;La bonne réponse était : Jusqu'à une quinzaine de centimètres !;non
@@ -2827,15 +2827,15 @@ r/q1pbsejm;audio/voix/r/q1pbsejm.mp3;réponse;WTF;2;La bonne réponse était : L
 q/q1prpsut;audio/voix/q/q1prpsut.mp3;question;WTF;3;Quel animal possède le plus de dents, jusqu'à plusieurs milliers ?;non
 r/q1prpsut;audio/voix/r/q1prpsut.mp3;réponse;WTF;3;La bonne réponse était : L'escargot !;non
 q/q1s21jad;audio/voix/q/q1s21jad.mp3;question;WTF;3;Combien pèse environ un nuage cumulus moyen ?;non
-r/q1s21jad;audio/voix/r/q1s21jad.mp3;réponse;WTF;3;La bonne réponse était : Environ 500 tonnes !;non
+r/q1s21jad;audio/voix/r/q1s21jad.mp3;réponse;WTF;3;La bonne réponse était : Environ 500 tonnes !;oui
 q/q1sd7cc7;audio/voix/q/q1sd7cc7.mp3;question;WTF;2;Chez l'hippocampe, qui porte les petits jusqu'à leur naissance ?;non
 r/q1sd7cc7;audio/voix/r/q1sd7cc7.mp3;réponse;WTF;2;La bonne réponse était : Le mâle !;non
 q/q1t52r8p;audio/voix/q/q1t52r8p.mp3;question;WTF;1;Pourquoi les flamants roses sont-ils roses ?;non
 r/q1t52r8p;audio/voix/r/q1t52r8p.mp3;réponse;WTF;1;La bonne réponse était : À cause de leur alimentation !;non
 q/q1t6z4zu;audio/voix/q/q1t6z4zu.mp3;question;WTF;2;Les huîtres peuvent-elles changer de sexe ?;non
 r/q1t6z4zu;audio/voix/r/q1t6z4zu.mp3;réponse;WTF;2;La bonne réponse était : Oui, plusieurs fois dans leur vie !;non
-q/q1u5jzch;audio/voix/q/q1u5jzch.mp3;question;WTF;2;Combien de temps faut-il environ pour digérer un chewing-gum avalé ?;non
-r/q1u5jzch;audio/voix/r/q1u5jzch.mp3;réponse;WTF;2;La bonne réponse était : Il ressort en quelques jours, comme le reste !;non
+q/q1u5jzch;audio/voix/q/q1u5jzch.mp3;question;WTF;2;Combien de temps faut-il environ pour digérer un chewing-gum avalé ?;oui
+r/q1u5jzch;audio/voix/r/q1u5jzch.mp3;réponse;WTF;2;La bonne réponse était : Il ressort en quelques jours, comme le reste !;oui
 q/q1uenxj2;audio/voix/q/q1uenxj2.mp3;question;WTF;2;Quel animal peut tourner la tête à environ 270 degrés ?;non
 r/q1uenxj2;audio/voix/r/q1uenxj2.mp3;réponse;WTF;2;La bonne réponse était : La chouette !;non
 q/q1vgpewg;audio/voix/q/q1vgpewg.mp3;question;WTF;3;Quelle ville compte plus de ponts que Venise et Amsterdam réunies ?;non
@@ -2858,8 +2858,8 @@ q/q4gb6fk;audio/voix/q/q4gb6fk.mp3;question;WTF;1;Quel aliment est toxique pour 
 r/q4gb6fk;audio/voix/r/q4gb6fk.mp3;réponse;WTF;1;La bonne réponse était : Le chocolat !;oui
 q/q5oqtaf;audio/voix/q/q5oqtaf.mp3;question;WTF;3;Combien de jours dure environ la vie d'une éphémère adulte ?;non
 r/q5oqtaf;audio/voix/r/q5oqtaf.mp3;réponse;WTF;3;La bonne réponse était : Moins d'un jour à quelques jours !;non
-q/q7l69xf;audio/voix/q/q7l69xf.mp3;question;WTF;3;Quel animal a trois paupières, dont une transparente contre le sable ?;non
-r/q7l69xf;audio/voix/r/q7l69xf.mp3;réponse;WTF;3;La bonne réponse était : Le chameau !;non
+q/q7l69xf;audio/voix/q/q7l69xf.mp3;question;WTF;3;Quel animal a trois paupières, dont une transparente contre le sable ?;oui
+r/q7l69xf;audio/voix/r/q7l69xf.mp3;réponse;WTF;3;La bonne réponse était : Le chameau !;oui
 q/qalream;audio/voix/q/qalream.mp3;question;WTF;2;Quel est l'unique mot de la langue française qui contient un « ù » ?;non
 r/qalream;audio/voix/r/qalream.mp3;réponse;WTF;2;La bonne réponse était : Où !;non
 q/qam48ve;audio/voix/q/qam48ve.mp3;question;WTF;2;Quel pays possède une réserve stratégique de sirop d'érable ?;oui
@@ -2888,8 +2888,8 @@ q/qkve61i;audio/voix/q/qkve61i.mp3;question;WTF;2;Quel animal ne dort presque ja
 r/qkve61i;audio/voix/r/qkve61i.mp3;réponse;WTF;2;La bonne réponse était : Le cheval !;non
 q/qmqmu5x;audio/voix/q/qmqmu5x.mp3;question;WTF;3;De quelle couleur est la « sueur » de l'hippopotame ?;non
 r/qmqmu5x;audio/voix/r/qmqmu5x.mp3;réponse;WTF;3;La bonne réponse était : Rouge orangé !;non
-q/qp4xxne;audio/voix/q/qp4xxne.mp3;question;WTF;3;De quel animal la vanille synthétique a-t-elle parfois été extraite, à partir de sécrétions ?;non
-r/qp4xxne;audio/voix/r/qp4xxne.mp3;réponse;WTF;3;La bonne réponse était : Le castor !;non
+q/qp4xxne;audio/voix/q/qp4xxne.mp3;question;WTF;3;De quel animal la vanille synthétique a-t-elle parfois été extraite, à partir de sécrétions ?;oui
+r/qp4xxne;audio/voix/r/qp4xxne.mp3;réponse;WTF;3;La bonne réponse était : Le castor !;oui
 q/qp65qeh;audio/voix/q/qp65qeh.mp3;question;WTF;3;Combien de temps la vache passe-t-elle à ruminer chaque jour, environ ?;non
 r/qp65qeh;audio/voix/r/qp65qeh.mp3;réponse;WTF;3;La bonne réponse était : Environ 8 heures !;non
 q/qqr977x;audio/voix/q/qqr977x.mp3;question;WTF;3;Quel objet a été inventé avant le briquet : l'allumette ou le briquet ?;non
@@ -2904,14 +2904,14 @@ q/qt6cpib;audio/voix/q/qt6cpib.mp3;question;WTF;2;Combien de temps environ un po
 r/qt6cpib;audio/voix/r/qt6cpib.mp3;réponse;WTF;2;La bonne réponse était : Plusieurs mois !;non
 q/qtd4wpy;audio/voix/q/qtd4wpy.mp3;question;WTF;2;Qu'est-ce qui est plus chaud que la surface du Soleil ?;oui
 r/qtd4wpy;audio/voix/r/qtd4wpy.mp3;réponse;WTF;2;La bonne réponse était : Un éclair !;oui
-q/qtmlg14;audio/voix/q/qtmlg14.mp3;question;WTF;2;Combien de temps le corps peut-il survivre sans eau, en général ?;non
+q/qtmlg14;audio/voix/q/qtmlg14.mp3;question;WTF;2;Combien de temps le corps peut-il survivre sans eau, en général ?;oui
 r/qtmlg14;audio/voix/r/qtmlg14.mp3;réponse;WTF;2;La bonne réponse était : Environ 3 jours !;non
 q/qu384fq;audio/voix/q/qu384fq.mp3;question;WTF;3;Quel animal peut survivre dans l'espace, au vide et aux radiations ?;non
 r/qu384fq;audio/voix/r/qu384fq.mp3;réponse;WTF;3;La bonne réponse était : Le tardigrade !;non
 q/qub63xo;audio/voix/q/qub63xo.mp3;question;WTF;2;Quel est l'animal national de l'Écosse ?;oui
 r/qub63xo;audio/voix/r/qub63xo.mp3;réponse;WTF;2;La bonne réponse était : La licorne !;oui
-q/qvpyk65;audio/voix/q/qvpyk65.mp3;question;WTF;2;Pourquoi les chats ronronnent-ils ?;non
-r/qvpyk65;audio/voix/r/qvpyk65.mp3;réponse;WTF;2;La bonne réponse était : Pour plusieurs raisons, y compris quand ils ont mal !;non
+q/qvpyk65;audio/voix/q/qvpyk65.mp3;question;WTF;2;Pourquoi les chats ronronnent-ils ?;oui
+r/qvpyk65;audio/voix/r/qvpyk65.mp3;réponse;WTF;2;La bonne réponse était : Pour plusieurs raisons, y compris quand ils ont mal !;oui
 q/qvrv1hb;audio/voix/q/qvrv1hb.mp3;question;WTF;3;De combien la tour Eiffel peut-elle grandir par forte chaleur ?;oui
 r/qvrv1hb;audio/voix/r/qvrv1hb.mp3;réponse;WTF;3;La bonne réponse était : Jusqu'à 15 cm environ !;oui
 q/qw77v9p;audio/voix/q/qw77v9p.mp3;question;WTF;2;Que font les loutres de mer pour ne pas dériver en dormant ?;oui
