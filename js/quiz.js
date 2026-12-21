@@ -572,7 +572,7 @@
       const info = document.getElementById('mini-info');
       if (info && joue) {
         // Rien sur les autres joueurs : la surprise est au classement
-        info.textContent = mj.fini && !['moutons', 'cible'].includes(e.jeu) ? `${mj.txt || 'Envoyé'} · Verdict au classement…` : '';
+        info.textContent = mj.fini && !['moutons', 'cible', 'buzzer'].includes(e.jeu) ? `${mj.txt || 'Envoyé'} · Verdict au classement…` : mj.fini && e.jeu === 'buzzer' ? 'Verdict au classement…' : '';
       }
       if (!avant && joue) dessiner(e, t, p => { if (p !== dernierPad) { dernierPad = p; if (p >= 0) K.son([392, 523, 659, 784][p], 0.18, 'triangle', 0.15); } });
       if (t > e.fin && joue && !mj.fini) {
@@ -595,7 +595,7 @@
       zone.classList.toggle('vert', vert && !mj.fini);
       zone.classList.toggle('fini', mj.fini);
       if (vert && !mj.bip) { mj.bip = true; K.son(1200, 0.15); }
-      txt.textContent = mj.fini ? mj.txt : vert ? 'BUZZEZ !' : 'Attendez…';
+      txt.textContent = mj.fini ? (mj.txt === 'Faux départ' ? 'Faux départ !' : 'Buzzé !') : vert ? 'BUZZEZ !' : 'Attendez…';
     }
     if (e.jeu === 'chrono') {
       const ecoule = (mj.stop ?? t) - e.debut;
