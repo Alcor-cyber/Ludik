@@ -916,14 +916,14 @@
           <p class="nom-manche tv-titre">Égalité !</p>
           <p class="belle-annonce">${noms.slice(0, -1).join(', ')} et ${noms.at(-1)} rejouent.<br><b>Les moutons accélèrent !</b></p>
           <ol class="classement">${e.res.map(x => `<li class="${x.id === moi ? 'moi' : ''}"><span>${nom(x.id)}</span><b>${K.esc(x.txt)}</b></li>`).join('')}</ol>
-          ${compteur}`;
+          `;
         return `
           <p class="etiquette">${MINIS[e.jeu].nom}</p>
           ${e.tour ? `<p class="etiquette">Après ${e.tour > 1 ? `${e.tour} belles` : 'une belle'}</p>` : ''}
           ${e.jeu === 'moutons' ? `<div class="bon-compte"><small>Le bon compte</small><b>${moutonsN(e)}</b><span>moutons</span></div>` : ''}
           <p class="nom-manche tv-titre titre-suspense" style="--fin:${revele(e.res.length)}s">${noms.length ? (noms.length > 1 ? 'Ex aequo !' : `Bravo ${noms[0]} !`) : 'Personne ne gagne'}</p>
           <ol class="classement suspense">${e.res.map((x, i) => `<li class="${x.id === moi ? 'moi' : ''}" ${rang(i, e.res.length)}><span>${nom(x.id)}</span>${x.temps != null ? resChrono(x) : `<b>${K.esc(x.txt)}</b>`}</li>`).join('')}</ol>
-          ${compteur}`;
+          `;
       }
 
       if (e.phase === 'q-mini-gratte') {
@@ -934,20 +934,20 @@
           <p class="nom-manche tv-titre">Cartes à gratter</p>
           <div class="duel"><div class="duel-noms">${autres.map((n, k) => `<span style="--k:${k}">${n}</span>`).join('')}</div>
           <p class="attente">${autres.length > 1 ? 'grattent leurs cartes' : 'gratte ses cartes'}… Suspense.</p></div>
-          ${compteur}`;
+          `;
         return `
           <p class="etiquette">${MINIS[e.jeu].nom}</p>
           <p class="nom-manche tv-titre">${mes.length > 1 ? `${mes.length} cartes` : 'Une carte'} à gratter !</p>
           <p class="attente">Grattez du doigt pour découvrir ${mes.length > 1 ? 'vos jokers' : 'votre joker'}.</p>
           <div class="grattages">${mes.map((t, k) => `<div class="grattage" style="--k:${k}"><b>${JOKERS.find(x => x.id === t).nom}</b><small>${JOKERS.find(x => x.id === t).aide}</small><canvas data-k="${k}"></canvas></div>`).join('')}</div>
-          ${compteur}`;
+          `;
       }
 
       if (e.phase === 'q-mini-lots') return `
           <p class="etiquette">${MINIS[e.jeu].nom}</p>
           <p class="nom-manche tv-titre">Distribution de jokers</p>
           ${lots(e)}
-          ${compteur}`;
+          `;
 
       if (e.phase === 'q-annonce') {
         const titre = e.i === 0 ? 'Première question' : e.i + 1 === e.par ? 'Dernière question' : 'Question suivante';
@@ -1017,12 +1017,6 @@
         const mine = e.choisis?.[moi];
         const g = e.gains?.[moi] || 0;
         const notes = e.notes?.[moi] || [];
-        const p = s.prive;
-        const suivantG = e.g + 1;
-        // Rien ne trahit un vol avant l'alerte générale
-        const label = suivantG >= p.qs.length ? 'Classement final'
-          : suivantG % p.par ? 'Question suivante'
-          : Math.floor(suivantG / p.par) % 3 ? 'Manche suivante' : 'Fin de la partie';
         return `
           <p class="etiquette">Manche ${e.manche} · ${m.nom} · ${e.i + 1}/${e.par}</p>
           <div class="pupitre"><p class="question">${K.esc(e.q)}</p></div>
@@ -1031,7 +1025,7 @@
             ${notes.length ? `<p class="notes">${notes.map(K.esc).join(' · ')}</p>` : ''}` : ''}
           ${C().classementHtml(cl, 5, e.gains || {})}
           ${dejaSignale.has(cleQ(e.q)) ? '<p class="signale-ok">⚠️ Question signalée, merci.</p>' : '<button type="button" class="signaler" data-a="qsignal">⚠️ Signaler la question</button>'}
-          ${e.pause ? `<p class="en-pause">Pause</p>` : `<p class="attente">${label} dans <b id="qsec"></b> s</p><div class="jauge"><i id="jauge"></i></div>`}
+          ${e.pause ? `<p class="en-pause">Pause</p>` : ''}
           ${hote ? `<button class="gros ${e.pause ? '' : 'clair'} large" data-a="qpause" type="button">${e.pause ? 'Reprendre' : 'Pause'}</button>` : e.pause ? attente(`${nom(s.hote)} a mis le jeu en pause.`) : ''}`;
       }
 
@@ -1065,7 +1059,7 @@
             ? `<b>${nom(v.pid)}</b> vole <strong>${v.pts} points</strong> à <b>${nom(v.cible)}</b>`
             : `<b>${nom(v.pid)}</b> a tenté de voler <b>${nom(v.cible)}</b>… <strong>il n'y avait rien à prendre</strong>`}</li>`).join('')}</ul>
           ${C().classementHtml(cl, 5, deltasVols(e))}
-          ${compteur}`;
+          `;
       }
 
       if (e.phase === 'q-entracte') {
@@ -1076,7 +1070,7 @@
           <p class="etiquette">Fin de la manche ${e.manche - 1}</p>
           <p class="nom-manche tv-titre">Pause</p>
           <p class="entracte-suite">Ensuite : ${e.mini ? 'un mini-jeu, puis ' : ''}la manche ${e.manche} · ${MANCHES[e.manche - 1].nom}</p>
-          ${compteur}
+          
           ${C().classementHtml(e.cl || cl, 99, {}, true)}
           ${joue ? (r[moi]?.passe ? '<p class="badge-joker">On attend les autres…</p>' : '<button class="gros large" data-a="qpasse" type="button">Passer la pause</button>') : ''}
           <div class="pions prets petits">${joueurs.map(id => `<span class="pion ${r[id]?.passe ? 'pret' : ''}">${nom(id)}</span>`).join('')}</div>
