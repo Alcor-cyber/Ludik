@@ -161,6 +161,11 @@ def index():
             w.writerow([p['id'], f"audio/voix/{p['id']}.mp3", p['type'], p['theme'], p['d'], p['t'], 'oui' if os.path.exists(fichier(p['id'])) else 'non'])
     liste = sorted(os.path.relpath(os.path.join(d, x), OUT)[:-4] for d, _, fs in os.walk(OUT) for x in fs if x.endswith('.mp3'))
     json.dump(liste, open(os.path.join(OUT, 'liste.json'), 'w'))
+    # Durées des phrases de l'intro : la vidéo d'ouverture se cale dessus
+    durees = {i: round(duree(fichier(i)) * 1000) for i in liste if i.startswith('intro-')}
+    with open(os.path.join(RACINE, 'js', 'voix-durees.js'), 'w') as f:
+        f.write('/* Ludik — durées (ms) des phrases enregistrées de l\'intro, générées par outils/voix/voix.py index. */\n')
+        f.write('Ludik.VOIX_DUREES = ' + json.dumps(dict(sorted(durees.items(), key=lambda x: int(x[0][6:])))) + ';\n')
     print(f'{len(liste)} enregistrements / {len(P)} phrases')
 
 

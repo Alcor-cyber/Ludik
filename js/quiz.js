@@ -147,23 +147,29 @@
   /* ---------- Mini-jeux entre les manches : le gagnant récupère un joker ---------- */
   /* Générique d'ouverture : [durée en ms] de chaque plan */
   // Écarts larges entre manches et entre jokers : la voix du présentateur lira chaque texte
-  const PAS_MANCHE = 3800, PAS_JOKER = 3800;
   const VOIX_REG = { hote: 'Téléphone de l\'hôte', tous: 'Tous les téléphones', non: 'Muet' };
   const NOMBRES = ['un', 'deux', 'trois'];
   const slug = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   // Le présentateur : textes de l'intro, calés sur les plans
   const parle = e => { const v = e.voix || 'hote'; return Ludik.voix?.actif && (v === 'tous' || (v === 'hote' && C().hote())); };
+  // L'intro est calée sur les phrases enregistrées du présentateur (durées dans js/voix-durees.js)
+  const DUREE_VOIX = [4200, 3600, 3600, 3400, 4600, 2800, 2600, 3000, 3000, 3400, 1600];
+  const dv = k => Ludik.VOIX_DUREES?.['intro-' + k] ?? DUREE_VOIX[k];
+  const cumul = (debut, ks) => ks.reduce((t, k, i) => (t.push(i ? t[i - 1] + dv(ks[i - 1]) + 600 : debut), t), []);
+  const T_MANCHES = cumul(900, [1, 2, 3]), T_JOKERS = cumul(900, [5, 6, 7, 8]);
+  const PLANS = [Math.max(4000, 300 + dv(0) + 900), T_MANCHES[2] + dv(3) + 1200, Math.max(5500, 300 + dv(4) + 1000),
+    T_JOKERS[3] + dv(8) + 1200, Math.max(5000, 300 + dv(9) + 1000), Math.max(3500, 200 + dv(10) + 1200)];
+  const INTRO = PLANS.reduce((a, b) => a + b, 0);
   const direIntro = e => {
     const ecoule = C().maintenant() - e.debutIntro, D = k => PLANS.slice(0, k).reduce((a, b) => a + b, 0);
-    const textes = [[300, 'Mesdames et messieurs, bonsoir ! Bienvenue dans le grand Quiz Ludik !'],
-      ...['Manche un : Classique. Les plus rapides marquent des points.', 'Manche deux : Au plus rapide. Un seul gagnant par question.', 'Manche trois : Sprint final. Rapide… et gare au malus !'].map((t, k) => [D(1) + 900 + k * PAS_MANCHE, t]),
-      [D(2) + 300, 'Des thèmes pour tous les goûts : histoire, sciences, cinéma, sport, et bien d\'autres encore !'],
-      ...['Le cinquante-cinquante retire deux mauvaises réponses.', 'Le Block empêche un adversaire de répondre.', 'Le Vol vous fait empocher les points d\'un adversaire.', 'Le fois-deux double vos points… et votre malus !'].map((t, k) => [D(3) + 900 + k * PAS_JOKER, t]),
-      [D(4) + 300, 'Et entre les manches, huit mini-jeux pour regagner des jokers !'],
-      [D(5) + 200, 'Que le meilleur gagne !']];
-    textes.forEach(([t, txt], k) => { if (t - ecoule > -400) Ludik.voix.dire(txt, Math.max(0, t - ecoule), 'intro-' + k); });
+    const temps = [300, ...T_MANCHES.map(t => D(1) + t), D(2) + 300, ...T_JOKERS.map(t => D(3) + t), D(4) + 300, D(5) + 200];
+    const textes = ['Mesdames et messieurs, bonsoir ! Bienvenue dans le grand Quiz Ludik !',
+      'Manche un : Classique. Les plus rapides marquent des points.', 'Manche deux : Au plus rapide. Un seul gagnant par question.', 'Manche trois : Sprint final. Rapide… et gare au malus !',
+      'Des thèmes pour tous les goûts : histoire, sciences, cinéma, sport, et bien d\'autres encore !',
+      'Le cinquante-cinquante retire deux mauvaises réponses.', 'Le Block empêche un adversaire de répondre.', 'Le Vol vous fait empocher les points d\'un adversaire.', 'Le fois-deux double vos points… et votre malus !',
+      'Et entre les manches, huit mini-jeux pour regagner des jokers !', 'Que le meilleur gagne !'];
+    textes.forEach((txt, k) => { const t = temps[k]; if (t - ecoule > -400) Ludik.voix.dire(txt, Math.max(0, t - ecoule), 'intro-' + k); });
   };
-  const PLANS = [5000, 900 + 3 * PAS_MANCHE + 1200, 7000, 900 + 4 * PAS_JOKER + 1200, 7500, 4000], INTRO = PLANS.reduce((a, b) => a + b, 0);
   const ENTRACTE = 60000, ANNONCE_MINI = 4200, BELLE = 6000, LOTS = 9000, GRATTE = 30000, MINI_RES = 11000, MINI_INTRO = 3000, ROUE = 5200, MINI_OK = 60000;
   // Le « BZZZ » d'un buzzer de plateau : deux ondes carrées grinçantes et un souffle
   const buzz = bon => {
@@ -860,11 +866,11 @@
             <div class="eclats"></div>
             ${plan(0, `<p class="iv-sur" ${delai(400)}>Mesdames et messieurs…</p><h2 class="iv-logo" ${delai(1600)}>Le Quiz<span>Ludik</span></h2>`)}
             ${plan(1, `<p class="iv-titre" ${delai(100)}>3 manches</p>
-              <div class="iv-manches">${MANCHES.map((m, k) => `<div class="iv-manche" ${delai(900 + k * PAS_MANCHE)}><b>${k + 1}</b><strong>${m.nom}</strong><small>${['Les plus rapides marquent', 'Un seul gagnant par question', 'Rapide… et gare au malus'][k]}</small></div>`).join('')}</div>`)}
+              <div class="iv-manches">${MANCHES.map((m, k) => `<div class="iv-manche" ${delai(T_MANCHES[k])}><b>${k + 1}</b><strong>${m.nom}</strong><small>${['Les plus rapides marquent', 'Un seul gagnant par question', 'Rapide… et gare au malus'][k]}</small></div>`).join('')}</div>`)}
             ${plan(2, `<p class="iv-titre" ${delai(100)}>${themes.length} thèmes</p>
               <div class="iv-themes">${themes.map((c, k) => `<span ${delai(600 + k * 170)}>${K.esc(c)}</span>`).join('')}</div>`)}
             ${plan(3, `<p class="iv-titre" ${delai(100)}>4 jokers</p>
-              <div class="iv-jokers">${JOKERS.map((j, k) => `<div class="iv-joker" ${delai(900 + k * PAS_JOKER)}><b>${j.nom}</b><small>${j.aide.split(/[.…]/)[0]}</small></div>`).join('')}</div>`)}
+              <div class="iv-jokers">${JOKERS.map((j, k) => `<div class="iv-joker" ${delai(T_JOKERS[k])}><b>${j.nom}</b><small>${j.aide.split(/[.…]/)[0]}</small></div>`).join('')}</div>`)}
             ${plan(4, `<p class="iv-titre" ${delai(100)}>Et entre les manches…</p>
               <div class="iv-minis">${ids.map((id, k) => `<span ${delai(600 + k * 350)}>${Ludik.MINI_ILLUS?.[id] || ''}</span>`).join('')}</div>
               <p class="iv-sous" ${delai(3800)}>${ids.length} mini-jeux pour regagner des jokers</p>`)}

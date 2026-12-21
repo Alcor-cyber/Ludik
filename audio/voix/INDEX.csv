@@ -836,8 +836,8 @@ q/q19zzx5q;audio/voix/q/q19zzx5q.mp3;question;Cinéma;2;Quel réalisateur a sign
 r/q19zzx5q;audio/voix/r/q19zzx5q.mp3;réponse;Cinéma;2;La bonne réponse était : Christopher Nolan !;non
 q/q1a3kjpd;audio/voix/q/q1a3kjpd.mp3;question;Cinéma;3;Qui a réalisé « À bout de souffle » (1960) ?;non
 r/q1a3kjpd;audio/voix/r/q1a3kjpd.mp3;réponse;Cinéma;3;La bonne réponse était : Jean-Luc Godard !;non
-q/q1boxs74;audio/voix/q/q1boxs74.mp3;question;Cinéma;2;Dans « Le Grand Bleu », quel sport pratiquent les héros ?;non
-r/q1boxs74;audio/voix/r/q1boxs74.mp3;réponse;Cinéma;2;La bonne réponse était : La plongée en apnée !;non
+q/q1boxs74;audio/voix/q/q1boxs74.mp3;question;Cinéma;2;Dans « Le Grand Bleu », quel sport pratiquent les héros ?;oui
+r/q1boxs74;audio/voix/r/q1boxs74.mp3;réponse;Cinéma;2;La bonne réponse était : La plongée en apnée !;oui
 q/q1bxmpi8;audio/voix/q/q1bxmpi8.mp3;question;Cinéma;3;Qui a composé la musique des films « Star Wars » ?;non
 r/q1bxmpi8;audio/voix/r/q1bxmpi8.mp3;réponse;Cinéma;3;La bonne réponse était : John Williams !;non
 q/q1f15ap0;audio/voix/q/q1f15ap0.mp3;question;Cinéma;3;Quel film d'Orson Welles commence par le mot « Rosebud » ?;non
@@ -862,7 +862,7 @@ q/q1m2c4d0;audio/voix/q/q1m2c4d0.mp3;question;Cinéma;3;Dans « Le Dîner de con
 r/q1m2c4d0;audio/voix/r/q1m2c4d0.mp3;réponse;Cinéma;3;La bonne réponse était : Jacques Villeret !;non
 q/q1o8cqhp;audio/voix/q/q1o8cqhp.mp3;question;Cinéma;3;Quel est le prénom de Rocky Balboa, surnommé « l'étalon italien » ?;non
 r/q1o8cqhp;audio/voix/r/q1o8cqhp.mp3;réponse;Cinéma;3;La bonne réponse était : Robert !;non
-q/q1qgry26;audio/voix/q/q1qgry26.mp3;question;Cinéma;2;Qui a réalisé la trilogie « Le Seigneur des anneaux » ?;non
+q/q1qgry26;audio/voix/q/q1qgry26.mp3;question;Cinéma;2;Qui a réalisé la trilogie « Le Seigneur des anneaux » ?;oui
 r/q1qgry26;audio/voix/r/q1qgry26.mp3;réponse;Cinéma;2;La bonne réponse était : Peter Jackson !;non
 q/q1r35pdw;audio/voix/q/q1r35pdw.mp3;question;Cinéma;3;Quel film de Julia Ducournau a remporté la Palme d'or en 2021 ?;non
 r/q1r35pdw;audio/voix/r/q1r35pdw.mp3;réponse;Cinéma;3;La bonne réponse était : Titane !;non
@@ -900,10 +900,10 @@ q/q62k1yq;audio/voix/q/q62k1yq.mp3;question;Cinéma;3;Qui a réalisé « Les 400
 r/q62k1yq;audio/voix/r/q62k1yq.mp3;réponse;Cinéma;3;La bonne réponse était : François Truffaut !;non
 q/q6vpqa3;audio/voix/q/q6vpqa3.mp3;question;Cinéma;2;Qui joue le rôle principal de « Gladiator » (2000) ?;non
 r/q6vpqa3;audio/voix/r/q6vpqa3.mp3;réponse;Cinéma;2;La bonne réponse était : Russell Crowe !;non
-q/q8ro9s2;audio/voix/q/q8ro9s2.mp3;question;Cinéma;2;Quel film de 1984 avec Arnold Schwarzenegger voit un cyborg venir du futur ?;non
-r/q8ro9s2;audio/voix/r/q8ro9s2.mp3;réponse;Cinéma;2;La bonne réponse était : Terminator !;non
-q/qacl4d2;audio/voix/q/qacl4d2.mp3;question;Cinéma;2;Quel film d'animation Disney de 2013 contient la chanson « Libérée, délivrée » ?;non
-r/qacl4d2;audio/voix/r/qacl4d2.mp3;réponse;Cinéma;2;La bonne réponse était : La Reine des neiges !;non
+q/q8ro9s2;audio/voix/q/q8ro9s2.mp3;question;Cinéma;2;Quel film de 1984 avec Arnold Schwarzenegger voit un cyborg venir du futur ?;oui
+r/q8ro9s2;audio/voix/r/q8ro9s2.mp3;réponse;Cinéma;2;La bonne réponse était : Terminator !;oui
+q/qacl4d2;audio/voix/q/qacl4d2.mp3;question;Cinéma;2;Quel film d'animation Disney de 2013 contient la chanson « Libérée, délivrée » ?;oui
+r/qacl4d2;audio/voix/r/qacl4d2.mp3;réponse;Cinéma;2;La bonne réponse était : La Reine des neiges !;oui
 q/qb8myk1;audio/voix/q/qb8myk1.mp3;question;Cinéma;3;Quel film français a fait le plus d'entrées en France ?;non
 r/qb8myk1;audio/voix/r/qb8myk1.mp3;réponse;Cinéma;3;La bonne réponse était : Bienvenue chez les Ch'tis !;non
 q/qb9h328;audio/voix/q/qb9h328.mp3;question;Cinéma;3;Qui a réalisé « La Haine » (1995) ?;non
@@ -918,8 +918,8 @@ q/qdlym2u;audio/voix/q/qdlym2u.mp3;question;Cinéma;1;Quel acteur incarne Jack S
 r/qdlym2u;audio/voix/r/qdlym2u.mp3;réponse;Cinéma;1;La bonne réponse était : Johnny Depp !;non
 q/qe7w1gh;audio/voix/q/qe7w1gh.mp3;question;Cinéma;2;Dans « Le Seigneur des anneaux », qui porte l'Anneau jusqu'au Mordor ?;oui
 r/qe7w1gh;audio/voix/r/qe7w1gh.mp3;réponse;Cinéma;2;La bonne réponse était : Frodon !;oui
-q/qf3jcyv;audio/voix/q/qf3jcyv.mp3;question;Cinéma;3;Quel acteur a joué Fantômas face à Louis de Funès ?;non
-r/qf3jcyv;audio/voix/r/qf3jcyv.mp3;réponse;Cinéma;3;La bonne réponse était : Jean Marais !;non
+q/qf3jcyv;audio/voix/q/qf3jcyv.mp3;question;Cinéma;3;Quel acteur a joué Fantômas face à Louis de Funès ?;oui
+r/qf3jcyv;audio/voix/r/qf3jcyv.mp3;réponse;Cinéma;3;La bonne réponse était : Jean Marais !;oui
 q/qgmqfeu;audio/voix/q/qgmqfeu.mp3;question;Cinéma;1;Dans « Le Magicien d'Oz », de quelle couleur est la route ?;non
 r/qgmqfeu;audio/voix/r/qgmqfeu.mp3;réponse;Cinéma;1;La bonne réponse était : Jaune !;non
 q/qhj7epw;audio/voix/q/qhj7epw.mp3;question;Cinéma;3;Quel film français a remporté l'Oscar du meilleur film en 2012 ?;non
@@ -934,8 +934,8 @@ q/qljxm4g;audio/voix/q/qljxm4g.mp3;question;Cinéma;1;Comment s'appelle le bonho
 r/qljxm4g;audio/voix/r/qljxm4g.mp3;réponse;Cinéma;1;La bonne réponse était : Ti-Biscuit !;non
 q/qlw1ctu;audio/voix/q/qlw1ctu.mp3;question;Cinéma;2;Dans « Le Roi lion », comment s'appelle le père de Simba ?;oui
 r/qlw1ctu;audio/voix/r/qlw1ctu.mp3;réponse;Cinéma;2;La bonne réponse était : Mufasa !;oui
-q/qmda9z3;audio/voix/q/qmda9z3.mp3;question;Cinéma;2;Quelle saga met en scène Dominic Toretto et des courses de voitures ?;non
-r/qmda9z3;audio/voix/r/qmda9z3.mp3;réponse;Cinéma;2;La bonne réponse était : Fast and Furious !;non
+q/qmda9z3;audio/voix/q/qmda9z3.mp3;question;Cinéma;2;Quelle saga met en scène Dominic Toretto et des courses de voitures ?;oui
+r/qmda9z3;audio/voix/r/qmda9z3.mp3;réponse;Cinéma;2;La bonne réponse était : Fast and Furious !;oui
 q/qnflci6;audio/voix/q/qnflci6.mp3;question;Cinéma;3;Dans « Shining », comment s'appelle l'hôtel ?;non
 r/qnflci6;audio/voix/r/qnflci6.mp3;réponse;Cinéma;3;La bonne réponse était : L'Overlook !;non
 q/qnkmweu;audio/voix/q/qnkmweu.mp3;question;Cinéma;2;Qui a réalisé le film « Titanic » sorti en 1997 ?;non
@@ -948,8 +948,8 @@ q/qoxgyea;audio/voix/q/qoxgyea.mp3;question;Cinéma;3;Quel acteur a remporté tr
 r/qoxgyea;audio/voix/r/qoxgyea.mp3;réponse;Cinéma;3;La bonne réponse était : Daniel Day-Lewis !;non
 q/qp836jq;audio/voix/q/qp836jq.mp3;question;Cinéma;2;Dans quel épisode de « Star Wars » Dark Vador révèle-t-il être le père de Luke ?;non
 r/qp836jq;audio/voix/r/qp836jq.mp3;réponse;Cinéma;2;La bonne réponse était : L'Empire contre-attaque !;non
-q/qppqbms;audio/voix/q/qppqbms.mp3;question;Cinéma;2;Dans « Jurassic Park », quel dinosaure est le plus redouté ?;non
-r/qppqbms;audio/voix/r/qppqbms.mp3;réponse;Cinéma;2;La bonne réponse était : Le tyrannosaure !;non
+q/qppqbms;audio/voix/q/qppqbms.mp3;question;Cinéma;2;Dans « Jurassic Park », quel dinosaure est le plus redouté ?;oui
+r/qppqbms;audio/voix/r/qppqbms.mp3;réponse;Cinéma;2;La bonne réponse était : Le tyrannosaure !;oui
 q/qq5c3u;audio/voix/q/qq5c3u.mp3;question;Cinéma;2;Qui a réalisé « Pulp Fiction » ?;oui
 r/qq5c3u;audio/voix/r/qq5c3u.mp3;réponse;Cinéma;2;La bonne réponse était : Quentin Tarantino !;oui
 q/qrqr4o9;audio/voix/q/qrqr4o9.mp3;question;Cinéma;3;Dans « Psychose » d'Hitchcock, comment s'appelle le gérant du motel ?;non
@@ -958,8 +958,8 @@ q/qryrf3e;audio/voix/q/qryrf3e.mp3;question;Cinéma;2;Quel agent secret a pour m
 r/qryrf3e;audio/voix/r/qryrf3e.mp3;réponse;Cinéma;2;La bonne réponse était : James Bond !;non
 q/qt7952i;audio/voix/q/qt7952i.mp3;question;Cinéma;2;Qui joue Jacquouille dans « Les Visiteurs » ?;oui
 r/qt7952i;audio/voix/r/qt7952i.mp3;réponse;Cinéma;2;La bonne réponse était : Christian Clavier !;oui
-q/quk6ajx;audio/voix/q/quk6ajx.mp3;question;Cinéma;3;Quel réalisateur français a tourné « Léon » et « Le Grand Bleu » ?;non
-r/quk6ajx;audio/voix/r/quk6ajx.mp3;réponse;Cinéma;3;La bonne réponse était : Luc Besson !;non
+q/quk6ajx;audio/voix/q/quk6ajx.mp3;question;Cinéma;3;Quel réalisateur français a tourné « Léon » et « Le Grand Bleu » ?;oui
+r/quk6ajx;audio/voix/r/quk6ajx.mp3;réponse;Cinéma;3;La bonne réponse était : Luc Besson !;oui
 q/qwimgmu;audio/voix/q/qwimgmu.mp3;question;Cinéma;1;Dans « Intouchables », quel acteur joue Driss ?;oui
 r/qwimgmu;audio/voix/r/qwimgmu.mp3;réponse;Cinéma;1;La bonne réponse était : Omar Sy !;oui
 q/qx6sdem;audio/voix/q/qx6sdem.mp3;question;Cinéma;3;Quel film de Jean-Pierre Jeunet se déroule à Montmartre en 2001 ?;non
@@ -1034,14 +1034,14 @@ q/q11c6qen;audio/voix/q/q11c6qen.mp3;question;Culture générale;1;Quelle est la
 r/q11c6qen;audio/voix/r/q11c6qen.mp3;réponse;Culture générale;1;La bonne réponse était : Liberté, Égalité, Fraternité !;oui
 q/q11vxlwm;audio/voix/q/q11vxlwm.mp3;question;Culture générale;3;Combien d'articles compte la Déclaration des droits de l'homme et du citoyen de 1789 ?;non
 r/q11vxlwm;audio/voix/r/q11vxlwm.mp3;réponse;Culture générale;3;La bonne réponse était : 17 !;non
-q/q124ps5e;audio/voix/q/q124ps5e.mp3;question;Culture générale;3;Combien de semaines compte une année ?;non
-r/q124ps5e;audio/voix/r/q124ps5e.mp3;réponse;Culture générale;3;La bonne réponse était : 52 !;non
+q/q124ps5e;audio/voix/q/q124ps5e.mp3;question;Culture générale;3;Combien de semaines compte une année ?;oui
+r/q124ps5e;audio/voix/r/q124ps5e.mp3;réponse;Culture générale;3;La bonne réponse était : 52 !;oui
 q/q13515ph;audio/voix/q/q13515ph.mp3;question;Culture générale;2;Dans quelle ville se trouve la statue du « Manneken-Pis » ?;oui
 r/q13515ph;audio/voix/r/q13515ph.mp3;réponse;Culture générale;2;La bonne réponse était : Bruxelles !;oui
 q/q14b69pd;audio/voix/q/q14b69pd.mp3;question;Culture générale;3;Combien de juges composent le Conseil constitutionnel français, hors anciens présidents ?;non
 r/q14b69pd;audio/voix/r/q14b69pd.mp3;réponse;Culture générale;3;La bonne réponse était : 9 !;non
-q/q14hhjqu;audio/voix/q/q14hhjqu.mp3;question;Culture générale;2;Comment appelle-t-on un polygone à huit côtés ?;non
-r/q14hhjqu;audio/voix/r/q14hhjqu.mp3;réponse;Culture générale;2;La bonne réponse était : Un octogone !;non
+q/q14hhjqu;audio/voix/q/q14hhjqu.mp3;question;Culture générale;2;Comment appelle-t-on un polygone à huit côtés ?;oui
+r/q14hhjqu;audio/voix/r/q14hhjqu.mp3;réponse;Culture générale;2;La bonne réponse était : Un octogone !;oui
 q/q14qfuys;audio/voix/q/q14qfuys.mp3;question;Culture générale;3;Quelle est la résidence officielle du Premier ministre français ?;non
 r/q14qfuys;audio/voix/r/q14qfuys.mp3;réponse;Culture générale;3;La bonne réponse était : L'hôtel de Matignon !;non
 q/q15l3k0t;audio/voix/q/q15l3k0t.mp3;question;Culture générale;3;En chiffres romains, que vaut le nombre D ?;non
@@ -1052,14 +1052,14 @@ q/q18vnd2r;audio/voix/q/q18vnd2r.mp3;question;Culture générale;2;Quelle pierre
 r/q18vnd2r;audio/voix/r/q18vnd2r.mp3;réponse;Culture générale;2;La bonne réponse était : Le diamant !;oui
 q/q19f4xod;audio/voix/q/q19f4xod.mp3;question;Culture générale;2;Combien de cartes compte un jeu de belote ?;oui
 r/q19f4xod;audio/voix/r/q19f4xod.mp3;réponse;Culture générale;2;La bonne réponse était : 32 !;oui
-q/q19smqyi;audio/voix/q/q19smqyi.mp3;question;Culture générale;1;Combien de mois ont 31 jours dans l'année ?;non
-r/q19smqyi;audio/voix/r/q19smqyi.mp3;réponse;Culture générale;1;La bonne réponse était : 7 !;non
+q/q19smqyi;audio/voix/q/q19smqyi.mp3;question;Culture générale;1;Combien de mois ont 31 jours dans l'année ?;oui
+r/q19smqyi;audio/voix/r/q19smqyi.mp3;réponse;Culture générale;1;La bonne réponse était : 7 !;oui
 q/q19u6kr7;audio/voix/q/q19u6kr7.mp3;question;Culture générale;2;Quel jour de la semaine porte le nom de la planète Mars ?;oui
 r/q19u6kr7;audio/voix/r/q19u6kr7.mp3;réponse;Culture générale;2;La bonne réponse était : Mardi !;oui
 q/q1a3y5zt;audio/voix/q/q1a3y5zt.mp3;question;Culture générale;1;Combien Paris compte-t-il d'arrondissements ?;oui
 r/q1a3y5zt;audio/voix/r/q1a3y5zt.mp3;réponse;Culture générale;1;La bonne réponse était : 20 !;oui
-q/q1bqg8ow;audio/voix/q/q1bqg8ow.mp3;question;Culture générale;2;Quel mois compte le moins de jours ?;non
-r/q1bqg8ow;audio/voix/r/q1bqg8ow.mp3;réponse;Culture générale;2;La bonne réponse était : Février !;non
+q/q1bqg8ow;audio/voix/q/q1bqg8ow.mp3;question;Culture générale;2;Quel mois compte le moins de jours ?;oui
+r/q1bqg8ow;audio/voix/r/q1bqg8ow.mp3;réponse;Culture générale;2;La bonne réponse était : Février !;oui
 q/q1c6xyzl;audio/voix/q/q1c6xyzl.mp3;question;Culture générale;3;Quel est l'anniversaire de mariage des 10 ans ?;non
 r/q1c6xyzl;audio/voix/r/q1c6xyzl.mp3;réponse;Culture générale;3;La bonne réponse était : Les noces d'étain !;non
 q/q1fkdjz0;audio/voix/q/q1fkdjz0.mp3;question;Culture générale;1;Combien de secondes y a-t-il dans une heure ?;oui
@@ -1068,8 +1068,8 @@ q/q1gdjyuj;audio/voix/q/q1gdjyuj.mp3;question;Culture générale;3;Quel annivers
 r/q1gdjyuj;audio/voix/r/q1gdjyuj.mp3;réponse;Culture générale;3;La bonne réponse était : 60 ans !;non
 q/q1ge6vtz;audio/voix/q/q1ge6vtz.mp3;question;Culture générale;3;Combien d'étoiles figurent sur le drapeau des États-Unis ?;non
 r/q1ge6vtz;audio/voix/r/q1ge6vtz.mp3;réponse;Culture générale;3;La bonne réponse était : 50 !;non
-q/q1h2ixm;audio/voix/q/q1h2ixm.mp3;question;Culture générale;1;Combien d'heures compte une journée ?;non
-r/q1h2ixm;audio/voix/r/q1h2ixm.mp3;réponse;Culture générale;1;La bonne réponse était : 24 !;non
+q/q1h2ixm;audio/voix/q/q1h2ixm.mp3;question;Culture générale;1;Combien d'heures compte une journée ?;oui
+r/q1h2ixm;audio/voix/r/q1h2ixm.mp3;réponse;Culture générale;1;La bonne réponse était : 24 !;oui
 q/q1ibmcjb;audio/voix/q/q1ibmcjb.mp3;question;Culture générale;2;Combien de cases compte un échiquier ?;oui
 r/q1ibmcjb;audio/voix/r/q1ibmcjb.mp3;réponse;Culture générale;2;La bonne réponse était : 64 !;oui
 q/q1igwtql;audio/voix/q/q1igwtql.mp3;question;Culture générale;3;Combien de députés siègent à l'Assemblée nationale ?;non
@@ -1092,22 +1092,22 @@ q/q1nc5j94;audio/voix/q/q1nc5j94.mp3;question;Culture générale;3;Quel annivers
 r/q1nc5j94;audio/voix/r/q1nc5j94.mp3;réponse;Culture générale;3;La bonne réponse était : 25 ans !;non
 q/q1nhik77;audio/voix/q/q1nhik77.mp3;question;Culture générale;3;Dans quelle ville siège la Cour internationale de justice ?;non
 r/q1nhik77;audio/voix/r/q1nhik77.mp3;réponse;Culture générale;3;La bonne réponse était : La Haye !;non
-q/q1nmpycw;audio/voix/q/q1nmpycw.mp3;question;Culture générale;3;Quel est le nombre premier qui suit 7 ?;non
-r/q1nmpycw;audio/voix/r/q1nmpycw.mp3;réponse;Culture générale;3;La bonne réponse était : 11 !;non
-q/q1p5txhb;audio/voix/q/q1p5txhb.mp3;question;Culture générale;2;Qu'étudie un entomologiste ?;non
-r/q1p5txhb;audio/voix/r/q1p5txhb.mp3;réponse;Culture générale;2;La bonne réponse était : Les insectes !;non
+q/q1nmpycw;audio/voix/q/q1nmpycw.mp3;question;Culture générale;3;Quel est le nombre premier qui suit 7 ?;oui
+r/q1nmpycw;audio/voix/r/q1nmpycw.mp3;réponse;Culture générale;3;La bonne réponse était : 11 !;oui
+q/q1p5txhb;audio/voix/q/q1p5txhb.mp3;question;Culture générale;2;Qu'étudie un entomologiste ?;oui
+r/q1p5txhb;audio/voix/r/q1p5txhb.mp3;réponse;Culture générale;2;La bonne réponse était : Les insectes !;oui
 q/q1qtkq0a;audio/voix/q/q1qtkq0a.mp3;question;Culture générale;1;Combien de joueurs s'affrontent au morpion ?;non
 r/q1qtkq0a;audio/voix/r/q1qtkq0a.mp3;réponse;Culture générale;1;La bonne réponse était : 2 !;non
 q/q1r4yc6r;audio/voix/q/q1r4yc6r.mp3;question;Culture générale;3;Pour combien d'années est élu un sénateur français ?;non
 r/q1r4yc6r;audio/voix/r/q1r4yc6r.mp3;réponse;Culture générale;3;La bonne réponse était : 6 ans !;non
 q/q1sdblx9;audio/voix/q/q1sdblx9.mp3;question;Culture générale;1;Comment s'appelle le chien de Tintin ?;oui
 r/q1sdblx9;audio/voix/r/q1sdblx9.mp3;réponse;Culture générale;1;La bonne réponse était : Milou !;oui
-q/q1sgm5i9;audio/voix/q/q1sgm5i9.mp3;question;Culture générale;2;Combien d'années compte un millénaire ?;non
-r/q1sgm5i9;audio/voix/r/q1sgm5i9.mp3;réponse;Culture générale;2;La bonne réponse était : 1 000 !;non
-q/q1ud5ztq;audio/voix/q/q1ud5ztq.mp3;question;Culture générale;3;Combien de faces a un icosaèdre ?;non
-r/q1ud5ztq;audio/voix/r/q1ud5ztq.mp3;réponse;Culture générale;3;La bonne réponse était : 20 !;non
-q/q1ujl0lp;audio/voix/q/q1ujl0lp.mp3;question;Culture générale;2;Quelle est la couleur du deuil dans de nombreux pays d'Asie ?;non
-r/q1ujl0lp;audio/voix/r/q1ujl0lp.mp3;réponse;Culture générale;2;La bonne réponse était : Le blanc !;non
+q/q1sgm5i9;audio/voix/q/q1sgm5i9.mp3;question;Culture générale;2;Combien d'années compte un millénaire ?;oui
+r/q1sgm5i9;audio/voix/r/q1sgm5i9.mp3;réponse;Culture générale;2;La bonne réponse était : 1 000 !;oui
+q/q1ud5ztq;audio/voix/q/q1ud5ztq.mp3;question;Culture générale;3;Combien de faces a un icosaèdre ?;oui
+r/q1ud5ztq;audio/voix/r/q1ud5ztq.mp3;réponse;Culture générale;3;La bonne réponse était : 20 !;oui
+q/q1ujl0lp;audio/voix/q/q1ujl0lp.mp3;question;Culture générale;2;Quelle est la couleur du deuil dans de nombreux pays d'Asie ?;oui
+r/q1ujl0lp;audio/voix/r/q1ujl0lp.mp3;réponse;Culture générale;2;La bonne réponse était : Le blanc !;oui
 q/q1ux3l5m;audio/voix/q/q1ux3l5m.mp3;question;Culture générale;3;Quel mot désigne une personne qui collectionne les pièces de monnaie ?;non
 r/q1ux3l5m;audio/voix/r/q1ux3l5m.mp3;réponse;Culture générale;3;La bonne réponse était : Un numismate !;non
 q/q1uztg87;audio/voix/q/q1uztg87.mp3;question;Culture générale;2;Quel chiffre romain vaut 50 ?;oui
@@ -1138,12 +1138,12 @@ q/q8xgacj;audio/voix/q/q8xgacj.mp3;question;Culture générale;3;Comment appelle
 r/q8xgacj;audio/voix/r/q8xgacj.mp3;réponse;Culture générale;3;La bonne réponse était : La vexillologie !;non
 q/q96h4cj;audio/voix/q/q96h4cj.mp3;question;Culture générale;3;Quel chiffre romain vaut 1 000 ?;oui
 r/q96h4cj;audio/voix/r/q96h4cj.mp3;réponse;Culture générale;3;La bonne réponse était : M !;oui
-q/q980kx9;audio/voix/q/q980kx9.mp3;question;Culture générale;2;De quelle couleur est la boîte noire d'un avion ?;non
-r/q980kx9;audio/voix/r/q980kx9.mp3;réponse;Culture générale;2;La bonne réponse était : Orange !;non
+q/q980kx9;audio/voix/q/q980kx9.mp3;question;Culture générale;2;De quelle couleur est la boîte noire d'un avion ?;oui
+r/q980kx9;audio/voix/r/q980kx9.mp3;réponse;Culture générale;2;La bonne réponse était : Orange !;oui
 q/q9bfsub;audio/voix/q/q9bfsub.mp3;question;Culture générale;3;Que signifie le préfixe « giga » ?;non
 r/q9bfsub;audio/voix/r/q9bfsub.mp3;réponse;Culture générale;3;La bonne réponse était : Un milliard !;non
-q/qay9607;audio/voix/q/qay9607.mp3;question;Culture générale;1;Quelle médaille reçoit le deuxième d'une épreuve olympique ?;non
-r/qay9607;audio/voix/r/qay9607.mp3;réponse;Culture générale;1;La bonne réponse était : L'argent !;non
+q/qay9607;audio/voix/q/qay9607.mp3;question;Culture générale;1;Quelle médaille reçoit le deuxième d'une épreuve olympique ?;oui
+r/qay9607;audio/voix/r/qay9607.mp3;réponse;Culture générale;1;La bonne réponse était : L'argent !;oui
 q/qb6hllt;audio/voix/q/qb6hllt.mp3;question;Culture générale;3;Quelle institution siège au palais Bourbon ?;non
 r/qb6hllt;audio/voix/r/qb6hllt.mp3;réponse;Culture générale;3;La bonne réponse était : L'Assemblée nationale !;non
 q/qd83bid;audio/voix/q/qd83bid.mp3;question;Culture générale;1;Quelle couleur obtient-on en mélangeant du bleu et du jaune ?;oui
@@ -1154,10 +1154,10 @@ q/qf6m5q7;audio/voix/q/qf6m5q7.mp3;question;Culture générale;2;Combien de piè
 r/qf6m5q7;audio/voix/r/qf6m5q7.mp3;réponse;Culture générale;2;La bonne réponse était : 16 !;oui
 q/qfhbf6p;audio/voix/q/qfhbf6p.mp3;question;Culture générale;2;Quel est le signe astrologique d'une personne née le 25 décembre ?;oui
 r/qfhbf6p;audio/voix/r/qfhbf6p.mp3;réponse;Culture générale;2;La bonne réponse était : Capricorne !;oui
-q/qgm9lt7;audio/voix/q/qgm9lt7.mp3;question;Culture générale;2;Quelle fête se célèbre le 1er novembre ?;non
-r/qgm9lt7;audio/voix/r/qgm9lt7.mp3;réponse;Culture générale;2;La bonne réponse était : La Toussaint !;non
-q/qgob4yl;audio/voix/q/qgob4yl.mp3;question;Culture générale;3;Qu'étudie un sismologue ?;non
-r/qgob4yl;audio/voix/r/qgob4yl.mp3;réponse;Culture générale;3;La bonne réponse était : Les tremblements de terre !;non
+q/qgm9lt7;audio/voix/q/qgm9lt7.mp3;question;Culture générale;2;Quelle fête se célèbre le 1er novembre ?;oui
+r/qgm9lt7;audio/voix/r/qgm9lt7.mp3;réponse;Culture générale;2;La bonne réponse était : La Toussaint !;oui
+q/qgob4yl;audio/voix/q/qgob4yl.mp3;question;Culture générale;3;Qu'étudie un sismologue ?;oui
+r/qgob4yl;audio/voix/r/qgob4yl.mp3;réponse;Culture générale;3;La bonne réponse était : Les tremblements de terre !;oui
 q/qgw1765;audio/voix/q/qgw1765.mp3;question;Culture générale;3;Combien font les points de toutes les faces d'un dé à six faces ?;oui
 r/qgw1765;audio/voix/r/qgw1765.mp3;réponse;Culture générale;3;La bonne réponse était : 21 !;oui
 q/qhleqlk;audio/voix/q/qhleqlk.mp3;question;Culture générale;1;Combien de rois compte un jeu de 52 cartes ?;non
@@ -1176,10 +1176,10 @@ q/qlu5wuf;audio/voix/q/qlu5wuf.mp3;question;Culture générale;3;Combien de kilo
 r/qlu5wuf;audio/voix/r/qlu5wuf.mp3;réponse;Culture générale;3;La bonne réponse était : 100 !;non
 q/qmb339h;audio/voix/q/qmb339h.mp3;question;Culture générale;2;Quelle est la plus haute distinction honorifique française ?;non
 r/qmb339h;audio/voix/r/qmb339h.mp3;réponse;Culture générale;2;La bonne réponse était : La Légion d'honneur !;non
-q/qn1tiyn;audio/voix/q/qn1tiyn.mp3;question;Culture générale;2;Qu'étudie un ornithologue ?;non
-r/qn1tiyn;audio/voix/r/qn1tiyn.mp3;réponse;Culture générale;2;La bonne réponse était : Les oiseaux !;non
-q/qot7ymz;audio/voix/q/qot7ymz.mp3;question;Culture générale;1;Quel jour fête-t-on Noël ?;non
-r/qot7ymz;audio/voix/r/qot7ymz.mp3;réponse;Culture générale;1;La bonne réponse était : Le 25 décembre !;non
+q/qn1tiyn;audio/voix/q/qn1tiyn.mp3;question;Culture générale;2;Qu'étudie un ornithologue ?;oui
+r/qn1tiyn;audio/voix/r/qn1tiyn.mp3;réponse;Culture générale;2;La bonne réponse était : Les oiseaux !;oui
+q/qot7ymz;audio/voix/q/qot7ymz.mp3;question;Culture générale;1;Quel jour fête-t-on Noël ?;oui
+r/qot7ymz;audio/voix/r/qot7ymz.mp3;réponse;Culture générale;1;La bonne réponse était : Le 25 décembre !;oui
 q/qov5lts;audio/voix/q/qov5lts.mp3;question;Culture générale;2;Combien de dominos compte un jeu classique ?;non
 r/qov5lts;audio/voix/r/qov5lts.mp3;réponse;Culture générale;2;La bonne réponse était : 28 !;non
 q/qpawuab;audio/voix/q/qpawuab.mp3;question;Culture générale;3;Combien de carats titre l'or pur ?;non
@@ -1208,10 +1208,10 @@ q/qvu6fb;audio/voix/q/qvu6fb.mp3;question;Culture générale;3;Quel est l'annive
 r/qvu6fb;audio/voix/r/qvu6fb.mp3;réponse;Culture générale;3;La bonne réponse était : Les noces d'argent !;non
 q/qx496eq;audio/voix/q/qx496eq.mp3;question;Culture générale;3;Quelle pierre précieuse est verte ?;non
 r/qx496eq;audio/voix/r/qx496eq.mp3;réponse;Culture générale;3;La bonne réponse était : L'émeraude !;non
-q/qylkv6s;audio/voix/q/qylkv6s.mp3;question;Culture générale;2;Combien vaut le nombre pi, arrondi au centième ?;non
+q/qylkv6s;audio/voix/q/qylkv6s.mp3;question;Culture générale;2;Combien vaut le nombre pi, arrondi au centième ?;oui
 r/qylkv6s;audio/voix/r/qylkv6s.mp3;réponse;Culture générale;2;La bonne réponse était : 3,14 !;non
-q/qzserow;audio/voix/q/qzserow.mp3;question;Culture générale;2;Combien font 7 × 8 ?;non
-r/qzserow;audio/voix/r/qzserow.mp3;réponse;Culture générale;2;La bonne réponse était : 56 !;non
+q/qzserow;audio/voix/q/qzserow.mp3;question;Culture générale;2;Combien font 7 × 8 ?;oui
+r/qzserow;audio/voix/r/qzserow.mp3;réponse;Culture générale;2;La bonne réponse était : 56 !;oui
 q/q105fsp4;audio/voix/q/q105fsp4.mp3;question;Dessins animés;3;Dans « Il était une fois… la Vie », comment s'appelle le vieux sage barbu ?;non
 r/q105fsp4;audio/voix/r/q105fsp4.mp3;réponse;Dessins animés;3;La bonne réponse était : Maestro !;non
 q/q10tbp7e;audio/voix/q/q10tbp7e.mp3;question;Dessins animés;1;Comment s'appelle le fils de la famille Simpson ?;non
@@ -1560,14 +1560,14 @@ q/q11jhj3j;audio/voix/q/q11jhj3j.mp3;question;Histoire;2;Quel navigateur portuga
 r/q11jhj3j;audio/voix/r/q11jhj3j.mp3;réponse;Histoire;2;La bonne réponse était : Vasco de Gama !;non
 q/q11ki9qs;audio/voix/q/q11ki9qs.mp3;question;Histoire;1;Qui a été le premier homme à marcher sur la Lune ?;oui
 r/q11ki9qs;audio/voix/r/q11ki9qs.mp3;réponse;Histoire;1;La bonne réponse était : Neil Armstrong !;oui
-q/q11kr0te;audio/voix/q/q11kr0te.mp3;question;Histoire;3;Qui était le ministre principal de Louis XIII ?;non
-r/q11kr0te;audio/voix/r/q11kr0te.mp3;réponse;Histoire;3;La bonne réponse était : Le cardinal de Richelieu !;non
+q/q11kr0te;audio/voix/q/q11kr0te.mp3;question;Histoire;3;Qui était le ministre principal de Louis XIII ?;oui
+r/q11kr0te;audio/voix/r/q11kr0te.mp3;réponse;Histoire;3;La bonne réponse était : Le cardinal de Richelieu !;oui
 q/q12v5khb;audio/voix/q/q12v5khb.mp3;question;Histoire;2;Quel jour célèbre-t-on l'armistice de 1918 ?;non
-r/q12v5khb;audio/voix/r/q12v5khb.mp3;réponse;Histoire;2;La bonne réponse était : Le 11 novembre !;non
+r/q12v5khb;audio/voix/r/q12v5khb.mp3;réponse;Histoire;2;La bonne réponse était : Le 11 novembre !;oui
 q/q140p0xf;audio/voix/q/q140p0xf.mp3;question;Histoire;3;Quelle guerre a opposé le Nord et le Sud des États-Unis de 1861 à 1865 ?;non
 r/q140p0xf;audio/voix/r/q140p0xf.mp3;réponse;Histoire;3;La bonne réponse était : La guerre de Sécession !;non
-q/q14cfnqi;audio/voix/q/q14cfnqi.mp3;question;Histoire;2;Quel général carthaginois a traversé les Alpes avec des éléphants ?;non
-r/q14cfnqi;audio/voix/r/q14cfnqi.mp3;réponse;Histoire;2;La bonne réponse était : Hannibal !;non
+q/q14cfnqi;audio/voix/q/q14cfnqi.mp3;question;Histoire;2;Quel général carthaginois a traversé les Alpes avec des éléphants ?;oui
+r/q14cfnqi;audio/voix/r/q14cfnqi.mp3;réponse;Histoire;2;La bonne réponse était : Hannibal !;oui
 q/q15sdxhi;audio/voix/q/q15sdxhi.mp3;question;Histoire;3;Quelle ville a été coupée en deux par un mur de 1961 à 1989 ?;non
 r/q15sdxhi;audio/voix/r/q15sdxhi.mp3;réponse;Histoire;3;La bonne réponse était : Berlin !;non
 q/q15wvkda;audio/voix/q/q15wvkda.mp3;question;Histoire;2;En quelle année a commencé la Première Guerre mondiale ?;non
@@ -1588,8 +1588,8 @@ q/q1dijal5;audio/voix/q/q1dijal5.mp3;question;Histoire;3;Quel était le nom de c
 r/q1dijal5;audio/voix/r/q1dijal5.mp3;réponse;Histoire;3;La bonne réponse était : Barbarossa !;non
 q/q1fve6zo;audio/voix/q/q1fve6zo.mp3;question;Histoire;1;Qui dirigeait l'expédition qui atteignit l'Amérique en 1492 ?;non
 r/q1fve6zo;audio/voix/r/q1fve6zo.mp3;réponse;Histoire;1;La bonne réponse était : Christophe Colomb !;non
-q/q1fxocjo;audio/voix/q/q1fxocjo.mp3;question;Histoire;3;Quelle bataille de 1066 a permis à Guillaume le Conquérant de conquérir l'Angleterre ?;non
-r/q1fxocjo;audio/voix/r/q1fxocjo.mp3;réponse;Histoire;3;La bonne réponse était : Hastings !;non
+q/q1fxocjo;audio/voix/q/q1fxocjo.mp3;question;Histoire;3;Quelle bataille de 1066 a permis à Guillaume le Conquérant de conquérir l'Angleterre ?;oui
+r/q1fxocjo;audio/voix/r/q1fxocjo.mp3;réponse;Histoire;3;La bonne réponse était : Hastings !;oui
 q/q1gd5ytg;audio/voix/q/q1gd5ytg.mp3;question;Histoire;3;Qui fut le dernier tsar de Russie ?;non
 r/q1gd5ytg;audio/voix/r/q1gd5ytg.mp3;réponse;Histoire;3;La bonne réponse était : Nicolas II !;non
 q/q1hjo8g3;audio/voix/q/q1hjo8g3.mp3;question;Histoire;1;Quel roi de France a été guillotiné en 1793 ?;non
@@ -1598,26 +1598,26 @@ q/q1i3it2g;audio/voix/q/q1i3it2g.mp3;question;Histoire;1;En quelle année s'est 
 r/q1i3it2g;audio/voix/r/q1i3it2g.mp3;réponse;Histoire;1;La bonne réponse était : 1945 !;non
 q/q1k6yv9p;audio/voix/q/q1k6yv9p.mp3;question;Histoire;3;Pour quelle Exposition universelle la tour Eiffel a-t-elle été construite ?;non
 r/q1k6yv9p;audio/voix/r/q1k6yv9p.mp3;réponse;Histoire;3;La bonne réponse était : 1889 !;non
-q/q1kg5b63;audio/voix/q/q1kg5b63.mp3;question;Histoire;2;Quel roi de France a été surnommé « le Bon roi » et assassiné par Ravaillac ?;non
-r/q1kg5b63;audio/voix/r/q1kg5b63.mp3;réponse;Histoire;2;La bonne réponse était : Henri IV !;non
+q/q1kg5b63;audio/voix/q/q1kg5b63.mp3;question;Histoire;2;Quel roi de France a été surnommé « le Bon roi » et assassiné par Ravaillac ?;oui
+r/q1kg5b63;audio/voix/r/q1kg5b63.mp3;réponse;Histoire;2;La bonne réponse était : Henri IV !;oui
 q/q1kkwy5o;audio/voix/q/q1kkwy5o.mp3;question;Histoire;3;En quelle année tombe l'Empire romain d'Occident ?;non
 r/q1kkwy5o;audio/voix/r/q1kkwy5o.mp3;réponse;Histoire;3;La bonne réponse était : 476 !;non
 q/q1ludcrn;audio/voix/q/q1ludcrn.mp3;question;Histoire;2;Qui a été le premier empereur de Chine, enterré avec une armée de terre cuite ?;non
 r/q1ludcrn;audio/voix/r/q1ludcrn.mp3;réponse;Histoire;2;La bonne réponse était : Qin Shi Huang !;non
 q/q1mm7j9v;audio/voix/q/q1mm7j9v.mp3;question;Histoire;3;Quel était le nom de code du débarquement en Normandie ?;non
 r/q1mm7j9v;audio/voix/r/q1mm7j9v.mp3;réponse;Histoire;3;La bonne réponse était : Overlord !;non
-q/q1nnrem;audio/voix/q/q1nnrem.mp3;question;Histoire;2;Quel pasteur a prononcé le discours « I have a dream » en 1963 ?;non
-r/q1nnrem;audio/voix/r/q1nnrem.mp3;réponse;Histoire;2;La bonne réponse était : Martin Luther King !;non
-q/q1nwzftb;audio/voix/q/q1nwzftb.mp3;question;Histoire;3;Quel résistant a unifié la Résistance intérieure avant d'être arrêté en 1943 ?;non
-r/q1nwzftb;audio/voix/r/q1nwzftb.mp3;réponse;Histoire;3;La bonne réponse était : Jean Moulin !;non
+q/q1nnrem;audio/voix/q/q1nnrem.mp3;question;Histoire;2;Quel pasteur a prononcé le discours « I have a dream » en 1963 ?;oui
+r/q1nnrem;audio/voix/r/q1nnrem.mp3;réponse;Histoire;2;La bonne réponse était : Martin Luther King !;oui
+q/q1nwzftb;audio/voix/q/q1nwzftb.mp3;question;Histoire;3;Quel résistant a unifié la Résistance intérieure avant d'être arrêté en 1943 ?;oui
+r/q1nwzftb;audio/voix/r/q1nwzftb.mp3;réponse;Histoire;3;La bonne réponse était : Jean Moulin !;oui
 q/q1s2jyz5;audio/voix/q/q1s2jyz5.mp3;question;Histoire;2;En quelle année le Titanic a-t-il coulé ?;non
 r/q1s2jyz5;audio/voix/r/q1s2jyz5.mp3;réponse;Histoire;2;La bonne réponse était : 1912 !;non
 q/q1shims;audio/voix/q/q1shims.mp3;question;Histoire;3;Quel roi de France est mort lors d'un tournoi en 1559 ?;non
 r/q1shims;audio/voix/r/q1shims.mp3;réponse;Histoire;3;La bonne réponse était : Henri II !;non
 q/q1slrq22;audio/voix/q/q1slrq22.mp3;question;Histoire;3;Quelle bataille de 1805 est surnommée « la bataille des Trois Empereurs » ?;non
 r/q1slrq22;audio/voix/r/q1slrq22.mp3;réponse;Histoire;3;La bonne réponse était : Austerlitz !;non
-q/q1t6h2gu;audio/voix/q/q1t6h2gu.mp3;question;Histoire;2;Quel conquérant macédonien a fondé Alexandrie ?;non
-r/q1t6h2gu;audio/voix/r/q1t6h2gu.mp3;réponse;Histoire;2;La bonne réponse était : Alexandre le Grand !;non
+q/q1t6h2gu;audio/voix/q/q1t6h2gu.mp3;question;Histoire;2;Quel conquérant macédonien a fondé Alexandrie ?;oui
+r/q1t6h2gu;audio/voix/r/q1t6h2gu.mp3;réponse;Histoire;2;La bonne réponse était : Alexandre le Grand !;oui
 q/q1tbtucy;audio/voix/q/q1tbtucy.mp3;question;Histoire;3;Quel garde des Sceaux a porté l'abolition de la peine de mort en 1981 ?;non
 r/q1tbtucy;audio/voix/r/q1tbtucy.mp3;réponse;Histoire;3;La bonne réponse était : Robert Badinter !;non
 q/q1tmib1n;audio/voix/q/q1tmib1n.mp3;question;Histoire;3;En quelle année a eu lieu la bataille d'Azincourt ?;non
@@ -1652,12 +1652,12 @@ q/q6869i2;audio/voix/q/q6869i2.mp3;question;Histoire;3;Combien d'années a réel
 r/q6869i2;audio/voix/r/q6869i2.mp3;réponse;Histoire;3;La bonne réponse était : 116 !;oui
 q/q867nwu;audio/voix/q/q867nwu.mp3;question;Histoire;3;En quelle année a eu lieu la crise des missiles de Cuba ?;non
 r/q867nwu;audio/voix/r/q867nwu.mp3;réponse;Histoire;3;La bonne réponse était : 1962 !;non
-q/q97ywdz;audio/voix/q/q97ywdz.mp3;question;Histoire;3;En quelle année a eu lieu la bataille d'Alésia ?;non
-r/q97ywdz;audio/voix/r/q97ywdz.mp3;réponse;Histoire;3;La bonne réponse était : 52 av. J.-C. !;non
+q/q97ywdz;audio/voix/q/q97ywdz.mp3;question;Histoire;3;En quelle année a eu lieu la bataille d'Alésia ?;oui
+r/q97ywdz;audio/voix/r/q97ywdz.mp3;réponse;Histoire;3;La bonne réponse était : 52 av. J.-C. !;oui
 q/q9e2npl;audio/voix/q/q9e2npl.mp3;question;Histoire;1;Quelle ville romaine a été ensevelie par le Vésuve en 79 ?;oui
 r/q9e2npl;audio/voix/r/q9e2npl.mp3;réponse;Histoire;1;La bonne réponse était : Pompéi !;oui
-q/q9v5m38;audio/voix/q/q9v5m38.mp3;question;Histoire;2;Quel pays a offert la statue de la Liberté aux États-Unis ?;non
-r/q9v5m38;audio/voix/r/q9v5m38.mp3;réponse;Histoire;2;La bonne réponse était : La France !;non
+q/q9v5m38;audio/voix/q/q9v5m38.mp3;question;Histoire;2;Quel pays a offert la statue de la Liberté aux États-Unis ?;oui
+r/q9v5m38;audio/voix/r/q9v5m38.mp3;réponse;Histoire;2;La bonne réponse était : La France !;oui
 q/q9xip2s;audio/voix/q/q9xip2s.mp3;question;Histoire;3;Quelle ordonnance de 1539 a imposé le français dans les actes officiels ?;non
 r/q9xip2s;audio/voix/r/q9xip2s.mp3;réponse;Histoire;3;La bonne réponse était : Villers-Cotterêts !;non
 q/qbrknwl;audio/voix/q/qbrknwl.mp3;question;Histoire;1;Quel jour a eu lieu le débarquement en Normandie ?;oui
@@ -1678,10 +1678,10 @@ q/qfnsp2n;audio/voix/q/qfnsp2n.mp3;question;Histoire;3;Quel traité de 1957 fond
 r/qfnsp2n;audio/voix/r/qfnsp2n.mp3;réponse;Histoire;3;La bonne réponse était : Le traité de Rome !;non
 q/qg72f59;audio/voix/q/qg72f59.mp3;question;Histoire;3;Quelle conférence de février 1945 a réuni Roosevelt, Churchill et Staline ?;non
 r/qg72f59;audio/voix/r/qg72f59.mp3;réponse;Histoire;3;La bonne réponse était : Yalta !;non
-q/qgvlutu;audio/voix/q/qgvlutu.mp3;question;Histoire;2;Quel roi a été le premier roi des Francs baptisé ?;non
-r/qgvlutu;audio/voix/r/qgvlutu.mp3;réponse;Histoire;2;La bonne réponse était : Clovis !;non
-q/qh54r8x;audio/voix/q/qh54r8x.mp3;question;Histoire;2;Qui était le chef de la France libre pendant la Seconde Guerre mondiale ?;non
-r/qh54r8x;audio/voix/r/qh54r8x.mp3;réponse;Histoire;2;La bonne réponse était : Charles de Gaulle !;non
+q/qgvlutu;audio/voix/q/qgvlutu.mp3;question;Histoire;2;Quel roi a été le premier roi des Francs baptisé ?;oui
+r/qgvlutu;audio/voix/r/qgvlutu.mp3;réponse;Histoire;2;La bonne réponse était : Clovis !;oui
+q/qh54r8x;audio/voix/q/qh54r8x.mp3;question;Histoire;2;Qui était le chef de la France libre pendant la Seconde Guerre mondiale ?;oui
+r/qh54r8x;audio/voix/r/qh54r8x.mp3;réponse;Histoire;2;La bonne réponse était : Charles de Gaulle !;oui
 q/qh8sest;audio/voix/q/qh8sest.mp3;question;Histoire;3;Quel roi a été surnommé « le Bel » et a fait arrêter les Templiers ?;non
 r/qh8sest;audio/voix/r/qh8sest.mp3;réponse;Histoire;3;La bonne réponse était : Philippe IV !;non
 q/qi3e1fr;audio/voix/q/qi3e1fr.mp3;question;Histoire;3;Quelle reine d'Égypte s'est alliée à Marc Antoine ?;non
@@ -1698,22 +1698,22 @@ q/qlh18au;audio/voix/q/qlh18au.mp3;question;Histoire;3;En quelle année les Fran
 r/qlh18au;audio/voix/r/qlh18au.mp3;réponse;Histoire;3;La bonne réponse était : 1945 !;non
 q/qlmek10;audio/voix/q/qlmek10.mp3;question;Histoire;3;Qui est le principal rédacteur de la Déclaration d'indépendance américaine ?;oui
 r/qlmek10;audio/voix/r/qlmek10.mp3;réponse;Histoire;3;La bonne réponse était : Thomas Jefferson !;oui
-q/qmtxn75;audio/voix/q/qmtxn75.mp3;question;Histoire;3;Quel président américain a aboli l'esclavage par le 13e amendement ?;non
-r/qmtxn75;audio/voix/r/qmtxn75.mp3;réponse;Histoire;3;La bonne réponse était : Abraham Lincoln !;non
+q/qmtxn75;audio/voix/q/qmtxn75.mp3;question;Histoire;3;Quel président américain a aboli l'esclavage par le 13e amendement ?;oui
+r/qmtxn75;audio/voix/r/qmtxn75.mp3;réponse;Histoire;3;La bonne réponse était : Abraham Lincoln !;oui
 q/qn5a5ji;audio/voix/q/qn5a5ji.mp3;question;Histoire;2;Quelle reine de France a été guillotinée en 1793 ?;non
 r/qn5a5ji;audio/voix/r/qn5a5ji.mp3;réponse;Histoire;2;La bonne réponse était : Marie-Antoinette !;non
 q/qn89lwo;audio/voix/q/qn89lwo.mp3;question;Histoire;1;En quelle année a eu lieu la prise de la Bastille ?;oui
 r/qn89lwo;audio/voix/r/qn89lwo.mp3;réponse;Histoire;1;La bonne réponse était : 1789 !;non
 q/qnd6m1u;audio/voix/q/qnd6m1u.mp3;question;Histoire;3;Quel roi capétien a été surnommé « Philippe Auguste » ?;non
 r/qnd6m1u;audio/voix/r/qnd6m1u.mp3;réponse;Histoire;3;La bonne réponse était : Philippe II !;non
-q/qnmvvsg;audio/voix/q/qnmvvsg.mp3;question;Histoire;3;En quelle année l'abolition définitive de l'esclavage a-t-elle été décrétée en France ?;non
-r/qnmvvsg;audio/voix/r/qnmvvsg.mp3;réponse;Histoire;3;La bonne réponse était : 1848 !;non
+q/qnmvvsg;audio/voix/q/qnmvvsg.mp3;question;Histoire;3;En quelle année l'abolition définitive de l'esclavage a-t-elle été décrétée en France ?;oui
+r/qnmvvsg;audio/voix/r/qnmvvsg.mp3;réponse;Histoire;3;La bonne réponse était : 1848 !;oui
 q/qnvq5a8;audio/voix/q/qnvq5a8.mp3;question;Histoire;3;Quelle dynastie a régné sur la Chine de 1644 à 1912 ?;non
 r/qnvq5a8;audio/voix/r/qnvq5a8.mp3;réponse;Histoire;3;La bonne réponse était : Les Qing !;non
 q/qof8jyb;audio/voix/q/qof8jyb.mp3;question;Histoire;2;Quel empereur a été sacré en 1804 ?;non
 r/qof8jyb;audio/voix/r/qof8jyb.mp3;réponse;Histoire;2;La bonne réponse était : Napoléon Ier !;non
-q/qonqb9p;audio/voix/q/qonqb9p.mp3;question;Histoire;2;En quelle année Charlemagne a-t-il été couronné empereur ?;non
-r/qonqb9p;audio/voix/r/qonqb9p.mp3;réponse;Histoire;2;La bonne réponse était : 800 !;non
+q/qonqb9p;audio/voix/q/qonqb9p.mp3;question;Histoire;2;En quelle année Charlemagne a-t-il été couronné empereur ?;oui
+r/qonqb9p;audio/voix/r/qonqb9p.mp3;réponse;Histoire;2;La bonne réponse était : 800 !;oui
 q/qoyftpo;audio/voix/q/qoyftpo.mp3;question;Histoire;2;En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?;oui
 r/qoyftpo;audio/voix/r/qoyftpo.mp3;réponse;Histoire;2;La bonne réponse était : 1969 !;non
 q/qp4x3zt;audio/voix/q/qp4x3zt.mp3;question;Histoire;3;Quel empereur romain a fait construire un mur en Bretagne romaine (actuelle Angleterre) ?;non
@@ -1722,16 +1722,16 @@ q/qp9hsqx;audio/voix/q/qp9hsqx.mp3;question;Histoire;3;En quelle année Jeanne d
 r/qp9hsqx;audio/voix/r/qp9hsqx.mp3;réponse;Histoire;3;La bonne réponse était : 1431 !;non
 q/qpmy3a6;audio/voix/q/qpmy3a6.mp3;question;Histoire;3;Qui fut la première femme Première ministre en France ?;non
 r/qpmy3a6;audio/voix/r/qpmy3a6.mp3;réponse;Histoire;3;La bonne réponse était : Édith Cresson !;non
-q/qpsk4x4;audio/voix/q/qpsk4x4.mp3;question;Histoire;2;Quel leader sud-africain a passé 27 ans en prison avant de devenir président ?;non
-r/qpsk4x4;audio/voix/r/qpsk4x4.mp3;réponse;Histoire;2;La bonne réponse était : Nelson Mandela !;non
+q/qpsk4x4;audio/voix/q/qpsk4x4.mp3;question;Histoire;2;Quel leader sud-africain a passé 27 ans en prison avant de devenir président ?;oui
+r/qpsk4x4;audio/voix/r/qpsk4x4.mp3;réponse;Histoire;2;La bonne réponse était : Nelson Mandela !;oui
 q/qq4mxky;audio/voix/q/qq4mxky.mp3;question;Histoire;3;Quel édit, signé en 1598, accordait la liberté de culte aux protestants ?;non
 r/qq4mxky;audio/voix/r/qq4mxky.mp3;réponse;Histoire;3;La bonne réponse était : L'édit de Nantes !;non
 q/qqtfg6;audio/voix/q/qqtfg6.mp3;question;Histoire;1;Quel monument parisien a été gravement endommagé par un incendie en 2019 ?;non
 r/qqtfg6;audio/voix/r/qqtfg6.mp3;réponse;Histoire;1;La bonne réponse était : Notre-Dame de Paris !;non
 q/qslg8s5;audio/voix/q/qslg8s5.mp3;question;Histoire;2;En quelle année les pièces et billets en euros sont-ils entrés en circulation ?;oui
 r/qslg8s5;audio/voix/r/qslg8s5.mp3;réponse;Histoire;2;La bonne réponse était : 2002 !;oui
-q/qt1rowu;audio/voix/q/qt1rowu.mp3;question;Histoire;2;Quelle ville était la capitale de l'Empire byzantin ?;non
-r/qt1rowu;audio/voix/r/qt1rowu.mp3;réponse;Histoire;2;La bonne réponse était : Constantinople !;non
+q/qt1rowu;audio/voix/q/qt1rowu.mp3;question;Histoire;2;Quelle ville était la capitale de l'Empire byzantin ?;oui
+r/qt1rowu;audio/voix/r/qt1rowu.mp3;réponse;Histoire;2;La bonne réponse était : Constantinople !;oui
 q/qtanolc;audio/voix/q/qtanolc.mp3;question;Histoire;3;Quel navigateur a réalisé le premier tour du monde (expédition achevée en 1522) ?;non
 r/qtanolc;audio/voix/r/qtanolc.mp3;réponse;Histoire;3;La bonne réponse était : L'expédition de Magellan !;non
 q/qtrdq6y;audio/voix/q/qtrdq6y.mp3;question;Histoire;3;Quel mur romain traverse le nord de l'Angleterre ?;oui
@@ -1744,8 +1744,8 @@ q/qv69tr2;audio/voix/q/qv69tr2.mp3;question;Histoire;2;Quel président a fait ab
 r/qv69tr2;audio/voix/r/qv69tr2.mp3;réponse;Histoire;2;La bonne réponse était : François Mitterrand !;non
 q/qv8q4b0;audio/voix/q/qv8q4b0.mp3;question;Histoire;1;Quel président américain a été assassiné à Dallas en 1963 ?;non
 r/qv8q4b0;audio/voix/r/qv8q4b0.mp3;réponse;Histoire;1;La bonne réponse était : John F. Kennedy !;non
-q/qvkhrcr;audio/voix/q/qvkhrcr.mp3;question;Histoire;2;Quel chef gaulois s'est rendu à Jules César à Alésia ?;non
-r/qvkhrcr;audio/voix/r/qvkhrcr.mp3;réponse;Histoire;2;La bonne réponse était : Vercingétorix !;non
+q/qvkhrcr;audio/voix/q/qvkhrcr.mp3;question;Histoire;2;Quel chef gaulois s'est rendu à Jules César à Alésia ?;oui
+r/qvkhrcr;audio/voix/r/qvkhrcr.mp3;réponse;Histoire;2;La bonne réponse était : Vercingétorix !;oui
 q/qw6xoq8;audio/voix/q/qw6xoq8.mp3;question;Histoire;3;Sous quel roi l'édit de Nantes a-t-il été signé en 1598 ?;non
 r/qw6xoq8;audio/voix/r/qw6xoq8.mp3;réponse;Histoire;3;La bonne réponse était : Henri IV !;oui
 q/qy4dnxz;audio/voix/q/qy4dnxz.mp3;question;Histoire;3;En quelle année a eu lieu la bataille de Hastings ?;non
@@ -1810,18 +1810,18 @@ q/q6usgpo;audio/voix/q/q6usgpo.mp3;question;Jeux vidéo;2;Combien de Pokémon co
 r/q6usgpo;audio/voix/r/q6usgpo.mp3;réponse;Jeux vidéo;2;La bonne réponse était : 151 !;non
 q/q74xd2i;audio/voix/q/q74xd2i.mp3;question;Jeux vidéo;2;Quel éditeur français a créé « Rayman » ?;non
 r/q74xd2i;audio/voix/r/q74xd2i.mp3;réponse;Jeux vidéo;2;La bonne réponse était : Ubisoft !;non
-q/q7it3g6;audio/voix/q/q7it3g6.mp3;question;Jeux vidéo;2;Quelle franchise de jeux suit Kratos, dieu de la guerre ?;non
-r/q7it3g6;audio/voix/r/q7it3g6.mp3;réponse;Jeux vidéo;2;La bonne réponse était : God of War !;non
+q/q7it3g6;audio/voix/q/q7it3g6.mp3;question;Jeux vidéo;2;Quelle franchise de jeux suit Kratos, dieu de la guerre ?;oui
+r/q7it3g6;audio/voix/r/q7it3g6.mp3;réponse;Jeux vidéo;2;La bonne réponse était : God of War !;oui
 q/q8wo025;audio/voix/q/q8wo025.mp3;question;Jeux vidéo;2;Quelle langue parlent les personnages des « Sims » ?;non
 r/q8wo025;audio/voix/r/q8wo025.mp3;réponse;Jeux vidéo;2;La bonne réponse était : Le simlish !;non
 q/q9lr811;audio/voix/q/q9lr811.mp3;question;Jeux vidéo;2;Comment s'appelle le renard à deux queues, ami de Sonic ?;non
 r/q9lr811;audio/voix/r/q9lr811.mp3;réponse;Jeux vidéo;2;La bonne réponse était : Tails !;non
 q/qbss45b;audio/voix/q/qbss45b.mp3;question;Jeux vidéo;1;Quel plombier moustachu est la mascotte de Nintendo ?;non
 r/qbss45b;audio/voix/r/qbss45b.mp3;réponse;Jeux vidéo;1;La bonne réponse était : Mario !;non
-q/qcs70wy;audio/voix/q/qcs70wy.mp3;question;Jeux vidéo;2;Quelle franchise de jeux de football est éditée par EA Sports ?;non
-r/qcs70wy;audio/voix/r/qcs70wy.mp3;réponse;Jeux vidéo;2;La bonne réponse était : EA Sports FC, ex-FIFA !;non
-q/qd1gx77;audio/voix/q/qd1gx77.mp3;question;Jeux vidéo;2;Dans « Rocket League », avec quoi joue-t-on au football ?;non
-r/qd1gx77;audio/voix/r/qd1gx77.mp3;réponse;Jeux vidéo;2;La bonne réponse était : Des voitures !;non
+q/qcs70wy;audio/voix/q/qcs70wy.mp3;question;Jeux vidéo;2;Quelle franchise de jeux de football est éditée par EA Sports ?;oui
+r/qcs70wy;audio/voix/r/qcs70wy.mp3;réponse;Jeux vidéo;2;La bonne réponse était : EA Sports FC, ex-FIFA !;oui
+q/qd1gx77;audio/voix/q/qd1gx77.mp3;question;Jeux vidéo;2;Dans « Rocket League », avec quoi joue-t-on au football ?;oui
+r/qd1gx77;audio/voix/r/qd1gx77.mp3;réponse;Jeux vidéo;2;La bonne réponse était : Des voitures !;oui
 q/qemqxfg;audio/voix/q/qemqxfg.mp3;question;Jeux vidéo;3;Quel est le nom du héros de la série « Halo » ?;non
 r/qemqxfg;audio/voix/r/qemqxfg.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Master Chief !;non
 q/qew91q2;audio/voix/q/qew91q2.mp3;question;Jeux vidéo;2;Quel jeu de course en ligne est réputé pour ses bananes et ses carapaces ?;non
@@ -1838,11 +1838,11 @@ q/qjbbjb8;audio/voix/q/qjbbjb8.mp3;question;Jeux vidéo;3;Quel était le nom ori
 r/qjbbjb8;audio/voix/r/qjbbjb8.mp3;réponse;Jeux vidéo;3;La bonne réponse était : Jumpman !;non
 q/qk8qcws;audio/voix/q/qk8qcws.mp3;question;Jeux vidéo;3;En quelle année est sorti le jeu « Pong » ?;non
 r/qk8qcws;audio/voix/r/qk8qcws.mp3;réponse;Jeux vidéo;3;La bonne réponse était : 1972 !;non
-q/qmpu4a1;audio/voix/q/qmpu4a1.mp3;question;Jeux vidéo;2;Dans quel jeu construit-on et survit-on dans un monde de cubes ?;non
-r/qmpu4a1;audio/voix/r/qmpu4a1.mp3;réponse;Jeux vidéo;2;La bonne réponse était : Minecraft !;non
-q/qn3ce3w;audio/voix/q/qn3ce3w.mp3;question;Jeux vidéo;1;Quel jeu mobile consiste à aligner des bonbons ?;non
-r/qn3ce3w;audio/voix/r/qn3ce3w.mp3;réponse;Jeux vidéo;1;La bonne réponse était : Candy Crush !;non
-q/qnds5tl;audio/voix/q/qnds5tl.mp3;question;Jeux vidéo;1;Dans « Angry Birds », que lance-t-on sur les cochons ?;non
+q/qmpu4a1;audio/voix/q/qmpu4a1.mp3;question;Jeux vidéo;2;Dans quel jeu construit-on et survit-on dans un monde de cubes ?;oui
+r/qmpu4a1;audio/voix/r/qmpu4a1.mp3;réponse;Jeux vidéo;2;La bonne réponse était : Minecraft !;oui
+q/qn3ce3w;audio/voix/q/qn3ce3w.mp3;question;Jeux vidéo;1;Quel jeu mobile consiste à aligner des bonbons ?;oui
+r/qn3ce3w;audio/voix/r/qn3ce3w.mp3;réponse;Jeux vidéo;1;La bonne réponse était : Candy Crush !;oui
+q/qnds5tl;audio/voix/q/qnds5tl.mp3;question;Jeux vidéo;1;Dans « Angry Birds », que lance-t-on sur les cochons ?;oui
 r/qnds5tl;audio/voix/r/qnds5tl.mp3;réponse;Jeux vidéo;1;La bonne réponse était : Des oiseaux !;non
 q/qniuofu;audio/voix/q/qniuofu.mp3;question;Jeux vidéo;2;Quel jeu de 1972 simule une partie de tennis de table ?;oui
 r/qniuofu;audio/voix/r/qniuofu.mp3;réponse;Jeux vidéo;2;La bonne réponse était : Pong !;oui
@@ -2064,8 +2064,8 @@ q/qyct8pa;audio/voix/q/qyct8pa.mp3;question;Marques et logos;3;Quelle marque aut
 r/qyct8pa;audio/voix/r/qyct8pa.mp3;réponse;Marques et logos;3;La bonne réponse était : Audi !;non
 q/qyj7o8l;audio/voix/q/qyj7o8l.mp3;question;Marques et logos;2;Quel animal figure sur le logo de Peugeot ?;oui
 r/qyj7o8l;audio/voix/r/qyj7o8l.mp3;réponse;Marques et logos;2;La bonne réponse était : Un lion !;oui
-q/q1023xw4;audio/voix/q/q1023xw4.mp3;question;Musique;2;Quel rappeur marseillais est connu pour son « Ovni » et son style « JuL » ?;non
-r/q1023xw4;audio/voix/r/q1023xw4.mp3;réponse;Musique;2;La bonne réponse était : Jul !;non
+q/q1023xw4;audio/voix/q/q1023xw4.mp3;question;Musique;2;Quel rappeur marseillais est connu pour son « Ovni » et son style « JuL » ?;oui
+r/q1023xw4;audio/voix/r/q1023xw4.mp3;réponse;Musique;2;La bonne réponse était : Jul !;oui
 q/q10dj7b7;audio/voix/q/q10dj7b7.mp3;question;Musique;2;Dans quel pays le reggae est-il né ?;oui
 r/q10dj7b7;audio/voix/r/q10dj7b7.mp3;réponse;Musique;2;La bonne réponse était : La Jamaïque !;non
 q/q11job47;audio/voix/q/q11job47.mp3;question;Musique;3;Quel était le vrai nom de Serge Gainsbourg ?;non
@@ -2084,22 +2084,22 @@ q/q15ulybd;audio/voix/q/q15ulybd.mp3;question;Musique;3;De quel pays vient le gr
 r/q15ulybd;audio/voix/r/q15ulybd.mp3;réponse;Musique;3;La bonne réponse était : L'Irlande !;non
 q/q17h6jvl;audio/voix/q/q17h6jvl.mp3;question;Musique;3;Quelle est la nationalité de Frédéric Chopin ?;non
 r/q17h6jvl;audio/voix/r/q17h6jvl.mp3;réponse;Musique;3;La bonne réponse était : Polonaise !;non
-q/q1a93rja;audio/voix/q/q1a93rja.mp3;question;Musique;2;Quel chanteur britannique a sorti « Shape of You » ?;non
-r/q1a93rja;audio/voix/r/q1a93rja.mp3;réponse;Musique;2;La bonne réponse était : Ed Sheeran !;non
-q/q1aszk6h;audio/voix/q/q1aszk6h.mp3;question;Musique;2;Quel chanteur est surnommé « le King » ?;non
-r/q1aszk6h;audio/voix/r/q1aszk6h.mp3;réponse;Musique;2;La bonne réponse était : Elvis Presley !;non
+q/q1a93rja;audio/voix/q/q1a93rja.mp3;question;Musique;2;Quel chanteur britannique a sorti « Shape of You » ?;oui
+r/q1a93rja;audio/voix/r/q1a93rja.mp3;réponse;Musique;2;La bonne réponse était : Ed Sheeran !;oui
+q/q1aszk6h;audio/voix/q/q1aszk6h.mp3;question;Musique;2;Quel chanteur est surnommé « le King » ?;oui
+r/q1aszk6h;audio/voix/r/q1aszk6h.mp3;réponse;Musique;2;La bonne réponse était : Elvis Presley !;oui
 q/q1axrq98;audio/voix/q/q1axrq98.mp3;question;Musique;2;Quel chanteur a sorti « Le Sud » en 1974 ?;non
 r/q1axrq98;audio/voix/r/q1axrq98.mp3;réponse;Musique;2;La bonne réponse était : Nino Ferrer !;non
 q/q1cbn81;audio/voix/q/q1cbn81.mp3;question;Musique;3;Quel groupe français a chanté « L'Aventurier » en 1982 ?;non
 r/q1cbn81;audio/voix/r/q1cbn81.mp3;réponse;Musique;3;La bonne réponse était : Indochine !;non
-q/q1cwt4ad;audio/voix/q/q1cwt4ad.mp3;question;Musique;2;Quel chanteur est surnommé « le roi de la pop » ?;non
-r/q1cwt4ad;audio/voix/r/q1cwt4ad.mp3;réponse;Musique;2;La bonne réponse était : Michael Jackson !;non
+q/q1cwt4ad;audio/voix/q/q1cwt4ad.mp3;question;Musique;2;Quel chanteur est surnommé « le roi de la pop » ?;oui
+r/q1cwt4ad;audio/voix/r/q1cwt4ad.mp3;réponse;Musique;2;La bonne réponse était : Michael Jackson !;oui
 q/q1d3pzmg;audio/voix/q/q1d3pzmg.mp3;question;Musique;3;Qui a composé « La Flûte enchantée » ?;non
 r/q1d3pzmg;audio/voix/r/q1d3pzmg.mp3;réponse;Musique;3;La bonne réponse était : Mozart !;non
-q/q1d9156y;audio/voix/q/q1d9156y.mp3;question;Musique;2;Quel duo de rappeurs français s'appelle PNL ?;non
-r/q1d9156y;audio/voix/r/q1d9156y.mp3;réponse;Musique;2;La bonne réponse était : Deux frères des Tarterêts !;non
-q/q1didh53;audio/voix/q/q1didh53.mp3;question;Musique;2;Quel rappeur caennais a sorti « La fête est finie » ?;non
-r/q1didh53;audio/voix/r/q1didh53.mp3;réponse;Musique;2;La bonne réponse était : Orelsan !;non
+q/q1d9156y;audio/voix/q/q1d9156y.mp3;question;Musique;2;Quel duo de rappeurs français s'appelle PNL ?;oui
+r/q1d9156y;audio/voix/r/q1d9156y.mp3;réponse;Musique;2;La bonne réponse était : Deux frères des Tarterêts !;oui
+q/q1didh53;audio/voix/q/q1didh53.mp3;question;Musique;2;Quel rappeur caennais a sorti « La fête est finie » ?;oui
+r/q1didh53;audio/voix/r/q1didh53.mp3;réponse;Musique;2;La bonne réponse était : Orelsan !;oui
 q/q1ebjltf;audio/voix/q/q1ebjltf.mp3;question;Musique;2;Quel chanteur était surnommé « le Taulier » ?;oui
 r/q1ebjltf;audio/voix/r/q1ebjltf.mp3;réponse;Musique;2;La bonne réponse était : Johnny Hallyday !;oui
 q/q1ewy8mo;audio/voix/q/q1ewy8mo.mp3;question;Musique;3;Quel compositeur a écrit « La Traviata » ?;non
@@ -2108,28 +2108,28 @@ q/q1g5e9f9;audio/voix/q/q1g5e9f9.mp3;question;Musique;3;Combien de symphonies Be
 r/q1g5e9f9;audio/voix/r/q1g5e9f9.mp3;réponse;Musique;3;La bonne réponse était : 9 !;non
 q/q1g7dgax;audio/voix/q/q1g7dgax.mp3;question;Musique;3;Quel compositeur a écrit l'opéra « Carmen » ?;non
 r/q1g7dgax;audio/voix/r/q1g7dgax.mp3;réponse;Musique;3;La bonne réponse était : Georges Bizet !;non
-q/q1gx80pe;audio/voix/q/q1gx80pe.mp3;question;Musique;2;Quelle chanteuse belge a sorti « Balance ton quoi » ?;non
-r/q1gx80pe;audio/voix/r/q1gx80pe.mp3;réponse;Musique;2;La bonne réponse était : Angèle !;non
+q/q1gx80pe;audio/voix/q/q1gx80pe.mp3;question;Musique;2;Quelle chanteuse belge a sorti « Balance ton quoi » ?;oui
+r/q1gx80pe;audio/voix/r/q1gx80pe.mp3;réponse;Musique;2;La bonne réponse était : Angèle !;oui
 q/q1hf6r93;audio/voix/q/q1hf6r93.mp3;question;Musique;3;Quel chanteur était le leader du groupe Queen ?;non
 r/q1hf6r93;audio/voix/r/q1hf6r93.mp3;réponse;Musique;3;La bonne réponse était : Freddie Mercury !;non
-q/q1i6ol1w;audio/voix/q/q1i6ol1w.mp3;question;Musique;2;À quelle famille d'instruments appartient la trompette ?;non
-r/q1i6ol1w;audio/voix/r/q1i6ol1w.mp3;réponse;Musique;2;La bonne réponse était : Les cuivres !;non
+q/q1i6ol1w;audio/voix/q/q1i6ol1w.mp3;question;Musique;2;À quelle famille d'instruments appartient la trompette ?;oui
+r/q1i6ol1w;audio/voix/r/q1i6ol1w.mp3;réponse;Musique;2;La bonne réponse était : Les cuivres !;oui
 q/q1ilflfd;audio/voix/q/q1ilflfd.mp3;question;Musique;1;Combien de notes compte la gamme de do majeur, sans répéter le do ?;oui
 r/q1ilflfd;audio/voix/r/q1ilflfd.mp3;réponse;Musique;1;La bonne réponse était : 7 !;non
 q/q1jabcyb;audio/voix/q/q1jabcyb.mp3;question;Musique;3;Quel est le véritable prénom de Stromae ?;oui
 r/q1jabcyb;audio/voix/r/q1jabcyb.mp3;réponse;Musique;3;La bonne réponse était : Paul !;oui
 q/q1mcrwps;audio/voix/q/q1mcrwps.mp3;question;Musique;3;Quel guitariste a joué l'hymne américain à Woodstock en 1969 ?;non
 r/q1mcrwps;audio/voix/r/q1mcrwps.mp3;réponse;Musique;3;La bonne réponse était : Jimi Hendrix !;non
-q/q1nab6x2;audio/voix/q/q1nab6x2.mp3;question;Musique;2;Quel groupe a gagné l'Eurovision 2021 pour l'Italie ?;non
-r/q1nab6x2;audio/voix/r/q1nab6x2.mp3;réponse;Musique;2;La bonne réponse était : Måneskin !;non
+q/q1nab6x2;audio/voix/q/q1nab6x2.mp3;question;Musique;2;Quel groupe a gagné l'Eurovision 2021 pour l'Italie ?;oui
+r/q1nab6x2;audio/voix/r/q1nab6x2.mp3;réponse;Musique;2;La bonne réponse était : Måneskin !;oui
 q/q1obwoic;audio/voix/q/q1obwoic.mp3;question;Musique;2;Quel compositeur est devenu sourd à la fin de sa vie ?;oui
 r/q1obwoic;audio/voix/r/q1obwoic.mp3;réponse;Musique;2;La bonne réponse était : Beethoven !;non
 q/q1qj6rqo;audio/voix/q/q1qj6rqo.mp3;question;Musique;3;Quel chanteur a écrit « La Javanaise » ?;non
 r/q1qj6rqo;audio/voix/r/q1qj6rqo.mp3;réponse;Musique;3;La bonne réponse était : Serge Gainsbourg !;non
 q/q1sagzk8;audio/voix/q/q1sagzk8.mp3;question;Musique;1;Combien de musiciens compte un quatuor ?;oui
 r/q1sagzk8;audio/voix/r/q1sagzk8.mp3;réponse;Musique;1;La bonne réponse était : 4 !;oui
-q/q1sg805t;audio/voix/q/q1sg805t.mp3;question;Musique;2;Combien de cordes a un violon ?;non
-r/q1sg805t;audio/voix/r/q1sg805t.mp3;réponse;Musique;2;La bonne réponse était : 4 !;non
+q/q1sg805t;audio/voix/q/q1sg805t.mp3;question;Musique;2;Combien de cordes a un violon ?;oui
+r/q1sg805t;audio/voix/r/q1sg805t.mp3;réponse;Musique;2;La bonne réponse était : 4 !;oui
 q/q1vzisap;audio/voix/q/q1vzisap.mp3;question;Musique;3;Quel compositeur a écrit « Le Lac des cygnes » ?;non
 r/q1vzisap;audio/voix/r/q1vzisap.mp3;réponse;Musique;3;La bonne réponse était : Piotr Ilitch Tchaïkovski !;non
 q/q1we81a6;audio/voix/q/q1we81a6.mp3;question;Musique;2;Quel chanteur français a écrit « La Bohème » ?;non
@@ -2140,8 +2140,8 @@ q/q1x7jxyp;audio/voix/q/q1x7jxyp.mp3;question;Musique;2;Qui chante « Les Champs
 r/q1x7jxyp;audio/voix/r/q1x7jxyp.mp3;réponse;Musique;2;La bonne réponse était : Joe Dassin !;non
 q/q1y3jclv;audio/voix/q/q1y3jclv.mp3;question;Musique;1;Quel groupe a enregistré « Bohemian Rhapsody » ?;oui
 r/q1y3jclv;audio/voix/r/q1y3jclv.mp3;réponse;Musique;1;La bonne réponse était : Queen !;oui
-q/q1yt68lh;audio/voix/q/q1yt68lh.mp3;question;Musique;3;À quelle famille appartient le saxophone, bien qu'il soit en métal ?;non
-r/q1yt68lh;audio/voix/r/q1yt68lh.mp3;réponse;Musique;3;La bonne réponse était : Les bois !;non
+q/q1yt68lh;audio/voix/q/q1yt68lh.mp3;question;Musique;3;À quelle famille appartient le saxophone, bien qu'il soit en métal ?;oui
+r/q1yt68lh;audio/voix/r/q1yt68lh.mp3;réponse;Musique;3;La bonne réponse était : Les bois !;oui
 q/q20v2q7;audio/voix/q/q20v2q7.mp3;question;Musique;3;Quel était le vrai prénom de Freddie Mercury ?;non
 r/q20v2q7;audio/voix/r/q20v2q7.mp3;réponse;Musique;3;La bonne réponse était : Farrokh !;non
 q/q3dnnc8;audio/voix/q/q3dnnc8.mp3;question;Musique;3;Quel compositeur a écrit « Clair de lune » de la Suite bergamasque ?;non
@@ -2166,26 +2166,26 @@ q/qc6fbw1;audio/voix/q/qc6fbw1.mp3;question;Musique;2;Quel rappeur américain s'
 r/qc6fbw1;audio/voix/r/qc6fbw1.mp3;réponse;Musique;2;La bonne réponse était : Eminem !;non
 q/qcevhd7;audio/voix/q/qcevhd7.mp3;question;Musique;2;Qui chante « Je veux » en 2010 ?;oui
 r/qcevhd7;audio/voix/r/qcevhd7.mp3;réponse;Musique;2;La bonne réponse était : Zaz !;oui
-q/qcwyq83;audio/voix/q/qcwyq83.mp3;question;Musique;1;Quel instrument a des touches noires et blanches ?;non
-r/qcwyq83;audio/voix/r/qcwyq83.mp3;réponse;Musique;1;La bonne réponse était : Le piano !;non
+q/qcwyq83;audio/voix/q/qcwyq83.mp3;question;Musique;1;Quel instrument a des touches noires et blanches ?;oui
+r/qcwyq83;audio/voix/r/qcwyq83.mp3;réponse;Musique;1;La bonne réponse était : Le piano !;oui
 q/qe3i0e0;audio/voix/q/qe3i0e0.mp3;question;Musique;3;Quel chanteur français s'appelait en réalité Jean-Philippe Smet ?;non
 r/qe3i0e0;audio/voix/r/qe3i0e0.mp3;réponse;Musique;3;La bonne réponse était : Johnny Hallyday !;non
 q/qeb77np;audio/voix/q/qeb77np.mp3;question;Musique;1;Qui chante « La Vie en rose » ?;oui
 r/qeb77np;audio/voix/r/qeb77np.mp3;réponse;Musique;1;La bonne réponse était : Édith Piaf !;oui
 q/qg7nuqf;audio/voix/q/qg7nuqf.mp3;question;Musique;3;Quel compositeur a écrit « Les Quatre Saisons » ?;non
 r/qg7nuqf;audio/voix/r/qg7nuqf.mp3;réponse;Musique;3;La bonne réponse était : Antonio Vivaldi !;non
-q/qgazrr9;audio/voix/q/qgazrr9.mp3;question;Musique;2;Quel groupe suédois a gagné l'Eurovision 1974 avec « Waterloo » ?;non
-r/qgazrr9;audio/voix/r/qgazrr9.mp3;réponse;Musique;2;La bonne réponse était : ABBA !;non
+q/qgazrr9;audio/voix/q/qgazrr9.mp3;question;Musique;2;Quel groupe suédois a gagné l'Eurovision 1974 avec « Waterloo » ?;oui
+r/qgazrr9;audio/voix/r/qgazrr9.mp3;réponse;Musique;2;La bonne réponse était : ABBA !;oui
 q/qmoowtw;audio/voix/q/qmoowtw.mp3;question;Musique;2;Quel artiste a sorti « Papaoutai » en 2013 ?;non
-r/qmoowtw;audio/voix/r/qmoowtw.mp3;réponse;Musique;2;La bonne réponse était : Stromae !;non
+r/qmoowtw;audio/voix/r/qmoowtw.mp3;réponse;Musique;2;La bonne réponse était : Stromae !;oui
 q/qmub1pl;audio/voix/q/qmub1pl.mp3;question;Musique;3;Quel compositeur a écrit « Le Carnaval des animaux » ?;non
 r/qmub1pl;audio/voix/r/qmub1pl.mp3;réponse;Musique;3;La bonne réponse était : Camille Saint-Saëns !;non
 q/qnk8f50;audio/voix/q/qnk8f50.mp3;question;Musique;3;Qui a composé « Les Quatre Saisons » ?;non
 r/qnk8f50;audio/voix/r/qnk8f50.mp3;réponse;Musique;3;La bonne réponse était : Vivaldi !;non
-q/qp8ovam;audio/voix/q/qp8ovam.mp3;question;Musique;3;Quelle chanteuse américaine a fait la tournée « The Eras Tour » ?;non
-r/qp8ovam;audio/voix/r/qp8ovam.mp3;réponse;Musique;3;La bonne réponse était : Taylor Swift !;non
-q/qpqlzhz;audio/voix/q/qpqlzhz.mp3;question;Musique;3;Quelle chanteuse a représenté la France à l'Eurovision 2021 et terminé deuxième ?;non
-r/qpqlzhz;audio/voix/r/qpqlzhz.mp3;réponse;Musique;3;La bonne réponse était : Barbara Pravi !;non
+q/qp8ovam;audio/voix/q/qp8ovam.mp3;question;Musique;3;Quelle chanteuse américaine a fait la tournée « The Eras Tour » ?;oui
+r/qp8ovam;audio/voix/r/qp8ovam.mp3;réponse;Musique;3;La bonne réponse était : Taylor Swift !;oui
+q/qpqlzhz;audio/voix/q/qpqlzhz.mp3;question;Musique;3;Quelle chanteuse a représenté la France à l'Eurovision 2021 et terminé deuxième ?;oui
+r/qpqlzhz;audio/voix/r/qpqlzhz.mp3;réponse;Musique;3;La bonne réponse était : Barbara Pravi !;oui
 q/qpv8q6g;audio/voix/q/qpv8q6g.mp3;question;Musique;3;Quel duo français a sorti l'album « Random Access Memories » ?;non
 r/qpv8q6g;audio/voix/r/qpv8q6g.mp3;réponse;Musique;3;La bonne réponse était : Daft Punk !;non
 q/qqykq7t;audio/voix/q/qqykq7t.mp3;question;Musique;3;Quel groupe a sorti l'album « The Dark Side of the Moon » en 1973 ?;non
@@ -2194,14 +2194,14 @@ q/qr4nwly;audio/voix/q/qr4nwly.mp3;question;Musique;1;Combien de cordes a une gu
 r/qr4nwly;audio/voix/r/qr4nwly.mp3;réponse;Musique;1;La bonne réponse était : 6 !;oui
 q/qrdhphe;audio/voix/q/qrdhphe.mp3;question;Musique;1;Qui chante « Thriller » ?;oui
 r/qrdhphe;audio/voix/r/qrdhphe.mp3;réponse;Musique;1;La bonne réponse était : Michael Jackson !;oui
-q/qrhwcig;audio/voix/q/qrhwcig.mp3;question;Musique;2;Quelle chanteuse est surnommée « la reine de la pop » ?;non
-r/qrhwcig;audio/voix/r/qrhwcig.mp3;réponse;Musique;2;La bonne réponse était : Madonna !;non
+q/qrhwcig;audio/voix/q/qrhwcig.mp3;question;Musique;2;Quelle chanteuse est surnommée « la reine de la pop » ?;oui
+r/qrhwcig;audio/voix/r/qrhwcig.mp3;réponse;Musique;2;La bonne réponse était : Madonna !;oui
 q/qthzhwe;audio/voix/q/qthzhwe.mp3;question;Musique;1;Quel jour a lieu la Fête de la musique ?;oui
 r/qthzhwe;audio/voix/r/qthzhwe.mp3;réponse;Musique;1;La bonne réponse était : Le 21 juin !;non
 q/qu1208g;audio/voix/q/qu1208g.mp3;question;Musique;3;Quelle symphonie de Beethoven contient l'« Ode à la joie » ?;non
 r/qu1208g;audio/voix/r/qu1208g.mp3;réponse;Musique;3;La bonne réponse était : La 9e !;non
-q/qu7a9nr;audio/voix/q/qu7a9nr.mp3;question;Musique;2;Quelle chanteuse a sorti « Bad Guy » en 2019 ?;non
-r/qu7a9nr;audio/voix/r/qu7a9nr.mp3;réponse;Musique;2;La bonne réponse était : Billie Eilish !;non
+q/qu7a9nr;audio/voix/q/qu7a9nr.mp3;question;Musique;2;Quelle chanteuse a sorti « Bad Guy » en 2019 ?;oui
+r/qu7a9nr;audio/voix/r/qu7a9nr.mp3;réponse;Musique;2;La bonne réponse était : Billie Eilish !;oui
 q/qv7oa49;audio/voix/q/qv7oa49.mp3;question;Musique;3;Que signifie « forte » sur une partition ?;non
 r/qv7oa49;audio/voix/r/qv7oa49.mp3;réponse;Musique;3;La bonne réponse était : Jouer fort !;non
 q/qvxqmaw;audio/voix/q/qvxqmaw.mp3;question;Musique;2;Quel duo français a sorti « One More Time » ?;oui
@@ -2688,14 +2688,14 @@ q/q10xe9yf;audio/voix/q/q10xe9yf.mp3;question;Séries et télé;3;Dans « Game o
 r/q10xe9yf;audio/voix/r/q10xe9yf.mp3;réponse;Séries et télé;3;La bonne réponse était : L'hiver vient !;non
 q/q156vzmo;audio/voix/q/q156vzmo.mp3;question;Séries et télé;3;Dans « Kaamelott », comment s'appelle la reine ?;non
 r/q156vzmo;audio/voix/r/q156vzmo.mp3;réponse;Séries et télé;3;La bonne réponse était : Guenièvre !;non
-q/q15ano8u;audio/voix/q/q15ano8u.mp3;question;Séries et télé;2;Quel jeu de France 2 présenté par Nagui fait chanter les candidats ?;non
-r/q15ano8u;audio/voix/r/q15ano8u.mp3;réponse;Séries et télé;2;La bonne réponse était : N'oubliez pas les paroles ! !;non
+q/q15ano8u;audio/voix/q/q15ano8u.mp3;question;Séries et télé;2;Quel jeu de France 2 présenté par Nagui fait chanter les candidats ?;oui
+r/q15ano8u;audio/voix/r/q15ano8u.mp3;réponse;Séries et télé;2;La bonne réponse était : N'oubliez pas les paroles ! !;oui
 q/q17os519;audio/voix/q/q17os519.mp3;question;Séries et télé;1;De quel personnage s'inspire la série « Lupin » avec Omar Sy ?;non
 r/q17os519;audio/voix/r/q17os519.mp3;réponse;Séries et télé;1;La bonne réponse était : Arsène Lupin !;non
 q/q18l8c05;audio/voix/q/q18l8c05.mp3;question;Séries et télé;1;Dans quelle ville vivent les Simpson ?;oui
 r/q18l8c05;audio/voix/r/q18l8c05.mp3;réponse;Séries et télé;1;La bonne réponse était : Springfield !;oui
-q/q19pvohg;audio/voix/q/q19pvohg.mp3;question;Séries et télé;2;Quelle émission de TF1 juge des chanteurs dos tourné ?;non
-r/q19pvohg;audio/voix/r/q19pvohg.mp3;réponse;Séries et télé;2;La bonne réponse était : The Voice !;non
+q/q19pvohg;audio/voix/q/q19pvohg.mp3;question;Séries et télé;2;Quelle émission de TF1 juge des chanteurs dos tourné ?;oui
+r/q19pvohg;audio/voix/r/q19pvohg.mp3;réponse;Séries et télé;2;La bonne réponse était : The Voice !;oui
 q/q1bzf217;audio/voix/q/q1bzf217.mp3;question;Séries et télé;2;Dans « Friends », quel est le métier de Ross ?;oui
 r/q1bzf217;audio/voix/r/q1bzf217.mp3;réponse;Séries et télé;2;La bonne réponse était : Paléontologue !;non
 q/q1bzomid;audio/voix/q/q1bzomid.mp3;question;Séries et télé;2;Comment s'appelle le café des héros de « Friends » ?;oui
@@ -2706,8 +2706,8 @@ q/q1e9r30r;audio/voix/q/q1e9r30r.mp3;question;Séries et télé;1;Dans quelle s�
 r/q1e9r30r;audio/voix/r/q1e9r30r.mp3;réponse;Séries et télé;1;La bonne réponse était : Game of Thrones !;non
 q/q1fkczxl;audio/voix/q/q1fkczxl.mp3;question;Séries et télé;2;Dans quel jeu télé entend-on « Le compte est bon » ?;oui
 r/q1fkczxl;audio/voix/r/q1fkczxl.mp3;réponse;Séries et télé;2;La bonne réponse était : Des chiffres et des lettres !;oui
-q/q1fx4th7;audio/voix/q/q1fx4th7.mp3;question;Séries et télé;2;Dans « Prison Break », où Michael cache-t-il le plan de la prison ?;non
-r/q1fx4th7;audio/voix/r/q1fx4th7.mp3;réponse;Séries et télé;2;La bonne réponse était : Tatoué sur son corps !;non
+q/q1fx4th7;audio/voix/q/q1fx4th7.mp3;question;Séries et télé;2;Dans « Prison Break », où Michael cache-t-il le plan de la prison ?;oui
+r/q1fx4th7;audio/voix/r/q1fx4th7.mp3;réponse;Séries et télé;2;La bonne réponse était : Tatoué sur son corps !;oui
 q/q1ghabr9;audio/voix/q/q1ghabr9.mp3;question;Séries et télé;3;Dans « La Casa de Papel », quel est le nom du cerveau du braquage ?;non
 r/q1ghabr9;audio/voix/r/q1ghabr9.mp3;réponse;Séries et télé;3;La bonne réponse était : Le Professeur !;non
 q/q1h1f0f5;audio/voix/q/q1h1f0f5.mp3;question;Séries et télé;3;Quel personnage de « How I Met Your Mother » dit « Legendary » ?;non
@@ -2716,16 +2716,16 @@ q/q1i0gpau;audio/voix/q/q1i0gpau.mp3;question;Séries et télé;3;Pour quelle en
 r/q1i0gpau;audio/voix/r/q1i0gpau.mp3;réponse;Séries et télé;3;La bonne réponse était : Dunder Mifflin !;oui
 q/q1ihg6li;audio/voix/q/q1ihg6li.mp3;question;Séries et télé;1;Quelle série espagnole raconte le braquage de la Fabrique nationale de la monnaie ?;oui
 r/q1ihg6li;audio/voix/r/q1ihg6li.mp3;réponse;Séries et télé;1;La bonne réponse était : La Casa de Papel !;oui
-q/q1ikmhq3;audio/voix/q/q1ikmhq3.mp3;question;Séries et télé;2;Quelle série met en scène Sheldon Cooper, physicien ?;non
-r/q1ikmhq3;audio/voix/r/q1ikmhq3.mp3;réponse;Séries et télé;2;La bonne réponse était : The Big Bang Theory !;non
+q/q1ikmhq3;audio/voix/q/q1ikmhq3.mp3;question;Séries et télé;2;Quelle série met en scène Sheldon Cooper, physicien ?;oui
+r/q1ikmhq3;audio/voix/r/q1ikmhq3.mp3;réponse;Séries et télé;2;La bonne réponse était : The Big Bang Theory !;oui
 q/q1l4c0o0;audio/voix/q/q1l4c0o0.mp3;question;Séries et télé;2;Dans « Game of Thrones », quelle famille a pour emblème un loup ?;oui
 r/q1l4c0o0;audio/voix/r/q1l4c0o0.mp3;réponse;Séries et télé;2;La bonne réponse était : Les Stark !;oui
 q/q1mhe7tf;audio/voix/q/q1mhe7tf.mp3;question;Séries et télé;3;Dans « Kaamelott », qui joue le roi Arthur ?;non
 r/q1mhe7tf;audio/voix/r/q1mhe7tf.mp3;réponse;Séries et télé;3;La bonne réponse était : Alexandre Astier !;non
-q/q1rok9cx;audio/voix/q/q1rok9cx.mp3;question;Séries et télé;2;Dans « Koh-Lanta », comment s'appelle l'épreuve où l'on tient le plus longtemps sur un poteau ?;non
-r/q1rok9cx;audio/voix/r/q1rok9cx.mp3;réponse;Séries et télé;2;La bonne réponse était : L'épreuve des poteaux !;non
-q/q1sp0vfj;audio/voix/q/q1sp0vfj.mp3;question;Séries et télé;2;Quelle série française suit des agents d'acteurs ?;non
-r/q1sp0vfj;audio/voix/r/q1sp0vfj.mp3;réponse;Séries et télé;2;La bonne réponse était : Dix pour cent !;non
+q/q1rok9cx;audio/voix/q/q1rok9cx.mp3;question;Séries et télé;2;Dans « Koh-Lanta », comment s'appelle l'épreuve où l'on tient le plus longtemps sur un poteau ?;oui
+r/q1rok9cx;audio/voix/r/q1rok9cx.mp3;réponse;Séries et télé;2;La bonne réponse était : L'épreuve des poteaux !;oui
+q/q1sp0vfj;audio/voix/q/q1sp0vfj.mp3;question;Séries et télé;2;Quelle série française suit des agents d'acteurs ?;oui
+r/q1sp0vfj;audio/voix/r/q1sp0vfj.mp3;réponse;Séries et télé;2;La bonne réponse était : Dix pour cent !;oui
 q/q1twv18u;audio/voix/q/q1twv18u.mp3;question;Séries et télé;2;Comment s'appelle le bar où travaille Moe dans « Les Simpson » ?;non
 r/q1twv18u;audio/voix/r/q1twv18u.mp3;réponse;Séries et télé;2;La bonne réponse était : La Taverne de Moe !;non
 q/q1wxttzd;audio/voix/q/q1wxttzd.mp3;question;Séries et télé;3;Dans « Lost », quel est le numéro de vol de l'avion qui s'écrase ?;non
@@ -2740,22 +2740,22 @@ q/q5uqr7u;audio/voix/q/q5uqr7u.mp3;question;Séries et télé;3;Quelle série fr
 r/q5uqr7u;audio/voix/r/q5uqr7u.mp3;réponse;Séries et télé;3;La bonne réponse était : Navarro !;non
 q/q6qolu0;audio/voix/q/q6qolu0.mp3;question;Séries et télé;2;Quelle série met en scène des survivants face à des zombies, menés par Rick Grimes ?;non
 r/q6qolu0;audio/voix/r/q6qolu0.mp3;réponse;Séries et télé;2;La bonne réponse était : The Walking Dead !;oui
-q/q7geto3;audio/voix/q/q7geto3.mp3;question;Séries et télé;2;Dans « How I Met Your Mother », quel personnage dit « Ça va être lé… gendaire » ?;non
-r/q7geto3;audio/voix/r/q7geto3.mp3;réponse;Séries et télé;2;La bonne réponse était : Barney !;non
+q/q7geto3;audio/voix/q/q7geto3.mp3;question;Séries et télé;2;Dans « How I Met Your Mother », quel personnage dit « Ça va être lé… gendaire » ?;oui
+r/q7geto3;audio/voix/r/q7geto3.mp3;réponse;Séries et télé;2;La bonne réponse était : Barney !;oui
 q/qabz687;audio/voix/q/qabz687.mp3;question;Séries et télé;3;Dans « Breaking Bad », quel est le surnom de Walter White ?;non
 r/qabz687;audio/voix/r/qabz687.mp3;réponse;Séries et télé;3;La bonne réponse était : Heisenberg !;non
-q/qb4srsk;audio/voix/q/qb4srsk.mp3;question;Séries et télé;2;Dans « Les Simpson », quelle est la couleur de peau des personnages ?;non
-r/qb4srsk;audio/voix/r/qb4srsk.mp3;réponse;Séries et télé;2;La bonne réponse était : Jaune !;non
+q/qb4srsk;audio/voix/q/qb4srsk.mp3;question;Séries et télé;2;Dans « Les Simpson », quelle est la couleur de peau des personnages ?;oui
+r/qb4srsk;audio/voix/r/qb4srsk.mp3;réponse;Séries et télé;2;La bonne réponse était : Jaune !;oui
 q/qhpeyq0;audio/voix/q/qhpeyq0.mp3;question;Séries et télé;3;Dans « Docteur House », comment s'appelle le meilleur ami de House ?;non
 r/qhpeyq0;audio/voix/r/qhpeyq0.mp3;réponse;Séries et télé;3;La bonne réponse était : Wilson !;non
-q/qhroj8h;audio/voix/q/qhroj8h.mp3;question;Séries et télé;2;Quelle série suit la famille Dutton dans son ranch du Montana ?;non
-r/qhroj8h;audio/voix/r/qhroj8h.mp3;réponse;Séries et télé;2;La bonne réponse était : Yellowstone !;non
+q/qhroj8h;audio/voix/q/qhroj8h.mp3;question;Séries et télé;2;Quelle série suit la famille Dutton dans son ranch du Montana ?;oui
+r/qhroj8h;audio/voix/r/qhroj8h.mp3;réponse;Séries et télé;2;La bonne réponse était : Yellowstone !;oui
 q/qj18ulh;audio/voix/q/qj18ulh.mp3;question;Séries et télé;3;Quelle série raconte la vie d'une agence de publicité new-yorkaise des années 60 ?;non
 r/qj18ulh;audio/voix/r/qj18ulh.mp3;réponse;Séries et télé;3;La bonne réponse était : Mad Men !;non
 q/ql3qctv;audio/voix/q/ql3qctv.mp3;question;Séries et télé;2;Dans « La Casa de Papel », quels noms portent les braqueurs ?;non
 r/ql3qctv;audio/voix/r/ql3qctv.mp3;réponse;Séries et télé;2;La bonne réponse était : Des noms de villes !;non
-q/qmlv96q;audio/voix/q/qmlv96q.mp3;question;Séries et télé;3;Quelle série française suit des agents de la DGSE ?;non
-r/qmlv96q;audio/voix/r/qmlv96q.mp3;réponse;Séries et télé;3;La bonne réponse était : Le Bureau des légendes !;non
+q/qmlv96q;audio/voix/q/qmlv96q.mp3;question;Séries et télé;3;Quelle série française suit des agents de la DGSE ?;oui
+r/qmlv96q;audio/voix/r/qmlv96q.mp3;réponse;Séries et télé;3;La bonne réponse était : Le Bureau des légendes !;oui
 q/qo702mn;audio/voix/q/qo702mn.mp3;question;Séries et télé;3;Dans « Game of Thrones », comment s'appelle l'épée d'Arya Stark ?;non
 r/qo702mn;audio/voix/r/qo702mn.mp3;réponse;Séries et télé;3;La bonne réponse était : Aiguille !;non
 q/qolscej;audio/voix/q/qolscej.mp3;question;Séries et télé;3;Dans « Breaking Bad », quel est le métier de Walter White au début ?;non
@@ -2768,22 +2768,22 @@ q/qq3jfad;audio/voix/q/qq3jfad.mp3;question;Séries et télé;3;Dans quel quarti
 r/qq3jfad;audio/voix/r/qq3jfad.mp3;réponse;Séries et télé;3;La bonne réponse était : Le Mistral !;oui
 q/qqjer9c;audio/voix/q/qqjer9c.mp3;question;Séries et télé;1;De quel pays vient la série « Squid Game » ?;non
 r/qqjer9c;audio/voix/r/qqjer9c.mp3;réponse;Séries et télé;1;La bonne réponse était : La Corée du Sud !;non
-q/qqpb69x;audio/voix/q/qqpb69x.mp3;question;Séries et télé;3;Dans « Dallas », quelle famille s'enrichit grâce au pétrole ?;non
-r/qqpb69x;audio/voix/r/qqpb69x.mp3;réponse;Séries et télé;3;La bonne réponse était : Les Ewing !;non
-q/qr4c0p4;audio/voix/q/qr4c0p4.mp3;question;Séries et télé;2;Quelle série suit des médecins du Seattle Grace Hospital ?;non
-r/qr4c0p4;audio/voix/r/qr4c0p4.mp3;réponse;Séries et télé;2;La bonne réponse était : Grey's Anatomy !;non
-q/qs343k7;audio/voix/q/qs343k7.mp3;question;Séries et télé;2;Quelle série d'animation pour adultes se déroule dans une petite ville du Colorado avec Cartman ?;non
-r/qs343k7;audio/voix/r/qs343k7.mp3;réponse;Séries et télé;2;La bonne réponse était : South Park !;non
+q/qqpb69x;audio/voix/q/qqpb69x.mp3;question;Séries et télé;3;Dans « Dallas », quelle famille s'enrichit grâce au pétrole ?;oui
+r/qqpb69x;audio/voix/r/qqpb69x.mp3;réponse;Séries et télé;3;La bonne réponse était : Les Ewing !;oui
+q/qr4c0p4;audio/voix/q/qr4c0p4.mp3;question;Séries et télé;2;Quelle série suit des médecins du Seattle Grace Hospital ?;oui
+r/qr4c0p4;audio/voix/r/qr4c0p4.mp3;réponse;Séries et télé;2;La bonne réponse était : Grey's Anatomy !;oui
+q/qs343k7;audio/voix/q/qs343k7.mp3;question;Séries et télé;2;Quelle série d'animation pour adultes se déroule dans une petite ville du Colorado avec Cartman ?;oui
+r/qs343k7;audio/voix/r/qs343k7.mp3;réponse;Séries et télé;2;La bonne réponse était : South Park !;oui
 q/qsf9x6g;audio/voix/q/qsf9x6g.mp3;question;Séries et télé;1;Quelle reine la série « The Crown » raconte-t-elle ?;non
 r/qsf9x6g;audio/voix/r/qsf9x6g.mp3;réponse;Séries et télé;1;La bonne réponse était : Élisabeth II !;non
 q/qt0r3of;audio/voix/q/qt0r3of.mp3;question;Séries et télé;3;Quelle série d'animation pour adultes se déroule à South Park, dans quel État ?;non
 r/qt0r3of;audio/voix/r/qt0r3of.mp3;réponse;Séries et télé;3;La bonne réponse était : Le Colorado !;non
-q/qtbw6du;audio/voix/q/qtbw6du.mp3;question;Séries et télé;2;Qui présente « Koh-Lanta » ?;non
-r/qtbw6du;audio/voix/r/qtbw6du.mp3;réponse;Séries et télé;2;La bonne réponse était : Denis Brogniart !;non
+q/qtbw6du;audio/voix/q/qtbw6du.mp3;question;Séries et télé;2;Qui présente « Koh-Lanta » ?;oui
+r/qtbw6du;audio/voix/r/qtbw6du.mp3;réponse;Séries et télé;2;La bonne réponse était : Denis Brogniart !;oui
 q/qvq4p9f;audio/voix/q/qvq4p9f.mp3;question;Séries et télé;2;Quelle est la spécialité du docteur House ?;oui
 r/qvq4p9f;audio/voix/r/qvq4p9f.mp3;réponse;Séries et télé;2;La bonne réponse était : Le diagnostic !;oui
-q/qwq6nkh;audio/voix/q/qwq6nkh.mp3;question;Séries et télé;2;Quelle série de Netflix suit une jeune Américaine qui s'installe à Paris ?;non
-r/qwq6nkh;audio/voix/r/qwq6nkh.mp3;réponse;Séries et télé;2;La bonne réponse était : Emily in Paris !;non
+q/qwq6nkh;audio/voix/q/qwq6nkh.mp3;question;Séries et télé;2;Quelle série de Netflix suit une jeune Américaine qui s'installe à Paris ?;oui
+r/qwq6nkh;audio/voix/r/qwq6nkh.mp3;réponse;Séries et télé;2;La bonne réponse était : Emily in Paris !;oui
 q/qxu1czi;audio/voix/q/qxu1czi.mp3;question;Séries et télé;1;Dans quelle ville se déroule la série « Friends » ?;oui
 r/qxu1czi;audio/voix/r/qxu1czi.mp3;réponse;Séries et télé;1;La bonne réponse était : New York !;non
 q/qzupsim;audio/voix/q/qzupsim.mp3;question;Séries et télé;2;Qui a créé la série « Kaamelott » ?;oui
