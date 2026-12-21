@@ -193,17 +193,18 @@
 
   const EXT = {
     intrus: {
-      nom: 'L\'Intrus', regle: () => 'Trois grilles, un seul intrus à chaque fois : une nuance, un angle, un pétale. Une erreur coûte 3 secondes.', duree: 75000,
+      nom: 'L\'Intrus', regle: () => 'Cinq grilles, un seul intrus à chaque fois : une nuance, un pétale, une nuance, une flèche, une nuance. Une erreur coûte 3 secondes.', duree: 110000,
       zone: '<div class="intrus" id="mini-zone"></div><p class="etiquette" id="mini-txt"></p>',
       init(m, rnd) {
         m.manche = 0; m.penal = 0;
         m.intrus = [];
-        m.grilles = [0, 1, 2].map(k => {
+        // Ordre : nuancier, pétales, nuancier, flèches, nuancier
+        m.grilles = [0, 2, 0, 1, 0].map(k => {
           const i = Math.floor(rnd() * 49), h = Math.floor(rnd() * 360), rot = Array.from({ length: 49 }, () => rnd());
           const sens = rnd() < .5 ? -1 : 1;
           const g = Array.from({ length: 49 }, (_, c) => {
             const x = c === i;
-            if (k === 0) return `<span class="carre" style="background:hsl(${h} 72% ${x ? 58 : 54}%)"></span>`;
+            if (k === 0) return `<span class="carre" style="background:hsl(${h} 72% ${x ? 60 : 54}%)"></span>`;
             if (k === 1) return fleche(Math.floor(rot[c] * 4) * 90 + (x ? sens * 8 : 0));
             return fleur(Math.floor(rot[c] * 360), x ? 5 : 6);
           }).map((html, c) => `<button type="button" data-i="${c}">${html}</button>`).join('');
@@ -212,8 +213,8 @@
         });
       },
       dessiner(e, t, z, txt) {
-        if (m().rendu !== m().manche && m().manche < 3) { m().rendu = m().manche; z.innerHTML = m().grilles[m().manche]; }
-        if (!m().fini) txt.textContent = `Grille ${m().manche + 1}/3 · ${secondes(t - e.debut + m().penal)} s${m().penal ? ` (dont ${m().penal / 1000} s de pénalité)` : ''}`;
+        if (m().rendu !== m().manche && m().manche < 5) { m().rendu = m().manche; z.innerHTML = m().grilles[m().manche]; }
+        if (!m().fini) txt.textContent = `Grille ${m().manche + 1}/5 · ${secondes(t - e.debut + m().penal)} s${m().penal ? ` (dont ${m().penal / 1000} s de pénalité)` : ''}`;
         else txt.textContent = m().txt;
       },
       toucher(e, t, ev) {
@@ -221,11 +222,11 @@
         if (!b) return;
         if (+b.dataset.i === m().intrus[m().manche]) {
           K.son(880, 0.12, 'triangle');
-          if (++m().manche >= 3) { const v = t - e.debut + m().penal; envoyer(v, `3 intrus en ${secondes(v)} s`); }
+          if (++m().manche >= 5) { const v = t - e.debut + m().penal; envoyer(v, `5 intrus en ${secondes(v)} s`); }
         } else { m().penal += 3000; b.classList.add('faux'); K.son(140, 0.3, 'sawtooth'); }
       },
-      tard: e => envoyer((3 - m().manche) * 1e6 + e.fin - e.debut, `${m().manche} intrus sur 3`),
-      bot: r => { const s = r(14000, 40000); return { delai: s, v: s, txt: `3 intrus en ${secondes(s)} s` }; },
+      tard: e => envoyer((5 - m().manche) * 1e6 + e.fin - e.debut, `${m().manche} intrus sur 5`),
+      bot: r => { const s = r(24000, 65000); return { delai: s, v: s, txt: `5 intrus en ${secondes(s)} s` }; },
     },
 
     calcul: {
